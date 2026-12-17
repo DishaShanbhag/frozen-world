@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Generated data and model weights (too large for git)
+data/
+checkpoints/
+*.pt
+*.pth
+*.npz
+
+# Logs
+wandb/
+runs/
+slurm-*.out
+
+# Secrets and local files
+.env
+.DS_Store
