@@ -4,7 +4,7 @@
 
 Deep Learning, Fall 2026, NYU Tandon. Project 3.
 
-> Status: in progress. No results yet.
+> Status: in progress. Results are added seed by seed as each seed is scored; see [Results](#results).
 
 ## Question
 
@@ -24,9 +24,9 @@ Training sets are matched on camera movement and on how often objects are visibl
 
 | Name | Area | Builds |
 |---|---|---|
-| TBD | Data | Game and clip generator |
-| TBD | Loss | Training loop, scoring, plots |
-| TBD | Memory | Networks and playable demo |
+| Disha | Data | Game and clip generator |
+| Krish | Loss | Training loop, scoring, plots |
+| Shreyansh | Memory | Networks and playable demo |
 
 Every member trains the full grid with one seed.
 
@@ -96,8 +96,8 @@ Clips are stored as states (positions, heights, camera), not pixels. `frozen_wor
 | `train_ret25.npz` | 20,000 | 25% | training, data experiment |
 | `train_ret50.npz` | 20,000 | 50% | training (default) and data experiment |
 | `val.npz` | 2,000 | 49% | model selection |
-| `test.npz` | 2,000 | 49% | final numbers |
-| `lookaway.npz` | 1,800 | 100% | memory test: watch the candle, look away for 4 to 24 frames, look back |
+| `test.npz` | 6,000 | 50% | final numbers |
+| `lookaway.npz` | 3,000 | 100% | memory test: watch the candle, look away for 4, 8, 12, 16, 20 or 24 frames (500 clips each), look back |
 
 A *return* clip is one where the ball or the candle reappears after being hidden.
 
@@ -130,6 +130,8 @@ One network, with memory switched on or off. Both versions have the same layers 
 Loss: binary cross-entropy on the next frame's pixels, plus `aux` x mean squared error of the hidden-state head. With `aux = 0` the head is untrained, so every run has the same parameters.
 
 Training defaults: 6,000 steps, batch 32, AdamW (lr 1e-3, weight decay 1e-4), 200 warmup steps then cosine decay, gradient clipping at 1.0, bf16 on GPUs that support it. Full backpropagation through all 64 frames.
+
+Training time per run: about 26 minutes on a Colab L4 (3.9 steps/s) and about 11 minutes on a Colab A100 (9.3 steps/s), plus about 1 minute of scoring. The 8-run main grid takes about 3.5 hours on an L4 and about 1.5 hours on an A100.
 
 ## Scoring
 
@@ -178,7 +180,7 @@ Three fixed predictors check the scoring. On the test set they score exactly as 
 | objects stop while unseen | 100% frozen | 100% frozen |
 | repeat the previous frame | 100% missing | 100% missing |
 
-The test set has 544 ball and 1,165 candle events; the look-away set has 2,257 candle events.
+The test set has 544 ball and 1,138 candle events; the look-away set has 2,218 candle events.
 
 ## Experiments
 
@@ -190,6 +192,23 @@ The test set has 544 ball and 1,165 candle events; the look-away set has 2,257 c
 | Main grid | memory {off, on} x hidden-state loss {0, 1} x return share {0%, 50%} |
 | Data sweep | memory on, aux 0, return share 5% and 25% |
 | Loss sweep | memory on, 50% returns, aux 0.1 and 10 |
+
+## Results
+
+Main grid on the test set, teacher forced: share of returns scored **correct** (%), scoring version 3. **So far only seed 2 is filled in.** Seeds 0 and 1 are added once they are scored with the current scoring ("–" means not yet), and means across seeds follow once all three are in.
+
+| Memory | Hidden-state loss | Return clips | Candle, seed 0 | Candle, seed 1 | Candle, seed 2 | Ball, seed 0 | Ball, seed 1 | Ball, seed 2 |
+|---|---|---|---|---|---|---|---|---|
+| off | 0 | 0% | – | – | 0.0 | – | – | 0.0 |
+| off | 0 | 50% | – | – | 0.0 | – | – | 0.0 |
+| off | 1 | 0% | – | – | 0.0 | – | – | 0.0 |
+| off | 1 | 50% | – | – | 0.0 | – | – | 0.0 |
+| on | 0 | 0% | – | – | 0.9 | – | – | 0.0 |
+| on | 0 | 50% | – | – | 46.7 | – | – | 0.2 |
+| on | 1 | 0% | – | – | 0.0 | – | – | 0.0 |
+| on | 1 | 50% | – | – | 0.0 | – | – | 0.0 |
+
+Seed 2: false alarms are 0.0% in every run above. Almost every return not scored correct was scored missing: frozen is at most 0.7% and wrong at most 1.3%.
 
 ## References
 
