@@ -6,6 +6,8 @@ Deep Learning, Fall 2026, NYU Tandon. Project 3.
 
 > Status: in progress. Results are added seed by seed as each seed is scored; see [Results](#results).
 
+**Results site:** [dishashanbhag.github.io/frozen-world](https://dishashanbhag.github.io/frozen-world/): headline numbers per seed and replay GIFs of the real game next to every model. Built by `scripts/replay.py` and `scripts/site.py` into `docs/`.
+
 ## Question
 
 Neural networks can now act as game engines. They take the recent frames and a player action, then draw the next frame. When the camera turns away from a moving object and comes back, these models often show the object where it was left, as if time stopped.
