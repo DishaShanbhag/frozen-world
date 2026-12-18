@@ -59,7 +59,7 @@ def main():
             rows += [world, np.concatenate([v, pad], 1), np.full((SCALE * 2, world.shape[1], 3), 60, np.uint8)]
         frames.append(np.concatenate(rows, 0))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    imageio.mimsave(args.out, frames, duration=0.1, loop=0)
+    imageio.mimsave(args.out, frames, duration=100, loop=0)     # milliseconds per frame
     print(f"wrote {args.out}")
 
 

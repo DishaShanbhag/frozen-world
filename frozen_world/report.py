@@ -122,5 +122,5 @@ def rollout_gif(run_dirs, data_file, out, clips=(0, 1, 2), device="cpu", scale=4
         img = np.concatenate(rows, 0)
         frames.append(np.kron(img, np.ones((scale, scale, 1), dtype=np.uint8)))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
-    imageio.mimsave(out, frames, duration=0.12, loop=0)
+    imageio.mimsave(out, frames, duration=120, loop=0)          # milliseconds per frame
     return out
