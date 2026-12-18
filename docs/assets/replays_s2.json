@@ -1,0 +1,305 @@
+{
+ "seed": 2,
+ "scoring_version": 3,
+ "theme": "dark",
+ "replays": [
+  {
+   "key": "fixes",
+   "title": "Each fix with memory on (seed 2, look-away clips)",
+   "object": "candle",
+   "gif": "replay_fixes_s2.gif",
+   "stills": [
+    "replay_fixes_s2_clip500.png",
+    "replay_fixes_s2_clip1500.png",
+    "replay_fixes_s2_clip2500.png"
+   ],
+   "columns": [
+    {
+     "label": "No fix",
+     "note": "2% correct"
+    },
+    {
+     "label": "Data fix",
+     "note": "77% correct"
+    },
+    {
+     "label": "Loss fix",
+     "note": "0% correct"
+    },
+    {
+     "label": "Both fixes",
+     "note": "0% correct"
+    }
+   ],
+   "rows": [
+    {
+     "clip": 500,
+     "caption": "Look-away clip 500: camera away for 8 frames, candle back 10 frames after last seen",
+     "t": 28,
+     "gap": 10,
+     "away": 8,
+     "outcomes": [
+      "missing",
+      "frozen",
+      "missing",
+      "missing"
+     ]
+    },
+    {
+     "clip": 1500,
+     "caption": "Look-away clip 1,500: camera away for 16 frames, candle back 18 frames after last seen",
+     "t": 31,
+     "gap": 18,
+     "away": 16,
+     "outcomes": [
+      "missing",
+      "missing",
+      "missing",
+      "missing"
+     ]
+    },
+    {
+     "clip": 2500,
+     "caption": "Look-away clip 2,500: camera away for 24 frames, candle back 26 frames after last seen",
+     "t": 40,
+     "gap": 26,
+     "away": 24,
+     "outcomes": [
+      "missing",
+      "correct",
+      "missing",
+      "missing"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "memory",
+   "title": "Memory off against on, both with the data fix (seed 2)",
+   "object": "candle",
+   "gif": "replay_memory_s2.gif",
+   "stills": [
+    "replay_memory_s2_clip500.png",
+    "replay_memory_s2_clip1500.png",
+    "replay_memory_s2_clip2500.png"
+   ],
+   "columns": [
+    {
+     "label": "Memory off",
+     "note": "0% correct"
+    },
+    {
+     "label": "Memory on",
+     "note": "77% correct"
+    }
+   ],
+   "rows": [
+    {
+     "clip": 500,
+     "caption": "Look-away clip 500: camera away for 8 frames, candle back 10 frames after last seen",
+     "t": 28,
+     "gap": 10,
+     "away": 8,
+     "outcomes": [
+      "missing",
+      "frozen"
+     ]
+    },
+    {
+     "clip": 1500,
+     "caption": "Look-away clip 1,500: camera away for 16 frames, candle back 18 frames after last seen",
+     "t": 31,
+     "gap": 18,
+     "away": 16,
+     "outcomes": [
+      "missing",
+      "missing"
+     ]
+    },
+    {
+     "clip": 2500,
+     "caption": "Look-away clip 2,500: camera away for 24 frames, candle back 26 frames after last seen",
+     "t": 40,
+     "gap": 26,
+     "away": 24,
+     "outcomes": [
+      "missing",
+      "correct"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "lengths",
+   "title": "Data fix (best run, seed 2) at every look-away length",
+   "object": "candle",
+   "gif": "replay_lengths_s2.gif",
+   "stills": [],
+   "columns": [
+    {
+     "label": "Data fix",
+     "note": "77% correct"
+    }
+   ],
+   "rows": [
+    {
+     "clip": 0,
+     "caption": "Look-away clip 0: camera away for 4 frames, candle back 6 frames after last seen",
+     "t": 19,
+     "gap": 6,
+     "away": 4,
+     "outcomes": [
+      "frozen"
+     ]
+    },
+    {
+     "clip": 500,
+     "caption": "Look-away clip 500: camera away for 8 frames, candle back 10 frames after last seen",
+     "t": 28,
+     "gap": 10,
+     "away": 8,
+     "outcomes": [
+      "frozen"
+     ]
+    },
+    {
+     "clip": 1001,
+     "caption": "Look-away clip 1,001: camera away for 12 frames, candle back 14 frames after last seen",
+     "t": 26,
+     "gap": 14,
+     "away": 12,
+     "outcomes": [
+      "correct"
+     ]
+    },
+    {
+     "clip": 1500,
+     "caption": "Look-away clip 1,500: camera away for 16 frames, candle back 18 frames after last seen",
+     "t": 31,
+     "gap": 18,
+     "away": 16,
+     "outcomes": [
+      "missing"
+     ]
+    },
+    {
+     "clip": 2000,
+     "caption": "Look-away clip 2,000: camera away for 20 frames, candle back 22 frames after last seen",
+     "t": 37,
+     "gap": 22,
+     "away": 20,
+     "outcomes": [
+      "correct"
+     ]
+    },
+    {
+     "clip": 2500,
+     "caption": "Look-away clip 2,500: camera away for 24 frames, candle back 26 frames after last seen",
+     "t": 40,
+     "gap": 26,
+     "away": 24,
+     "outcomes": [
+      "correct"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "modes",
+   "title": "Data fix: real frames as input against its own (seed 2)",
+   "object": "candle",
+   "gif": "replay_modes_s2.gif",
+   "stills": [
+    "replay_modes_s2_clip5.png",
+    "replay_modes_s2_clip17.png"
+   ],
+   "columns": [
+    {
+     "label": "Teacher forced",
+     "note": "47% correct"
+    },
+    {
+     "label": "Free-running",
+     "note": "21% correct"
+    }
+   ],
+   "rows": [
+    {
+     "clip": 5,
+     "caption": "Test clip 5: candle back at frame 48, 33 frames after last seen",
+     "t": 48,
+     "gap": 33,
+     "away": null,
+     "outcomes": [
+      "missing",
+      "missing"
+     ]
+    },
+    {
+     "clip": 17,
+     "caption": "Test clip 17: candle back at frame 59, 23 frames after last seen",
+     "t": 59,
+     "gap": 23,
+     "away": null,
+     "outcomes": [
+      "missing",
+      "wrong"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ball",
+   "title": "The ball, the stricter memory test (seed 2, test clips)",
+   "object": "ball",
+   "gif": "replay_ball_s2.gif",
+   "stills": [],
+   "columns": [
+    {
+     "label": "No fix",
+     "note": "0% correct"
+    },
+    {
+     "label": "Data fix",
+     "note": "0% correct"
+    },
+    {
+     "label": "Loss fix",
+     "note": "0% correct"
+    },
+    {
+     "label": "Both fixes",
+     "note": "1% correct"
+    }
+   ],
+   "rows": [
+    {
+     "clip": 3,
+     "caption": "Test clip 3: ball back at frame 61, 7 frames after last seen",
+     "t": 61,
+     "gap": 7,
+     "away": null,
+     "outcomes": [
+      "missing",
+      "wrong",
+      "missing",
+      "wrong"
+     ]
+    },
+    {
+     "clip": 27,
+     "caption": "Test clip 27: ball back at frame 49, 17 frames after last seen",
+     "t": 49,
+     "gap": 17,
+     "away": null,
+     "outcomes": [
+      "missing",
+      "missing",
+      "missing",
+      "missing"
+     ]
+    }
+   ]
+  }
+ ]
+}
