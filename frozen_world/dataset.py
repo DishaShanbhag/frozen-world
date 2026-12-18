@@ -29,6 +29,7 @@ MOVE_BIN = 4             # camera-movement histogram bin, in number of moves
 VIS_BIN = 8              # object-visibility histogram bin, in object-frames
 REFERENCE_SIZE = 100_000
 LOOKAWAY_GAPS = (4, 8, 12, 16, 20, 24)
+DATA_VERSION = 2          # bump when the datasets change, so notebooks rebuild them
 
 
 def _concat(parts):

@@ -5,8 +5,8 @@
 
 Writes:
     train_ret{00,05,25,50}.npz   training sets that differ only in return share
-    val.npz, test.npz            50% return clips, used for model selection / final numbers
-    lookaway.npz                 scripted memory test, gaps 4..24 frames
+    val.npz (2,000), test.npz (6,000)   50% return clips, model selection / final numbers
+    lookaway.npz                 scripted memory test, gaps 4..24 frames, 500 clips per gap
     summary.json                 checks for every file (return share, movement, visibility)
 
 Training sets share one seed, so a lower return share swaps return clips for
@@ -32,8 +32,8 @@ def main():
     ap.add_argument("--out", default="data")
     ap.add_argument("--train", type=int, default=20_000)
     ap.add_argument("--val", type=int, default=2_000)
-    ap.add_argument("--test", type=int, default=2_000)
-    ap.add_argument("--lookaway-per-gap", type=int, default=300)
+    ap.add_argument("--test", type=int, default=6_000)
+    ap.add_argument("--lookaway-per-gap", type=int, default=500)
     ap.add_argument("--small", action="store_true", help="tiny sizes for a quick check")
     args = ap.parse_args()
     if args.small:
@@ -62,7 +62,7 @@ def main():
     report["lookaway"] = info["summary"]
     print(f"{'lookaway':14s} {len(states['cam_x']):6d} clips  gaps {list(D.LOOKAWAY_GAPS)}")
 
-    (out / "summary.json").write_text(json.dumps({"config": cfg.to_dict(), "files": report}, indent=2))
+    (out / "summary.json").write_text(json.dumps({"version": D.DATA_VERSION, "config": cfg.to_dict(), "files": report}, indent=2))
     print(f"wrote {out.resolve()}")
 
 
