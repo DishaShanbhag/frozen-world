@@ -206,7 +206,7 @@ The test set has 544 ball and 1,138 candle events; the look-away set has 2,218 c
 
 | Step | What it measures |
 |---|---|
-| Look-away curves | how often a returning candle is drawn correctly, by frames since it was last seen, on the look-away set and the test set |
+| Look-away curves | how often a returning candle is drawn correctly, by frames since it was last seen, on the look-away set and the test set; how tall it is drawn; and its outcomes at brightness cut-offs 0.4 and 0.6 |
 | Replays | the real game next to each model, frame by frame, with each model's outcome at every return |
 
 ## Results
@@ -248,8 +248,26 @@ Data fix with memory on, slow-burning candles: share of returns drawn correctly 
 
 * **Memory fades with time out of view.** It fades faster on the test set, where the camera moves at random, than on the scripted look-away set.
 * **Only the data fix brings the candle back.** No fix, loss fix, both fixes and memory off stay under 10% for slow-burning candles. Their highest value anywhere is 19% (no fix, fast-burning candles, 6 frames, seed 0).
-* **Failures are missing, not frozen.** Slow-burning candles are drawn frozen in under 1% of returns. With the data fix, fast-burning candles are drawn frozen in 6 to 21% of returns on the look-away set and 0 to 8% on the test set.
+* **Slow-burning candles are almost never drawn frozen:** under 1% of returns. When a model fails on them, it draws nothing or draws too faintly (missing).
+* **Fast-burning candles are drawn too tall**, between the true height and the last-seen height. With the data fix they count as frozen in 6 to 21% of returns on the look-away set and 0 to 8% on the test set, and that share depends on the scoring's brightness cut-off (below).
 * **It is not guessing.** Candle false alarms are at most 0.07% in every run.
+
+**Does it hinge on the brightness cut-off?** The scoring counts a region as drawn at a mean brightness of 0.5. A candle drawn at a height between the true one and the last-seen one can count as correct at one cut-off and frozen at another. Two checks on the look-away set:
+
+![drawn height and outcomes by cut-off](results/figures/lookaway_robustness.png)
+
+*How tall the candle is drawn*, wherever a model paints anything, from 0 (the true height) to 1 (as tall as when last seen). No cut-off is involved. With the data fix, slow-burning candles are drawn at 0.07 to 0.12 at every length. Fast-burning candles are drawn at 0.33 to 0.37 after 6 frames, rising to about 0.5 after 26, in both seeds. A fast-burning candle that had burned at the slow rate would sit at 0.5.
+
+*Outcomes at cut-offs 0.4, 0.5 and 0.6*: data fix, all lengths together, seed 0 / seed 2 (%).
+
+| | Cut-off 0.4 | 0.5 (the scoring) | 0.6 |
+|---|---|---|---|
+| Slow-burning, correct | 91 / 90 | 86 / 82 | 79 / 68 |
+| Slow-burning, frozen | 0 / 0 | 0 / 0 | 0 / 0 |
+| Fast-burning, correct | 53 / 62 | 78 / 78 | 84 / 81 |
+| Fast-burning, frozen | 43 / 33 | 15 / 13 | 4 / 4 |
+
+At all three cut-offs, only the data fix brings the candle back (the other four models reach at most 15% correct, all lengths together) and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen.
 
 Seed 0 was scored here from its saved models; its `results.json` files still hold the earlier scoring. These counts were scored in full precision on an Apple GPU. Against seed 2's `results.json` (A100, bfloat16) the returns are identical and every outcome share is within 0.4 points.
 
