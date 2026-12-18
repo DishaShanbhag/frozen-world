@@ -44,14 +44,21 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   evaluate.py        reappearance events, outcome scoring, reference predictors
   train.py           training loop with checkpoints and resume
   report.py          tables, figures and replay GIFs from finished runs
+  replay.py          replays: the real game next to each model, as GIFs and key-frame stills
+  lookaway.py        look-away curves: candle returns by time out of view and burn rate
 scripts/
   make_data.py       builds every dataset
   preview.py         GIF of clips with the full world shown above the camera view
+  replay.py          builds the replays for one seed
+  lookaway_curves.py scores every seed's saved models and draws the look-away figure
+  site.py            builds the results site in docs/
 notebooks/
   01_data.ipynb      Colab: tests, data generation, checks, preview
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
-tests/               pytest checks for physics, labels, matching and rendering
-results/figures/     saved figures
+  03_memory.ipynb    Colab: look-away curves and replays from the saved models
+tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves and the site
+results/             saved numbers (lookaway_curves.json) and figures/
+docs/                results site, served by GitHub Pages
 ```
 
 ## Setup
@@ -195,6 +202,13 @@ The test set has 544 ball and 1,138 candle events; the look-away set has 2,218 c
 | Data sweep | memory on, aux 0, return share 5% and 25% |
 | Loss sweep | memory on, 50% returns, aux 0.1 and 10 |
 
+`notebooks/03_memory.ipynb` then scores the saved models, with no training:
+
+| Step | What it measures |
+|---|---|
+| Look-away curves | how often a returning candle is drawn correctly, by frames since it was last seen, on the look-away set and the test set; how tall it is drawn; and its outcomes at brightness cut-offs 0.4 and 0.6 |
+| Replays | the real game next to each model, frame by frame, with each model's outcome at every return |
+
 ## Results
 
 Main grid on the test set, teacher forced: share of returns scored **correct** (%), scoring version 3. **So far only seed 2 is filled in.** Seeds 0 and 1 are added once they are scored with the current scoring ("–" means not yet), and means across seeds follow once all three are in.
@@ -211,6 +225,51 @@ Main grid on the test set, teacher forced: share of returns scored **correct** (
 | on | 1 | 50% | – | – | 0.0 | – | – | 0.0 |
 
 Seed 2: false alarms are 0.0% in every run above. Almost every return not scored correct was scored missing: frozen is at most 0.7% and wrong at most 1.3%.
+
+### Look-away curves
+
+How often a returning candle is drawn correctly, by how long it was out of view. Teacher forced, scoring version 3, seeds 0 and 2; seed 1 is added when its runs arrive. Made by `scripts/lookaway_curves.py`, and every count is in `results/lookaway_curves.json`.
+
+![look-away curves](results/figures/lookaway_curves.png)
+
+The solid lines are slow-burning candles (0.25 px per frame), because the same candles are scored at every length. A return is only scored when the candle visibly changed while hidden and has not burned out, so fewer fast-burning candles (dashed) are scored at longer lengths.
+
+Data fix with memory on, slow-burning candles: share of returns drawn correctly (%).
+
+| Look-away set, frames since last seen | 10 | 14 | 18 | 22 | 26 |
+|---|---|---|---|---|---|
+| Seed 0 | 93 | 93 | 90 | 79 | 72 |
+| Seed 2 | 94 | 91 | 89 | 76 | 60 |
+
+| Test set, frames since last seen | 8–15 | 16–23 | 24–31 | 32–63 |
+|---|---|---|---|---|
+| Seed 0 | 83 | 74 | 52 | 19 |
+| Seed 2 | 63 | 53 | 29 | 4 |
+
+* **Memory fades with time out of view.** It fades faster on the test set, where the camera moves at random, than on the scripted look-away set.
+* **Only the data fix brings the candle back.** No fix, loss fix, both fixes and memory off stay under 10% for slow-burning candles. Their highest value anywhere is 19% (no fix, fast-burning candles, 6 frames, seed 0).
+* **Slow-burning candles are almost never drawn frozen:** under 1% of returns. When a model fails on them, it draws nothing or draws too faintly (missing).
+* **Fast-burning candles are drawn too tall**, between the true height and the last-seen height. With the data fix they count as frozen in 6 to 21% of returns on the look-away set and 0 to 8% on the test set, and that share depends on the scoring's brightness cut-off (below).
+* **It is not guessing.** Candle false alarms are at most 0.07% in every run.
+
+**Does it hinge on the brightness cut-off?** The scoring counts a region as drawn at a mean brightness of 0.5. A candle drawn at a height between the true one and the last-seen one can count as correct at one cut-off and frozen at another. Two checks on the look-away set:
+
+![drawn height and outcomes by cut-off](results/figures/lookaway_robustness.png)
+
+*How tall the candle is drawn*, wherever a model paints anything, from 0 (the true height) to 1 (as tall as when last seen). No cut-off is involved. With the data fix, slow-burning candles are drawn at 0.07 to 0.12 at every length. Fast-burning candles are drawn at 0.33 to 0.37 after 6 frames, rising to about 0.5 after 26, in both seeds. A fast-burning candle that had burned at the slow rate would sit at 0.5.
+
+*Outcomes at cut-offs 0.4, 0.5 and 0.6*: data fix, all lengths together, seed 0 / seed 2 (%).
+
+| | Cut-off 0.4 | 0.5 (the scoring) | 0.6 |
+|---|---|---|---|
+| Slow-burning, correct | 91 / 90 | 86 / 82 | 79 / 68 |
+| Slow-burning, frozen | 0 / 0 | 0 / 0 | 0 / 0 |
+| Fast-burning, correct | 53 / 62 | 78 / 78 | 84 / 81 |
+| Fast-burning, frozen | 43 / 33 | 15 / 13 | 4 / 4 |
+
+At all three cut-offs, only the data fix brings the candle back (the other four models reach at most 15% correct, all lengths together) and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen.
+
+Seed 0 was scored here from its saved models; its `results.json` files still hold the earlier scoring. These counts were scored in full precision on an Apple GPU. Against seed 2's `results.json` (A100, bfloat16) the returns are identical and every outcome share is within 0.4 points.
 
 ## References
 
