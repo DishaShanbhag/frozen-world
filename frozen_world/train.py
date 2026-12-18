@@ -170,11 +170,38 @@ def run(rc: RunConfig, data_dir, out_dir, log=print):
     torch.save(model.state_dict(), out / "model.pt")
     log(f"{rc.name}: scoring")
     results = {"run": asdict(rc), "name": rc.name, "params": count_params(model),
-               "device": str(device), "history": history,
+               "device": str(device), "history": history, "scoring_version": E.SCORING_VERSION,
                "scores": score(model, cfg, rc, data_dir, device, amp)}
     (out / "results.json").write_text(json.dumps(results, indent=2))
     ckpt.unlink(missing_ok=True)
     return results
+
+
+def rescore(run_dir, data_dir, log=print):
+    """Re-score a finished run with the current scoring, without retraining."""
+    run_dir = Path(run_dir)
+    f = run_dir / "results.json"
+    res = json.loads(f.read_text())
+    if res.get("scoring_version") == E.SCORING_VERSION:
+        return res
+    device = _device()
+    amp = _amp_dtype(device)
+    rc = RunConfig(**res["run"])
+    _, cfg, _ = D.load(Path(data_dir) / "val.npz")
+    model = WorldModel(memory=rc.memory, k=rc.k, ch=rc.ch, height=cfg.height, width=cfg.view_w).to(device)
+    model.load_state_dict(torch.load(run_dir / "model.pt", map_location=device))
+    log(f"{res['name']}: rescoring (scoring version {res.get('scoring_version', 1)} -> {E.SCORING_VERSION})")
+    res["scores"] = score(model, cfg, rc, data_dir, device, amp)
+    res["scoring_version"] = E.SCORING_VERSION
+    f.write_text(json.dumps(res, indent=2))
+    return res
+
+
+def rescore_all(runs_dir, data_dir, log=print):
+    """Re-score every finished run under runs_dir (pilot runs included) whose scores are out of date."""
+    for f in sorted(Path(runs_dir).glob("**/results.json")):
+        if (f.parent / "model.pt").exists():
+            rescore(f.parent, data_dir, log)
 
 
 def main():

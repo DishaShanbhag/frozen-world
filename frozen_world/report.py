@@ -29,7 +29,8 @@ def table(runs, split="test/teacher_forced", obj="candle"):
         s = r["scores"][split][obj]
         rows.append({"run": r["name"], "memory": r["run"]["memory"], "aux": r["run"]["aux"],
                      "train_file": r["run"]["train_file"], "seed": r["run"]["seed"],
-                     "events": s["events"], **{o: round(100 * s[o], 1) for o in OUTCOMES}})
+                     "events": s["events"], **{o: round(100 * s[o], 1) for o in OUTCOMES},
+                     "false_alarm": round(100 * s.get("false_alarm", float("nan")), 1)})
     return rows
 
 
@@ -43,8 +44,8 @@ def grouped(runs, split, obj, keys=("memory", "aux", "train_file")):
     for key, ss in sorted(groups.items(), key=lambda kv: str(kv[0])):
         row = dict(zip(keys, key))
         row["seeds"] = len(ss)
-        for o in OUTCOMES:
-            v = np.array([s[o] for s in ss]) * 100
+        for o in (*OUTCOMES, "false_alarm"):
+            v = np.array([s.get(o, np.nan) for s in ss]) * 100
             row[o] = round(float(v.mean()), 1)
             row[o + "_std"] = round(float(v.std(ddof=1)), 1) if len(v) > 1 else float("nan")
         out.append(row)

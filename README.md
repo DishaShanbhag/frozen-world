@@ -135,9 +135,35 @@ Training defaults: 6,000 steps, batch 32, AdamW (lr 1e-3, weight decay 1e-4), 20
 
 An *event* is the first frame where the ball or candle is back on screen, even partly, after being fully hidden for at least 4 frames (the input window), having been seen before. None of the frames the model receives for that prediction contains any trace of the object.
 
-At each event the predicted object channel is compared with two renderings of that frame: the object where it really is now, and the object as it was last seen. The comparison is a shape match (correlation over the frame). The outcome is **correct** or **frozen** for whichever rendering matches best, if the match is at least 0.5. Otherwise it is **missing** if almost nothing is drawn, and **wrong** if something is drawn (blurry, misplaced or grey haze). Events count only when the two renderings differ clearly: by half a ball's mass for the ball, or 2 px of height for the candle.
+At each event the predicted object channel is compared with two renderings of that frame: the object where it really is now (true), and as it was last seen (frozen). Pixels are split into regions (only-true, only-frozen, both), and a region counts as drawn if its mean brightness is at least 0.5.
 
-A plain pixel-distance comparison was tried first and rejected. A model painting the frame light grey scored 100% *frozen* on the candle, because the last-seen candle is always taller and grey pixels sit closer to more lit pixels. With the shape match, grey haze at any level scores only *wrong* or *missing*, and a test checks this.
+| Outcome | Rule |
+|---|---|
+| **correct** | the true object is drawn, the only-frozen part is not, and nothing spills around it |
+| **frozen** | the last-seen object is drawn, the only-true part is not, and nothing spills around it |
+| **missing** | neither is drawn and the surroundings are empty |
+| **wrong** | anything else: paint spills above, below or beside the object, both are drawn, a blur between them |
+
+"Spill" is checked separately in the bands above, below, left and right of the object (3 px wide, starting 1 px out), so a bar running up the side of the frame is caught even when the other sides are empty. Events count only when the two renderings differ clearly: by half a ball's mass for the ball, or 2 px of height for the candle.
+
+**False alarms.** Scoring only at returns would never penalise a model that draws objects everywhere. So every result also reports the share of frames where an object is fully off screen but the prediction has a solid copy of it (at least 2 pixels at brightness 0.5 or more). A high correct share counts as memory only if false alarms stay low.
+
+### How the scoring was checked
+
+| Predictor | Ball | Candle | Candle false alarms |
+|---|---|---|---|
+| true frames | 100% correct | 100% correct | 0% |
+| objects stop while unseen | 100% frozen | 100% frozen | 0% |
+| repeat the previous frame | 100% missing | 100% missing | 1.8% |
+| true frames at 15% brightness | all missing | all missing | |
+| uniform grey at 0.15, 0.3, 0.6 | missing or wrong | missing or wrong | |
+| full-height bar where the camera just revealed new space | 100% wrong | 100% wrong | |
+| 8 px bar where the camera just revealed new space | 0% correct | 42% correct | 42% |
+| slightly blurred true / last-seen frames | at least 90% kept | at least 90% kept | |
+
+The candle is easy to guess: it always enters through the strip the camera just revealed, and it is often short by then. The ball is not: blind guessing scores at most 1.5% correct. Read candle results together with false alarms, and treat the ball as the stricter memory test.
+
+Two earlier versions of the scoring were replaced. Plain pixel distance scored grey haze as 100% *frozen* on the candle, because the last-seen candle is taller. A shape match (correlation) ignored brightness, and a memory-off model that drew only faint smudges where candles enter scored 92% correct or frozen. Finished runs are rescored with `frozen_world.train.rescore_all` (no retraining); `results.json` records the scoring version.
 
 Each model is scored two ways:
 

@@ -1,3 +1,4 @@
+import json
 import numpy as np
 import pytest
 
@@ -101,5 +102,71 @@ def test_training_resumes_and_skips_finished_runs(tmp_path):
     assert set(r["scores"]) == {"test/teacher_forced", "test/rollout",
                                 "lookaway/teacher_forced", "lookaway/rollout"}
     assert not (out / "checkpoint.pt").exists()
+    assert r["scoring_version"] == E.SCORING_VERSION
+
+    # an out-of-date run is rescored in place, with the same model and the same numbers
+    from frozen_world.train import rescore_all
+    f = out / "results.json"
+    old = json.loads(f.read_text())
+    old["scoring_version"] = 1
+    old["scores"] = {}
+    f.write_text(json.dumps(old))
+    rescore_all(tmp_path / "runs", data, log=msgs.append)
+    new = json.loads(f.read_text())
+    same = json.dumps(new["scores"], sort_keys=True) == json.dumps(r["scores"], sort_keys=True)   # NaN-safe
+    assert new["scoring_version"] == E.SCORING_VERSION and same
     assert "skipping" in run(rc, data, tmp_path / "runs", log=lambda m: msgs.append(m)) or \
         any("skipping" in m for m in msgs)
+
+
+def _edge_guesser(height):
+    """Knows only the camera action: paints a bar in the strip the camera just revealed."""
+    def predict(sb, device):
+        B, T = sb["cam_x"].shape
+        out = torch.zeros(B, T - 1, 3, CFG.height, CFG.view_w)
+        a = sb["action"][:, :-1]
+        rows = slice(CFG.height - height, CFG.height)
+        for ch in (0, 1):
+            out[:, :, ch, rows, -CFG.cam_step:] += (a == 1).float()[..., None, None]
+            out[:, :, ch, rows, :CFG.cam_step] += (a == -1).float()[..., None, None]
+        return out
+    return predict
+
+
+def test_full_height_bars_from_the_camera_alone_never_score_correct_or_frozen(small_states):
+    res, _ = E.evaluate(_edge_guesser(32), small_states, CFG)
+    for obj in ("ball", "candle"):
+        assert set(res[obj]["outcome"]) <= {"wrong", "missing"}, obj
+
+
+@pytest.mark.parametrize("height", [4, 8, 12, 16])
+def test_blind_guessing_gives_itself_away_with_false_alarms(small_states, height):
+    """Short bars can match a short candle by luck, but they also appear where nothing is."""
+    guess, _ = E.evaluate(_edge_guesser(height), small_states, CFG)
+    truth, _ = E.evaluate(E.reference("oracle", CFG), small_states, CFG)
+    assert truth["candle"]["false_alarm"] == 0 and truth["ball"]["false_alarm"] == 0
+    assert guess["candle"]["false_alarm"] > 0.05
+
+
+def test_a_faint_copy_of_the_truth_counts_as_missing(small_states):
+    """What a memory-less model did in practice: near-invisible smudges in the right place."""
+    oracle = E.reference("oracle", CFG)
+    res, _ = E.evaluate(lambda sb, d: 0.15 * oracle(sb, d), small_states, CFG)
+    for obj in ("ball", "candle"):
+        assert (res[obj]["outcome"] == "missing").all()
+
+
+@pytest.mark.parametrize("name,expected", [("oracle", "correct"), ("frozen_world", "frozen")])
+def test_slightly_blurred_predictions_keep_their_outcome(small_states, name, expected):
+    ref = E.reference(name, CFG)
+    k = torch.tensor([0.107, 0.786, 0.107])
+    kernel = (k[:, None] * k[None, :])[None, None]
+
+    def blurred(sb, device):
+        x = ref(sb, device)
+        B, T = x.shape[:2]
+        y = torch.nn.functional.conv2d(x.reshape(-1, 1, CFG.height, CFG.view_w), kernel, padding=1)
+        return y.reshape(x.shape)
+    res, _ = E.evaluate(blurred, small_states, CFG)
+    for obj in ("ball", "candle"):
+        assert (res[obj]["outcome"] == expected).mean() >= 0.9, obj
