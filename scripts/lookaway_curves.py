@@ -5,8 +5,10 @@
 Scores every model of every seed found under --runs (only model.pt and config.json are
 needed) on the look-away set and the test set, and writes:
 
-    <out>/lookaway_curves.json           outcome counts per run, by frames since last seen and burn rate
-    <out>/figures/lookaway_curves.png    the figure (and the same as .pdf)
+    <out>/lookaway_curves.json               outcome counts per run, by frames since last seen and burn rate,
+                                             with the drawn height and the counts at two other brightness cut-offs
+    <out>/figures/lookaway_curves.png        the figure (and the same as .pdf)
+    <out>/figures/lookaway_robustness.png    drawn height, and outcomes by brightness cut-off (and .pdf)
 
 Runs already in the JSON are skipped, so after a new seed arrives the same command only
 scores the new runs and redraws the figure. Add --modes teacher_forced rollout to also
@@ -55,8 +57,16 @@ def main():
     print_rows([{"run": name, **{k: f"{100 * s['false_alarm']:.2f}%" for k, s in sorted(rec["scores"].items())}}
                 for name, rec in sorted(saved["runs"].items())])
 
-    fig = LA.figure(saved, out / "figures" / "lookaway_curves.png", a.figure_mode)
-    print(f"\nwrote {out / 'lookaway_curves.json'}" + (f" and {fig} (+ .pdf)" if fig else ""))
+    look = f"lookaway/{a.figure_mode}"
+    for burn, word in ((LA.SLOW, "slow-burning"), (LA.FAST, "fast-burning")):
+        print(f"\n{look} · {word} candles · drawn height (0 true, 1 as last seen), by frames since last seen")
+        print_rows(LA.table(saved, look, burn, "height"))
+        print(f"\n{look} · {word} candles · correct / frozen / missing (%) by brightness cut-off, all lengths")
+        print_rows(LA.cutoff_table(saved, look, burn))
+
+    figs = [LA.figure(saved, out / "figures" / "lookaway_curves.png", a.figure_mode),
+            LA.robustness_figure(saved, out / "figures" / "lookaway_robustness.png", a.figure_mode)]
+    print(f"\nwrote {out / 'lookaway_curves.json'}" + "".join(f", {f} (+ .pdf)" for f in figs if f))
 
 
 if __name__ == "__main__":

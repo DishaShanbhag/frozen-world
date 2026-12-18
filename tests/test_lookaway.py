@@ -1,5 +1,6 @@
 import json
 
+import numpy as np
 import pytest
 
 torch = pytest.importorskip("torch")
@@ -60,6 +61,39 @@ def test_shares_can_keep_one_burn_rate(look):
         assert slow[x]["events"] == sum(c["events"] for c in cells if c["since_seen"] == x and c["burn"] == LA.SLOW)
 
 
+def _drawings(predict, look):
+    keep = LA.Keep(predict, look, CFG)
+    res, _ = E.evaluate(keep, look, CFG)
+    return res, keep.drawings(res["candle"])
+
+
+def test_drawn_height_is_0_for_true_frames_and_1_for_a_frozen_world_at_any_brightness(look):
+    oracle, frozen = E.reference("oracle", CFG), E.reference("frozen_world", CFG)
+    for predict, want in ((oracle, 0.0), (frozen, 1.0), (lambda sb, d: 0.3 * frozen(sb, d), 1.0)):
+        body, height = LA.drawn_height(*_drawings(predict, look)[1])
+        assert np.allclose(height, want, atol=1e-4) and len(height) > 20
+    _, height = LA.drawn_height(*_drawings(lambda sb, d: 0.5 * oracle(sb, d) + 0.5 * frozen(sb, d), look)[1])
+    assert 0.45 < height.mean() < 0.6                              # halfway between the two
+    res, dr = _drawings(E.reference("copy_last", CFG), look)
+    assert np.isnan(LA.drawn_height(*dr)[1]).all()                 # nothing painted: no height
+    assert all(c["traces"] == 0 and c["height_sum"] == 0 for c in LA.tally(res, look, drawings=dr))
+
+
+def test_other_cut_offs_only_move_faint_or_in_between_drawings(look):
+    res, dr = _drawings(E.reference("oracle", CFG), look)
+    for fill in (0.4, E.FILL, 0.6):                                 # a solid drawing is the same at every cut-off
+        assert (LA.outcomes_at(*dr, fill) == res["candle"]["outcome"]).all()
+    assert E.FILL == 0.5                                            # the scoring's own cut-off is put back
+    res, dr = _drawings(lambda sb, d: 0.45 * E.reference("frozen_world", CFG)(sb, d), look)
+    assert set(res["candle"]["outcome"]) == {"missing"}             # a frozen candle at 45% brightness
+    for c in LA.tally(res, look, drawings=dr):
+        assert c["missing"] == c["at"]["0.6"]["missing"] == c["traces"] == c["events"]
+        assert abs(c["height_sum"] - c["traces"]) < 1e-3 and abs(c["brightness_sum"] / c["events"] - 0.45) < 0.01
+    pooled = LA.shares({"cells": LA.tally(res, look, drawings=dr)}, pooled=True)
+    assert pooled["events"] == len(res["candle"]["outcome"]) and abs(pooled["height"] - 1) < 1e-3
+    assert pooled["at"]["0.4"]["frozen"] > 0.6 and pooled["frozen"] == pooled["at"]["0.6"]["frozen"] == 0   # only at 0.4
+
+
 def _save_run(tmp, stem, seed, memory=True):
     from frozen_world.models import WorldModel
     d = tmp / "runs" / f"{stem}_s{seed}"
@@ -86,7 +120,9 @@ def test_collect_scores_each_run_once_and_resumes(tmp_path, look):
     assert lengths("lookaway/teacher_forced") <= {str(g + 2) for g in GAPS}          # exact lengths on the scripted set
     assert all("-" in x for x in lengths("test/teacher_forced"))                    # bins on the test set
 
-    assert rec["scored_on"].split(", ")[1] in ("float32", "bfloat16")
+    assert rec["scored_on"].split(", ")[1] in ("float32", "bfloat16") and saved["format"] == LA.FORMAT
+    cells = [c for s in rec["scores"].values() for c in s["cells"]]
+    assert all({"traces", "height_sum", "brightness_sum", "at"} <= set(c) for c in cells)
     assert LA.check_against_results(saved, tmp_path / "runs") == (0, 0.0, [])       # no results.json yet
 
     key = "lookaway/teacher_forced"                             # a results.json that agrees, then one that does not
@@ -107,8 +143,21 @@ def test_collect_scores_each_run_once_and_resumes(tmp_path, look):
     assert len(again["runs"]) == 2 and len(logs) == 2 and "_s0" in logs[1]
     assert again["runs"][name] == rec
     assert set(LA.by_model(again, "lookaway/teacher_forced")) == {RP.FIXES[1][0], RP.MEMORY[0][0]}
-    fig = LA.figure(again, tmp_path / "figures" / "curves.png")          # the figure draws from the saved counts
+    flipped = {**again, "runs": dict(reversed(list(again["runs"].items())))}       # the order runs were scored in
+    twice = {"runs": {**again["runs"], "x": {**rec, "seed": 0}}}                    # the same model in two seeds
+    assert LA.by_model(flipped, "lookaway/teacher_forced") == LA.by_model(again, "lookaway/teacher_forced")
+    assert list(LA.by_model(twice, "lookaway/teacher_forced")[rec["label"]]) == [0, 2]
+    fig = LA.figure(again, tmp_path / "figures" / "curves.png")          # the figures draw from the saved counts
     assert fig.stat().st_size > 10_000 and fig.with_suffix(".pdf").exists()
+    fig = LA.robustness_figure(again, tmp_path / "figures" / "robustness.png")
+    assert fig.stat().st_size > 10_000 and fig.with_suffix(".pdf").exists()
+    assert LA.cutoff_table(again, "lookaway/teacher_forced") and LA.table(again, "lookaway/teacher_forced", outcome="height")
+
+    old = json.loads(out.read_text())                           # a file in the earlier format is scored again
+    old.pop("format")
+    out.write_text(json.dumps(old))
+    LA.collect(tmp_path / "runs", data, out, log=logs.append)
+    assert len(logs) == 4 and json.loads(out.read_text())["format"] == LA.FORMAT
 
 
 def test_free_running_scores_only_what_the_model_generated(tmp_path):
