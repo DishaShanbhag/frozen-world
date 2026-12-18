@@ -126,7 +126,8 @@ def run(rc: RunConfig, data_dir, out_dir, log=print):
     if ckpt.exists():
         c = torch.load(ckpt, map_location=device, weights_only=False)
         model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"])
-        gen.set_state(c["gen"]); step, history = c["step"], c["history"]
+        gen.set_state(c["gen"].cpu())   # the sampler runs on CPU; map_location may have moved it
+        step, history = c["step"], c["history"]
         log(f"{rc.name}: resuming at step {step}")
     else:
         (out / "config.json").write_text(json.dumps({"run": asdict(rc), "game": cfg.to_dict(),
