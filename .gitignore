@@ -20,3 +20,7 @@ slurm-*.out
 # Secrets and local files
 .env
 .DS_Store
+
+# Light replay GIFs and their index (regenerate with scripts/replay.py; the site uses docs/assets)
+results/figures/replay/*.gif
+results/figures/replay/*.json
