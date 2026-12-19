@@ -46,17 +46,19 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   report.py          tables, figures and replay GIFs from finished runs
   replay.py          replays: the real game next to each model, as GIFs and key-frame stills
   lookaway.py        look-away curves: candle returns by time out of view and burn rate
+  buildup.py         error build-up: every grid run scored teacher forced and free-running, frame by frame
 scripts/
   make_data.py       builds every dataset
   preview.py         GIF of clips with the full world shown above the camera view
   replay.py          builds the replays for one seed
   lookaway_curves.py scores every seed's saved models and draws the look-away figure
+  error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   site.py            builds the results site in docs/
 notebooks/
   01_data.ipynb      Colab: tests, data generation, checks, preview
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
-  03_memory.ipynb    Colab: look-away curves and replays from the saved models
-tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves and the site
+  03_memory.ipynb    Colab: look-away curves, replays and error build-up from the saved models
+tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up and the site
 results/             saved numbers (lookaway_curves.json) and figures/
 docs/                results site, served by GitHub Pages
 ```
@@ -208,6 +210,7 @@ The test set has 544 ball and 1,138 candle events; the look-away set has 2,218 c
 |---|---|
 | Look-away curves | how often a returning candle is drawn correctly, by frames since it was last seen, on the look-away set and the test set; how tall it is drawn; and its outcomes at brightness cut-offs 0.4 and 0.6 |
 | Replays | the real game next to each model, frame by frame, with each model's outcome at every return |
+| Teacher forced against free-running | every grid run on real frames and on its own frames, scored on the same returns from frame 16; pixel error and ghost objects frame by frame |
 
 ## Results
 
