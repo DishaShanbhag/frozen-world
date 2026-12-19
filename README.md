@@ -46,18 +46,20 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   report.py          tables, figures and replay GIFs from finished runs
   replay.py          replays: the real game next to each model, as GIFs and key-frame stills
   lookaway.py        look-away curves: candle returns by time out of view and burn rate
+  buildup.py         error build-up: every grid run scored teacher forced and free-running, frame by frame
 scripts/
   make_data.py       builds every dataset
   preview.py         GIF of clips with the full world shown above the camera view
   replay.py          builds the replays for one seed
   lookaway_curves.py scores every seed's saved models and draws the look-away figure
+  error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   site.py            builds the results site in docs/
 notebooks/
   01_data.ipynb      Colab: tests, data generation, checks, preview
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
-  03_memory.ipynb    Colab: look-away curves and replays from the saved models
-tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves and the site
-results/             saved numbers (lookaway_curves.json) and figures/
+  03_memory.ipynb    Colab: look-away curves, replays and error build-up from the saved models
+tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up and the site
+results/             saved numbers (lookaway_curves.json, error_buildup.json) and figures/
 docs/                results site, served by GitHub Pages
 ```
 
@@ -208,6 +210,7 @@ The test set has 544 ball and 1,138 candle events; the look-away set has 2,218 c
 |---|---|
 | Look-away curves | how often a returning candle is drawn correctly, by frames since it was last seen, on the look-away set and the test set; how tall it is drawn; and its outcomes at brightness cut-offs 0.4 and 0.6 |
 | Replays | the real game next to each model, frame by frame, with each model's outcome at every return |
+| Teacher forced against free-running | every grid run on real frames and on its own frames, scored on the same returns from frame 16; pixel error and ghost objects frame by frame |
 
 ## Results
 
@@ -270,6 +273,43 @@ Data fix with memory on, slow-burning candles: share of returns drawn correctly 
 At all three cut-offs, only the data fix brings the candle back (the other four models reach at most 15% correct, all lengths together) and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen.
 
 Seed 0 was scored here from its saved models; its `results.json` files still hold the earlier scoring. These counts were scored in full precision on an Apple GPU. Against seed 2's `results.json` (A100, bfloat16) the returns are identical and every outcome share is within 0.4 points.
+
+### Teacher forced against free-running
+
+Every run of the main grid, scored two ways on the same clips. **Teacher forced**, the model gets the real frame before every frame it draws. **Free-running**, it gets the first 16 real frames and then only its own drawings, as when it runs as a game. Scoring version 3, seeds 0 and 2; seed 1 is added when its runs arrive. Made by `scripts/error_buildup.py`, and every number is in `results/error_buildup.json`.
+
+![error build-up](results/figures/error_buildup.png)
+
+Both modes are compared on the same returns, those from frame 16 on: 1,045 candle and 517 ball returns on the test set, 2,218 and 109 on the look-away set. Teacher forced from frame 1 would also count 93 candle returns on the test set that free-running never scores.
+
+Data fix with memory on: share of candle returns drawn correctly (%), teacher forced → free-running. **Kept** is the share of the returns drawn correctly teacher forced that are still correct free-running (%).
+
+| | Seed 0 | Kept | Seed 2 | Kept |
+|---|---|---|---|---|
+| Test set (random camera) | 64 → 40 | 58 | 44 → 21 | 45 |
+| Look-away set (scripted camera) | 82 → 75 | 86 | 80 → 77 | 87 |
+
+Test set, by the frame the candle comes back:
+
+| Frame the candle comes back | 16–23 | 24–31 | 32–47 | 48–63 |
+|---|---|---|---|---|
+| Seed 0, correct | 89 → 82 | 86 → 69 | 61 → 31 | 38 → 8 |
+| Seed 0, kept | 90 | 75 | 45 | 15 |
+| Seed 2, correct | 72 → 50 | 64 → 36 | 38 → 12 | 21 → 4 |
+| Seed 2, kept | 69 | 54 | 27 | 14 |
+
+* **Errors build up as soon as a model runs on its own frames.** On the test set, the pixel error (root mean squared, in % of full brightness) is 1.0 to 1.2% teacher forced in every run. Free-running it is 2.0 to 2.6% at frame 17, the first frame built on the model's own drawing, and 9 to 12% by frame 63.
+* **The data fix loses about half of its candle returns on the test set, and few on the look-away set.** It keeps 45 to 58% on the test set and 86 to 87% on the look-away set. Why the test set suffers more is not tested here; its camera moves about 26 times per clip, against about 7 on the look-away set.
+* **On the test set, the later a candle comes back, the less survives.** Kept falls from 90% to 15% (seed 0) and from 69% to 14% (seed 2) across the frame groups; on the look-away set it stays at 81 to 93%. Both lines of the figure fall for later returns, because by then the candle has been out of view for longer. What running on its own frames costs is the gap between them.
+* **Free-running failures are mostly missing candles.** On the test set, missing rises from 35% to 49% (seed 0) and from 56% to 75% (seed 2). Wrong rises from under 1% to 9% and 3%, and frozen stays under 2%. On the look-away set, frozen rises from 7% to 12% (seed 0) and from 6% to 8% (seed 2).
+* **No other run draws the candle, in either mode.** The other 14 runs reach at most 2.3% correct on the test set and 9.7% on the look-away set (no fix, memory on, seed 0).
+* **Free-running models draw objects that are not there.** Teacher forced, ghosts are at most 0.1% in every run. Free-running on the test set, a ball is drawn in 24 to 27% of the frames where it is off screen with memory on and no hidden-state loss, 35 to 41% with the hidden-state loss, and 40 to 58% with memory off. Ghost candles are rarer: at most 0.3% with memory on and no hidden-state loss, up to 5% with it, and up to 16% with memory off.
+* **The ball is not drawn correctly in either mode:** at most 1.4% of returns on the test set and 1.8% on the look-away set. Free-running, 9 to 22% of ball returns on the test set are scored wrong instead of missing: the model paints something, but not the ball where it is.
+* **The hidden-state loss lowers the free-running pixel error; its effect on ghosts depends on memory.** On the test set the free-running pixel error is 7.8 to 8.5% with the loss and 9.0 to 9.9% without it. With memory on, the loss brings more ghost balls (24 to 27% without it, 35 to 41% with it). With memory off it brings fewer (48 to 58% without it, 40 to 45% with it).
+
+**Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the data fix keeps 45 to 58% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
+
+Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 32 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Seed 0's `results.json` files still hold the earlier scoring.
 
 ## References
 
