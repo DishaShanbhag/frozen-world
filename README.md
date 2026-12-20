@@ -217,20 +217,20 @@ The test set has 544 ball and 1,138 candle events; the look-away set has 2,218 c
 
 ## Results
 
-Main grid on the test set, teacher forced: share of returns scored **correct** (%), scoring version 3. **So far only seed 2 is filled in.** Seeds 0 and 1 are added once they are scored with the current scoring ("–" means not yet), and means across seeds follow once all three are in.
+Main grid on the test set, teacher forced: share of returns scored **correct** (%), scoring version 3. **Seeds 0 and 2 are filled in; seed 1 is still to come** ("–"), and means across seeds follow once all three are in.
 
 | Memory | Hidden-state loss | Return clips | Candle, seed 0 | Candle, seed 1 | Candle, seed 2 | Ball, seed 0 | Ball, seed 1 | Ball, seed 2 |
 |---|---|---|---|---|---|---|---|---|
-| off | 0 | 0% | – | – | 0.0 | – | – | 0.0 |
-| off | 0 | 50% | – | – | 0.0 | – | – | 0.0 |
-| off | 1 | 0% | – | – | 0.0 | – | – | 0.0 |
-| off | 1 | 50% | – | – | 0.0 | – | – | 0.0 |
-| on | 0 | 0% | – | – | 0.9 | – | – | 0.0 |
-| on | 0 | 50% | – | – | 46.7 | – | – | 0.2 |
-| on | 1 | 0% | – | – | 0.0 | – | – | 0.0 |
-| on | 1 | 50% | – | – | 0.0 | – | – | 0.0 |
+| off | 0 | 0% | 0.0 | – | 0.0 | 0.0 | – | 0.0 |
+| off | 0 | 50% | 0.0 | – | 0.0 | 0.0 | – | 0.0 |
+| off | 1 | 0% | 0.0 | – | 0.0 | 0.0 | – | 0.0 |
+| off | 1 | 50% | 0.0 | – | 0.0 | 0.0 | – | 0.0 |
+| on | 0 | 0% | 1.4 | – | 0.9 | 0.0 | – | 0.0 |
+| on | 0 | 50% | 66.4 | – | 46.7 | 0.0 | – | 0.2 |
+| on | 1 | 0% | 0.0 | – | 0.0 | 0.0 | – | 0.0 |
+| on | 1 | 50% | 0.2 | – | 0.0 | 0.0 | – | 0.0 |
 
-Seed 2: false alarms are 0.0% in every run above. Almost every return not scored correct was scored missing: frozen is at most 0.7% and wrong at most 1.3%.
+False alarms are at most 0.1% in every run above. Almost every return not scored correct was scored missing: frozen is at most 1.6% and wrong at most 1.8% (seed 0; 0.7% and 1.3% for seed 2).
 
 ### Look-away curves
 
@@ -275,7 +275,7 @@ Data fix with memory on, slow-burning candles: share of returns drawn correctly 
 
 At all three cut-offs, only the data fix brings the candle back (the other four models reach at most 15% correct, all lengths together) and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen.
 
-Seed 0 was scored here from its saved models; its `results.json` files still hold the earlier scoring. These counts were scored in full precision on an Apple GPU. Against seed 2's `results.json` (A100, bfloat16) the returns are identical and every outcome share is within 0.4 points.
+These counts were scored in full precision on an Apple GPU, seed 0 from its saved models. Against the `results.json` files of seeds 0 and 2 the returns are identical and every outcome share is within 0.5 points.
 
 ### Teacher forced against free-running
 
@@ -312,7 +312,7 @@ Test set, by the frame the candle comes back:
 
 **Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the data fix keeps 45 to 58% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
 
-Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 32 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Seed 0's `results.json` files still hold the earlier scoring.
+Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 32 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Against seed 0's, the returns are also identical in all 32 scores, and every share is within 0.9 points.
 
 ## References
 
