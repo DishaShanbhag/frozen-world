@@ -6,7 +6,7 @@ Deep Learning, Fall 2026, NYU Tandon. Project 3.
 
 > Status: in progress. Results are added seed by seed as each seed is scored; see [Results](#results).
 
-**Results site:** [dishashanbhag.github.io/frozen-world](https://dishashanbhag.github.io/frozen-world/): headline numbers per seed and replay GIFs of the real game next to every model. Built by `scripts/replay.py` and `scripts/site.py` into `docs/`.
+**Results site:** [dishashanbhag.github.io/frozen-world](https://dishashanbhag.github.io/frozen-world/): the main results averaged over seeds and replays of every model. Built into `docs/` by `scripts/replay.py` and `scripts/site.py`.
 
 ## Question
 

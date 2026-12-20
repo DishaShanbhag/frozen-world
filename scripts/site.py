@@ -11,8 +11,8 @@ Seed status comes from the files, never from hand-written text:
     available       results.json with the current scoring version
     being rescored  results.json files exist, but all use an older scoring version
     pending         no runs for that seed yet
-With two or more seeds available, the page opens on their mean and each seed can be
-picked in the header. The summary sentences and each replay's "What to look for" are
+With two or more seeds available, the page shows their mean and the spread over seeds.
+The summary sentences and each replay's "What to look for" are
 written from the numbers and outcomes, so they stay true when new seeds arrive.
 """
 
@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from frozen_world import evaluate as E, replay as RP   # noqa: E402
 
 BASE_URL = "https://dishashanbhag.github.io/frozen-world"
+REPO_URL = "https://github.com/DishaShanbhag/frozen-world"          # the header icon opens it in a new tab
 SEEDS = (0, 1, 2)                                      # one per teammate
 STEMS = dict(RP.FIXES + RP.MEMORY[:1])                 # label -> run name without the seed
 MEMORY_NOTE = {"Memory off": "data fix, no memory"}
@@ -241,40 +242,15 @@ def replay_tabs(index):
 # Page
 # ----------------------------------------------------------------------------
 
-def seed_switcher(seeds, views, default):
-    """Header control: the mean (with 2+ seeds), then each seed; unavailable seeds are greyed with their status."""
-    items = []
-    if "all" in views:
-        items.append(("all", "All seeds", "Show the mean of all seeds"))
-    for s, info in seeds.items():
-        if info["status"] == "available":
-            items.append((str(s), f"Seed {s}", f"Show seed {s}"))
-        else:
-            tip = "Being rescored" if info["status"] == "rescoring" else "Pending"
-            items.append((None, f"Seed {s}", tip))
-    out = []
-    for view, label, tip in items:
-        if view is None:
-            out.append(f'<span class="seg-item" data-tip="{tip}" aria-label="{label}: {tip.lower()}" aria-disabled="true">'
-                       f'<i class="ring"></i>{label}</span>')
-        else:
-            on = view == default
-            out.append(f'<button type="button" class="seg-item{" active" if on else ""}" data-view="{view}" '
-                       f'data-tip="{"Shown here" if on else tip}" data-off-tip="{tip}" aria-pressed="{str(on).lower()}">'
-                       f'<i class="dot"></i>{label}</button>')
-    return "".join(out)
-
-
 CSS = """
 .viz-root{color-scheme:light;--quote:#1a7f37;--page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#5f6368;--ink3:#8a8f98;--hair:#e7e7e7;--base:#c2c2c2;
- --ring:#e5e5e5;--series:#257de0;--hover:#f3f6fa;--look:#f5f5f5;--chip:#f5f5f5;--chip-edge:#e5e5e5;--seg-bg:#f5f5f5;--seg-edge:#e5e5e5;
- --seg-on:#ffffff;--seg-on-edge:#e5e5e5;--live:#1a7f37;--live-halo:rgba(26,127,55,.14);--live-glow:rgba(26,127,55,.35);
- --seg-hover:rgba(0,0,0,.05);--tip-bg:#191919;--tip-ink:#ffffff;--bar-bg:rgba(255,255,255,.66);--bar-edge:rgba(0,0,0,.08);
+ --ring:#e5e5e5;--series:#257de0;--hover:#f3f6fa;--look:#f5f5f5;--chip:#f5f5f5;--chip-edge:#e5e5e5;
+ --seg-hover:rgba(0,0,0,.05);--bar-bg:rgba(255,255,255,.66);--bar-edge:rgba(0,0,0,.08);
  --bar-shine:rgba(255,255,255,.9);--bar-gloss:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--quote:#3fb950;--page:#0a0a0a;--surface:#171717;
  --ink:#ededed;--ink2:#a3a3a3;--ink3:#737373;--hair:#262626;--base:#404040;--ring:#262626;--series:#338ced;--hover:#1f1f1f;--look:#1f1f1f;
- --chip:#262626;--chip-edge:#404040;--seg-bg:#171717;--seg-edge:#262626;--seg-on:#262626;--seg-on-edge:#404040;--live:#3fb950;
- --live-halo:rgba(63,185,80,.18);--live-glow:rgba(63,185,80,.55);--seg-hover:rgba(255,255,255,.06);--tip-bg:#262626;--tip-ink:#ededed;
+ --chip:#262626;--chip-edge:#404040;
+ --seg-hover:rgba(255,255,255,.06);
  --bar-bg:rgba(23,23,23,.55);--bar-edge:rgba(255,255,255,.08);--bar-shine:rgba(255,255,255,.07);
  --bar-gloss:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 70%)}}
 *{box-sizing:border-box} body{margin:0}
@@ -287,19 +263,10 @@ a{color:inherit}
 .topbar .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand{font-weight:650;letter-spacing:.01em} .brand span{color:var(--ink3);font-weight:400;margin:0 8px}
 .brand small{color:var(--ink2);font-weight:500;font-size:14px}
-.seeds{display:flex;align-items:center;gap:6px;font-size:13px} .seeds .lbl{color:var(--ink2);margin-right:4px}
-.seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--seg-bg);border:1px solid var(--seg-edge)}
-.seg-item{position:relative;display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;font:inherit;font-size:13px;
- color:var(--ink3);background:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.seg-item:not(.active):hover{color:var(--ink2);background:var(--seg-hover)}
-.seg-item[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);right:0;white-space:nowrap;
- background:var(--tip-bg);color:var(--tip-ink);border:1px solid var(--seg-edge);border-radius:8px;padding:5px 10px;font-size:12px;
- font-weight:500;box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:none;z-index:10}
-.seg-item .ring{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;opacity:.75}
-.seg-item .dot{width:8px;height:8px;border-radius:50%;background:var(--ink3)}
-.seg-item.active{color:var(--ink);background:var(--seg-on);border-color:var(--seg-on-edge);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.seg-item.active .dot{background:var(--live);box-shadow:0 0 0 3px var(--live-halo),0 0 10px var(--live-glow)}
-.seg-item:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--series);outline-offset:2px}
+.brand{min-width:0} .gh{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;color:var(--ink2);
+ transition:background-color .15s ease,color .15s ease} .gh:hover{color:var(--ink);background:var(--seg-hover)}
+.gh svg{width:22px;height:22px;fill:currentColor}
+[role=tab]:focus-visible,.gh:focus-visible{outline:2px solid var(--series);outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding:28px 24px 48px}
 h1{font-size:34px;line-height:1.15;margin:6px 0 8px;font-weight:700;letter-spacing:-.015em}
 .lede{font-size:16.5px;color:var(--ink2);margin:0}
@@ -354,21 +321,13 @@ table.m th{font-weight:600;font-size:12.5px;color:var(--ink2)} table.m .sub{disp
 .stage-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a3a3a3;font-weight:600;margin-bottom:10px}
 .gif{text-align:center} .gif img{max-width:100%;height:auto;border-radius:6px}
 code{font-size:12px}
-@media (max-width:960px){.kpis{grid-template-columns:1fr 1fr} .grid2,.panel-top,.steps{grid-template-columns:1fr} .topbar .in{flex-wrap:wrap}}
-@media (max-width:600px){.seeds .lbl{display:none} .seg-item{gap:5px;padding:4px 9px;white-space:nowrap}}
+@media (max-width:960px){.kpis{grid-template-columns:1fr 1fr} .grid2,.panel-top,.steps{grid-template-columns:1fr}}
 """
 
 JS = """
 const bar = document.querySelector('.topbar');            // plain at the top, glossy once the page scrolls
 const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 4);
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
-const segs = [...document.querySelectorAll('.seg-item[data-view]')];    // seed switcher
-function pick(s) {
-  segs.forEach(x => { const on = x === s; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on);
-                      x.dataset.tip = on ? 'Shown here' : x.dataset.offTip; });
-  document.querySelectorAll('.view').forEach(v => v.hidden = v.dataset.view !== s.dataset.view);
-}
-segs.forEach(s => s.addEventListener('click', () => pick(s)));
 const tabs = [...document.querySelectorAll('[role=tab]')];             // replay tabs
 function show(t) {
   tabs.forEach(x => x.setAttribute('aria-selected', x === t));
@@ -382,6 +341,12 @@ tabs.forEach((t, i) => {
   });
 });
 """
+
+GITHUB = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 '
+          '0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82'
+          '-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 '
+          '3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 '
+          '2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>')
 
 ICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"      # a ball and a candle
         "<rect width='32' height='32' rx='7' fill='%23171717'/><circle cx='11' cy='12' r='4.5' fill='%23ff3b30'/>"
@@ -400,10 +365,10 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
     avail = [s for s, i in seed_info.items() if i["status"] == "available"]
     if not avail:
         raise SystemExit(f"no run under {runs} has scoring version {E.SCORING_VERSION}")
-    views = {str(s): (f"seed {s}", seed_info[s]["models"], 1) for s in avail}
     if len(avail) > 1:
-        views["all"] = (f"mean of seeds {listing(avail)}", mean_view([seed_info[s] for s in avail]), len(avail))
-    default = "all" if "all" in views else str(avail[0])
+        scope, models = f"mean of seeds {listing(avail)}", mean_view([seed_info[s] for s in avail])
+    else:
+        scope, models = f"seed {avail[0]}", seed_info[avail[0]]["models"]
 
     indexes = sorted(assets.glob("replays_s*.json"))
     if replay_seed is not None:
@@ -417,8 +382,7 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
                 raise SystemExit(f"missing replay file {assets / f}")
     tabs, panels = replay_tabs(index)
 
-    result_views = "".join(f'<div class="view" data-view="{k}" {"" if k == default else "hidden"}>{results_view(m, name, n)}</div>'
-                           for k, (name, m, n) in views.items())
+    results = results_view(models, scope, len(avail))
     steps = "".join(f'<div class="step"><div class="num">{n}</div><div><h4>{e(t)}</h4><p>{d}</p></div></div>'
                     for n, t, d in STEPS)
     lede = ("When the camera looks away from an object and then back, does the world model redraw it where it really is "
@@ -433,33 +397,32 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
 <link rel="icon" href="{ICON}">
 <style>{CSS}</style></head><body><div class="viz-root">
 <div class="topbar"><div class="in"><div class="brand">Frozen World<span>·</span><small>Deep Learning, Fall 2026 · Project 3</small></div>
-<div class="seeds"><span class="lbl">Training seed</span><div class="seg" role="group" aria-label="Training seed">
-{seed_switcher(seed_info, views, default)}</div></div></div></div>
+<a class="gh" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Code on GitHub (opens in a new tab)" title="Code on GitHub">{GITHUB}</a></div></div>
 <main class="wrap">
 <header><h1>Frozen World</h1><p class="lede">{e(lede)}</p></header>
 
-<section class="block"><div class="section-head"><span class="n">01</span><h2>What is being measured</h2></div>
+<section class="block"><div class="section-head"><span class="n">01</span><h2>What's being measured</h2></div>
 <p class="intro">Each model is a small neural network that has learned to play a 2D game: given the last frames and the camera's
 move, it draws the next frame. Every model here draws on its own after the first 16 frames, the way it would run as a game, so it
 has to remember anything the camera can't see.</p>
 <div class="steps">{steps}</div>
 <div class="grid2">
-<div class="card"><h3>What we check at each return</h3><table class="key">
-<tr><td>{tag("correct")}</td><td>Drawn as it really is now.</td></tr>
-<tr><td>{tag("frozen")}</td><td>Drawn as it was last seen.</td></tr>
-<tr><td>{tag("missing")}</td><td>Nothing drawn there.</td></tr>
-<tr><td>{tag("wrong")}</td><td>Something else: a smear, or both versions.</td></tr></table></div>
 <div class="card"><h3>The five models</h3><table class="key">
 <tr><td>No fix</td><td>Never sees a hidden object come back in training.</td></tr>
 <tr><td>Data fix</td><td>Half its clips show a hidden object come back.</td></tr>
 <tr><td>Loss fix</td><td>Also trained to say where hidden objects are.</td></tr>
 <tr><td>Both fixes</td><td>The data fix and the loss fix together.</td></tr>
 <tr><td>Memory off</td><td>The data fix, but it sees only the last 4 frames.</td></tr>
-</table></div></div></section>
-<section class="block"><div class="section-head"><span class="n">02</span><h2>Results at a glance</h2></div>
+</table></div>
+<div class="card"><h3>What we check at each return</h3><table class="key">
+<tr><td>{tag("correct")}</td><td>Drawn as it really is now.</td></tr>
+<tr><td>{tag("frozen")}</td><td>Drawn as it was last seen.</td></tr>
+<tr><td>{tag("missing")}</td><td>Nothing drawn there.</td></tr>
+<tr><td>{tag("wrong")}</td><td>Something else: a smear, or both versions.</td></tr></table></div></div></section>
+<section class="block"><div class="section-head"><span class="n">02</span><h2>Results overview</h2></div>
 <p class="intro">Every number counts <b>returns</b>. Look-away clips turn the camera from the candle for 4 to 24 frames;
 test clips move it at random.</p>
-{result_views}</section>
+{results}</section>
 
 <section class="block"><div class="section-head"><span class="n">03</span><h2>Replays</h2></div>
 <p class="intro">Each replay plays a few clips frame by frame: the real game next to what each model draws at the same moment.

@@ -61,7 +61,8 @@ def test_page_shows_the_numbers_links_only_to_real_files_and_no_local_paths(tmp_
     _assets(tmp_path / "docs")
     page = site.build(runs, tmp_path / "docs").read_text()
     assert "77.2%" in page and "77%" in page                                # chart value and stat tile
-    assert 'data-tip="Being rescored"' in page and 'data-tip="Pending"' in page and 'data-tip="Shown here"' in page
+    assert f'<a class="gh" href="{site.REPO_URL}" target="_blank" rel="noopener"' in page   # header: the repo, in a new tab
+    assert "In short · seed 2" in page and "Training seed" not in page
     assert (tmp_path / "docs" / ".nojekyll").exists()
     links = re.findall(r'(?:src|href)="(assets/[^"]+)"', page)
     assert links and all((tmp_path / "docs" / l).exists() for l in links)
@@ -71,13 +72,12 @@ def test_page_shows_the_numbers_links_only_to_real_files_and_no_local_paths(tmp_
     assert "Only the model with memory on draws anything when the candle comes back" in page
 
 
-def test_two_available_seeds_open_on_their_mean(tmp_path):
+def test_two_available_seeds_show_their_mean(tmp_path):
     runs = _runs(tmp_path, [0, 2], correct={(0, "Data fix"): 0.5, (2, "Data fix"): 0.772})
     _assets(tmp_path / "docs")
     page = site.build(runs, tmp_path / "docs").read_text()
-    assert 'data-view="all"' in page and "63.6%" in page                  # (50% + 77.2%) / 2
-    shown = re.findall(r'<div class="view" data-view="(\w+)" (hidden)?>', page)
-    assert [v for v, h in shown if not h] == ["all"]                       # only the mean is visible at first
+    assert "In short · mean of seeds 0 and 2" in page and "63.6%" in page  # (50% + 77.2%) / 2
+    assert "50.0%" not in page and "77.2%" not in page                     # no per-seed numbers
 
 
 def test_build_refuses_without_any_current_runs_or_replays(tmp_path):
@@ -85,3 +85,4 @@ def test_build_refuses_without_any_current_runs_or_replays(tmp_path):
         site.build(_runs(tmp_path, [], [0]), tmp_path / "docs")
     with pytest.raises(SystemExit):
         site.build(_runs(tmp_path / "b", [2]), tmp_path / "docs2")         # no replays_s*.json yet
+
