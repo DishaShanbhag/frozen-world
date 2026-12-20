@@ -1,7 +1,10 @@
 """Loss analysis over a runs folder: hidden-state head probe, event galleries and the loss sweep.
 
     python scripts/loss_analysis.py --runs runs --data data
-    python scripts/loss_analysis.py --runs runs --data data --n-clips 1000 --device mps   # quicker
+    python scripts/loss_analysis.py --runs runs --data data --n-clips 1000                # quicker
+
+Use cpu or cuda: evaluate.evaluate accumulates in float64, which Apple's mps does not support.
+On one laptop CPU a run takes about 7 minutes on the full test set.
 
 Writes:
     results/figures/loss_sweep.png                         loss sweep (memory on, 50% returns), mean ± std over seeds
