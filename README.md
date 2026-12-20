@@ -58,6 +58,7 @@ scripts/
   error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   freeze_scores.py   freeze scores of every saved run, one file per run
   knowledge.py       probes every saved run and retrains the decoders of chosen ones
+  why_it_freezes.py  the numbers of notebook 05 in one file, and its figure (no models or GPU needed)
   export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
 notebooks/
@@ -68,7 +69,7 @@ notebooks/
   05_knowledge.ipynb Colab: does a model that draws nothing still know where the object is? Includes new training runs
   06_map_memory.ipynb Colab: map and transformer memories against the original one, and the 64 x 64 world
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
-results/             saved numbers (lookaway_curves.json, error_buildup.json) and figures/
+results/             saved numbers (lookaway_curves.json, error_buildup.json, why_it_freezes.json) and figures/
 docs/                results site, served by GitHub Pages
   play/              the playable demo: engine.js (the game, renderer and scoring), play.js, the exported models
 ```
@@ -320,6 +321,51 @@ Test set, by the frame the candle comes back:
 **Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the return-data model keeps 45 to 58% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
 
 Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 32 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Against seed 0's, the returns are also identical in all 32 scores, and every share is within 0.9 points.
+
+## Why it freezes, and does it know?
+
+`notebooks/05_knowledge.ipynb` asks two questions with new runs, seeds 0 and 2. Made by `scripts/why_it_freezes.py` from the notebook's results zip; every number is in `results/why_it_freezes.json`.
+
+![why it freezes](results/figures/why_it_freezes.png)
+
+**1. Freezing comes from the training clips.** Same model and settings as the return-data model (memory on, no hidden-state loss, 50% return clips), with one change: in the return clips nothing moves after frame 16, so whatever comes back into view looks just as it did when it left. The test clips are unchanged, and the candle keeps burning while hidden.
+
+Candle returns, seed 0 / seed 2 (%):
+
+| | Return clips move | Nothing moves in return clips |
+|---|---|---|
+| Test set, correct | 66.4 / 46.7 | 12.4 / 14.5 |
+| Test set, frozen | 1.6 / 0.7 | **77.2 / 72.7** |
+| Look-away set, correct | 82.2 / 80.6 | 3.9 / 6.1 |
+| Look-away set, frozen | 6.9 / 5.9 | **93.5 / 91.0** |
+| Free-running, test set, frozen | 1.9 / 0.9 | 41.4 / 43.5 |
+
+* **Not an artefact of the brightness cut-off.** With no cut-off (freeze score, both seeds pooled), 62% of test-set candle returns are drawn sharply at the last-seen height (median freeze score 0.89, where 1 is the last-seen height), and 70% on the look-away set (median 0.96). The return-data model draws 0.0% and 0.1% there.
+* **The ball freezes too, a little.** Frozen 3.3 / 3.1% of ball returns and wrong 8.6 / 8.6%, against 0.0 and under 2% for the return-data model.
+* **The pixel loss barely shows it.** Validation pixel loss is 0.01553 / 0.01554, against 0.01519 / 0.01521 for the return-data model.
+
+So, with this model and game, what the training clips show about returning objects decides whether it brings them back right, drops them, or freezes them. This shows that such data can cause freezing; it does not show that this is why any particular game engine freezes.
+
+**2. The memory knows more than the picture shows.** At every return we read the memory with a linear probe (ridge regression, fitted on the returns of 10,000 training clips) and ask for the candle's height and the ball's position. The probe is scored on the test set against two references: the last-seen value (candle 5.8 px, ball 11.0 px median error) and one constant guess (candle 3.2 px, ball 18.5 px).
+
+| Seed 0 / seed 2 | Probe error, candle (px) | Candle drawn correctly (%) | Probe error, ball (px) | Ball drawn correctly (%) |
+|---|---|---|---|---|
+| Memory off, every setting | 3.3 / 3.3 | 0.0 / 0.0 | 7.2 to 7.4 | 0.0 / 0.0 |
+| Memory on, no return clips | 1.85 / 2.02 | 1.4 / 0.9 | 6.10 / 5.65 | 0.0 / 0.0 |
+| Memory on, return clips | 1.41 / 1.49 | 66.4 / 46.7 | 5.91 / 5.54 | 0.0 / 0.2 |
+| Memory on, return clips, hidden-state loss | 1.46 / 1.55 | 0.2 / 0.0 | 2.22 / 2.32 | 0.0 / 0.0 |
+
+* **Every memory-on model knows the candle**, 1.3 to 2.0 px from the truth in every run (memory off: 3.3 px, no better than a constant guess). Whether it draws it ranges from 0 to 67%.
+* **The hidden-state loss teaches the memory where the ball is**: 1.8 to 2.6 px in every run with it, against 5.1 to 7.0 px in every memory-on run without it. **The ball is still not drawn**: at most 1.5% of ball returns are correct in any run (hidden-state loss 0.1, seed 2).
+
+**3. Is it only the decoder?** Two tests, both of which say no.
+
+* *Retrain the decoder alone* (1,500 steps on the 50% return clips, everything else frozen). The model with the hidden-state loss goes from 0.2 / 0.0% to 0.5 / 0.0% candle correct. The return-data model goes from 66.4 / 46.7% to 70.3 / 53.9%.
+* *Give the decoder the whole memory* (a second path that reads all of it, added to the usual local one, 892,841 parameters instead of 627,417). Retraining that decoder alone: 0.9 / 0.2%. Training the hidden-state-loss model from scratch with it: 4.1 / 0.3%.
+
+So the knowledge is there and a decoder that can see all of it still does not learn to use it in 1,500 steps, or in 6,000 with the hidden-state loss on. Why is open.
+
+**The wider decoder helps the return-data model a little:** candle correct 67.3 / 60.7% (from 66.4 / 46.7%), look-away 85.1 / 85.9% (from 82.2 / 80.6%), and free-running 46.0 / 35.5% (from 40.3 / 21.1%). Most of the gain is in seed 2, and the model is 42% larger, so this is a hint, not a result.
 
 ## Playable demo
 
