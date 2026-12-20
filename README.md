@@ -59,6 +59,7 @@ scripts/
   freeze_scores.py   freeze scores of every saved run, one file per run
   knowledge.py       probes every saved run and retrains the decoders of chosen ones
   why_it_freezes.py  the numbers of notebook 05 in one file, and its figure (no models or GPU needed)
+  map_memory.py      the numbers of notebook 06 in one file, and its figure (no models or GPU needed)
   export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
 notebooks/
@@ -69,7 +70,7 @@ notebooks/
   05_knowledge.ipynb Colab: does a model that draws nothing still know where the object is? Includes new training runs
   06_map_memory.ipynb Colab: map and transformer memories against the original one, and the 64 x 64 world
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
-results/             saved numbers (lookaway_curves.json, error_buildup.json, why_it_freezes.json) and figures/
+results/             saved numbers (lookaway_curves.json, error_buildup.json, why_it_freezes.json, map_memory.json) and figures/
 docs/                results site, served by GitHub Pages
   play/              the playable demo: engine.js (the game, renderer and scoring), play.js, the exported models
 ```
@@ -367,20 +368,56 @@ So the knowledge is there and a decoder that can see all of it still does not le
 
 **The wider decoder helps the return-data model a little:** candle correct 67.3 / 60.7% (from 66.4 / 46.7%), look-away 85.1 / 85.9% (from 82.2 / 80.6%), and free-running 46.0 / 35.5% (from 40.3 / 21.1%). Most of the gain is in seed 2, and the model is 42% larger, so this is a hint, not a result.
 
+## Can a better memory fix it?
+
+`notebooks/06_map_memory.ipynb` keeps everything else and changes only the memory. **Seed 0 only so far**; more seeds are running. Made by `scripts/map_memory.py` from the notebook's results zip; every number is in `results/map_memory.json`.
+
+* **Original memory**: the 8 x 8 grid that moves with the camera, so whatever leaves the view has no place of its own in it.
+* **Map memory**: the same network (627,417 parameters, the same as the original) on a grid as wide as the camera can travel. Each step it writes what it sees where the camera is, updates the whole map, including the parts nobody is looking at, and reads the part where the camera goes next. Its position on the map is the sum of the camera moves. That gives it two facts the original memory has to learn: how far one move shifts the view, and how far the camera can go. It is close to *Flow Equivariant World Models* (references, below).
+* **Transformer**: two attention layers over every past frame, 648,313 parameters.
+* **Big world**: 64 x 64 view, 256 px wide, with objects, speeds and camera step doubled; 1,020,633 parameters for both memories.
+
+![map memory](results/figures/map_memory.png)
+
+Candle returns drawn correctly, seed 0 (%):
+
+| | Original memory | **Map memory** | Transformer |
+|---|---|---|---|
+| Small world, test set | 66.4 | **90.8** | 22.5 |
+| Small world, look-away set | 82.2 | **94.6** | 39.9 |
+| Small world, free-running (test set) | 40.3 | **74.7** | 10.9 |
+| Small world, **no return clips**, test set | 1.4 | **55.1** | 0.0 |
+| Big world, test set | 63.4 | **96.6** | |
+| Big world, look-away set | 85.4 | **97.5** | |
+| Big world, free-running (test set) | 35.6 | **79.3** | |
+
+* **The map brings the candle back without return clips.** Trained only on clips where nothing hidden comes back, it draws 55% of candle returns correctly; the original memory draws 1.4%. With return clips, it reaches 91%.
+* **It holds up on its own frames.** Free-running, the map keeps 82% of its teacher-forced score in the small world (91 → 75) and the original memory 61% (66 → 40); in the big world, 82% against 56%.
+* **It scales.** In the 64 x 64 world the map draws 97% of candle returns correctly and the original memory 63%, about what it drew in the small world. Memory off still draws none.
+* **It does not freeze or guess.** Frozen is at most 0.1% teacher forced, and candle false alarms are 0.0%.
+* **Attention over past frames does worse than the original memory**: 22.5% with return clips, 0.0% without. What helps is where the memory keeps things, not a bigger or more general memory.
+* **The validation loss hardly moves:** 0.01513 for the map, 0.01519 for the original memory, 0.01523 for the transformer.
+
+**What it does not fix.**
+
+* **The ball.** The map draws 7.0% of ball returns correctly in the small world (the original memory 0.0%) and 3.5% in the big world. 12.7% and 14.1% are scored wrong: something is drawn, but not the ball where it is.
+* **Ghost balls when free-running.** On the test set, a ball is drawn in 37% of the frames where it is off screen, against 25% for the original memory (big world: 37% against 19%).
+* **One seed.** The data sweep shows seeds can differ by 20 points (66.4 against 46.7 for the original memory), so these numbers wait for seeds 1 and 2.
+
 ## Playable demo
 
-The results site has a **Live game** section: the real game with two of seed 2's models next to it, running in your browser. Move the camera, look away from the candle, look back, and see what each model draws. Each return is scored with the same rules as above.
+The results site has a **Live game** section: the real game with two of seed 0's models next to it, running in your browser. It opens with the return-data model (the original memory) next to the map memory; four other models can be picked. Move the camera, look away from the candle, look back, and see what each model draws. Each return is scored with the same rules as above.
 
 * **Two ways to run a model.** By default a model watches 16 real frames and then runs on its own frames, as in the results. Each model also has a switch that feeds it the real frames instead.
 * **Game and Raw views.** *Game* redraws a ball or candle the model painted solidly as a clean shape. *Raw* shows the model's own pixels, and scoring always uses those.
-* **How it runs.** The game is ported to JavaScript (`docs/play/engine.js`) and the models are exported to ONNX, about 2 MB each (`scripts/export_demo.py`). Nothing runs on a server.
+* **How it runs.** The game is ported to JavaScript (`docs/play/engine.js`) and the models are exported to ONNX, about 2 MB each (`scripts/export_demo.py`). The map memory also passes the camera's column on the map from one frame to the next. Nothing runs on a server.
 * **How it was checked.** The browser game and its scoring match the Python ones (`tests/test_demo.py`), and the page is driven in Chrome (`tests/test_play_browser.py`). The exported models match PyTorch within 0.00005 when given the real frames. On their own frames tiny rounding gaps can grow, so a few frames can differ from the report's runs.
 
 To export another seed and rebuild the page:
 
 ```bash
 pip install onnx onnxruntime
-python scripts/export_demo.py --runs runs --seed 2 --data data --out docs/play
+python scripts/export_demo.py --runs runs runs_memory --seed 0 --data data --out docs/play
 python scripts/site.py --runs runs --out docs
 python -m http.server -d docs      # then open http://localhost:8000 (the page needs a server, not a file)
 ```

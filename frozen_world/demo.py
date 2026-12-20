@@ -6,6 +6,7 @@ This module writes what the page loads:
 
     models/<run>.onnx   one step of a model: the last 4 frames, the camera move and the memory in; the next frame
                         (after the sigmoid, so in [0, 1]) and the memory out. The same step as WorldModel.step.
+                        A map memory also takes and returns "at", the camera's column on the map.
     world.json          the game settings, the scenery, the scoring settings, the run-in length, and the models
 
 Needs the onnx package to export, and onnxruntime to check the exported files against PyTorch.
@@ -25,12 +26,16 @@ from .render import scenery
 from .replay import ALWAYS_REAL, FIXES, MEMORY
 from .report import load_model
 
-MODELS = [*FIXES, MEMORY[0]]                    # (label, run name without "_s{seed}"), as on the results page
+MAP = ("Map memory", "mem1_aux0_train_ret50_map")
+MODELS = [*FIXES, MEMORY[0], MAP]               # (label, run name without "_s{seed}"), as on the results page
 ABOUT = {"Baseline": "Trained only on clips where nothing hidden ever comes back.",
          "Return data": "Half of its training clips show a hidden object coming back.",
          "Tracking loss": "Also trained to say where the ball and candle are, even when hidden.",
          "Data + loss": "Return data and the tracking loss together.",
-         "Memory off": "Trained on return data, but sees only the last 4 frames."}
+         "Memory off": "Trained on return data, but sees only the last 4 frames.",
+         "Map memory": "Return data, with a memory laid out like a map of the whole world, so what leaves the "
+                       "view keeps its place."}
+COLOURS = {**{label: colour for label, (colour, _) in LA.SERIES.items()}, "Map memory": "#6a4ce2"}
 RUNTIME = "1.31.1"                              # onnxruntime-web, loaded from the CDN by the page
 CDN = f"https://cdn.jsdelivr.net/npm/onnxruntime-web@{RUNTIME}/dist/"
 FORMAT = 1
@@ -54,22 +59,54 @@ class Step(torch.nn.Module):
         return torch.sigmoid(logits), h
 
 
+class MapStep(torch.nn.Module):
+    """Step for a map memory: also "at", the camera's column on the map, in (1,) as a float and out the same way."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.m = model
+
+    def forward(self, window, action, h, at):
+        m = self.m
+        a = action[:, :, None, None].expand(-1, -1, window.shape[2], window.shape[3])
+        s1 = m.e1(torch.cat([window, a], 1))
+        s2 = m.e2(s1)
+        move = (action[:, 2] - action[:, 0]).round()                     # one-hot (left, stay, right) -> -1, 0, 1
+        view, (h, at) = m._map_step(m.e3(s2), move, (h, at.round().long()))
+        logits, _ = m._decode(view, s1, s2)
+        return torch.sigmoid(logits), h, at.float()
+
+
+def is_map(c):
+    return c.get("core", "gru") == "map"
+
+
+def start(model, c):
+    """The page's starting memory for a model: h, and for a map memory the starting column (else None)."""
+    h = model.init_state(1, "cpu")
+    return (h[0], h[1].float()) if is_map(c) else (h, None)
+
+
 def export_model(run_dir, path, cfg=GameConfig()):
     """Write one model's step to path (ONNX). Returns the run's config."""
     model, c = load_model(run_dir, "cpu")
-    step = Step(model).eval()
     window = torch.zeros(1, 3 * c["k"], cfg.height, cfg.view_w)
     action = torch.tensor([[0.0, 1.0, 0.0]])
-    h = model.init_state(1, "cpu")
+    h, at = start(model, c)
+    if is_map(c):
+        step, args = MapStep(model).eval(), (window, action, h, at)
+        kw = dict(input_names=["window", "action", "h", "at"], output_names=["frame", "h_out", "at_out"])
+    else:
+        step, args = Step(model).eval(), (window, action, h)
+        kw = dict(input_names=["window", "action", "h"], output_names=["frame", "h_out"])
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    kw = dict(input_names=["window", "action", "h"], output_names=["frame", "h_out"], opset_version=17)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
-            torch.onnx.export(step, (window, action, h), str(path), dynamo=False, **kw)
+            torch.onnx.export(step, args, str(path), dynamo=False, opset_version=17, **kw)
         except TypeError:                                   # PyTorch before 2.5 has no dynamo argument
-            torch.onnx.export(step, (window, action, h), str(path), **kw)
+            torch.onnx.export(step, args, str(path), opset_version=17, **kw)
     return c
 
 
@@ -92,13 +129,18 @@ def check_export(run_dir, path, states, cfg=GameConfig(), context=16):
     for name, ctx in (("step", ALWAYS_REAL), ("free", context)):
         want = E.rollout(model, cfg, ctx)(sb, torch.device("cpu")).numpy()
         got = np.zeros_like(want)
+        h0, at0 = start(model, c)
         for i in range(len(real)):
             hist = [np.zeros_like(real[i, 0])] * (c["k"] - 1) + [real[i, 0]]
-            h = np.zeros((1, c["ch"], cfg.height // 4, cfg.view_w // 4), np.float32)
+            h, at = h0.numpy(), None if at0 is None else at0.numpy()
             for t in range(real.shape[1] - 1):
                 a = np.zeros((1, 3), np.float32)
                 a[0, int(states["action"][i, t]) + 1] = 1
-                frame, h = sess.run(None, {"window": np.concatenate(hist[-c["k"]:])[None], "action": a, "h": h})
+                feed = {"window": np.concatenate(hist[-c["k"]:])[None], "action": a, "h": h}
+                if at is None:
+                    frame, h = sess.run(None, feed)
+                else:
+                    frame, h, at = sess.run(None, {**feed, "at": at})
                 got[i, t] = frame[0]
                 hist.append(real[i, t + 1] if t + 1 < ctx else frame[0])
         gap = np.abs(got - want)
@@ -137,10 +179,13 @@ def world_spec(cfg=GameConfig(), models=(), seed=None, context=16, k=4, ch=64):
 
 
 def export(runs, seed, out, cfg=GameConfig(), check_states=None, log=print):
-    """Export the five models of one seed and write world.json to out. Returns the spec written.
+    """Export the models of one seed and write world.json to out. Returns the spec written.
 
+    runs: a folder, or several, holding the runs (the map memory is in runs_memory/). Every model of MODELS but
+    the map memory is required; the map memory is left out, with a note, when no folder has it for this seed.
     check_states: clips to check every exported model on (with onnxruntime); None skips the check.
     """
+    folders = [Path(r) for r in ([runs] if isinstance(runs, (str, Path)) else runs)]
     out = Path(out)
     (out / "world.json").unlink(missing_ok=True)            # the page shows the demo only once this export is whole
     keep = {f"{stem}_s{seed}.onnx" for _, stem in MODELS}
@@ -150,14 +195,21 @@ def export(runs, seed, out, cfg=GameConfig(), check_states=None, log=print):
     models = []
     for label, stem in MODELS:
         run = f"{stem}_s{seed}"
-        d = Path(runs) / run
-        if not (d / "model.pt").exists():
-            raise SystemExit(f"missing {d / 'model.pt'}")
+        d = next((f / run for f in folders if (f / run / "model.pt").exists()), None)
+        if d is None:
+            if (label, stem) == MAP:
+                log(f"{run}: not found, so the page has no map memory")
+                continue
+            raise SystemExit(f"missing {folders[0] / run / 'model.pt'}")
         rel = f"models/{run}.onnx"
         c = export_model(d, out / rel, cfg)
+        model, _ = load_model(d, "cpu")
+        h, at = start(model, c)
         entry = {"key": _key(label), "label": label, "run": run, "file": rel, "memory": bool(c["memory"]),
-                 "colour": LA.SERIES[label][0], "about": ABOUT[label], "bytes": (out / rel).stat().st_size,
-                 "free_running_candle_correct": _scores(d)}
+                 "colour": COLOURS[label], "about": ABOUT[label], "bytes": (out / rel).stat().st_size,
+                 "free_running_candle_correct": _scores(d), "memory_shape": list(h.shape[1:])}
+        if at is not None:
+            entry["at"] = float(at[0])
         if check_states is not None:
             entry["check"] = check_export(d, out / rel, check_states, cfg, c["rollout_context"])
         models.append(entry)
