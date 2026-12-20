@@ -3124,8 +3124,8 @@
  },
  "models": [
   {
-   "key": "no_fix",
-   "label": "No fix",
+   "key": "baseline",
+   "label": "Baseline",
    "run": "mem1_aux0_train_ret00_s2",
    "file": "models/mem1_aux0_train_ret00_s2.onnx",
    "memory": true,
@@ -3138,8 +3138,8 @@
    }
   },
   {
-   "key": "data_fix",
-   "label": "Data fix",
+   "key": "return_data",
+   "label": "Return data",
    "run": "mem1_aux0_train_ret50_s2",
    "file": "models/mem1_aux0_train_ret50_s2.onnx",
    "memory": true,
@@ -3152,8 +3152,8 @@
    }
   },
   {
-   "key": "loss_fix",
-   "label": "Loss fix",
+   "key": "tracking_loss",
+   "label": "Tracking loss",
    "run": "mem1_aux1_train_ret00_s2",
    "file": "models/mem1_aux1_train_ret00_s2.onnx",
    "memory": true,
@@ -3166,13 +3166,13 @@
    }
   },
   {
-   "key": "both_fixes",
-   "label": "Both fixes",
+   "key": "data_loss",
+   "label": "Data + loss",
    "run": "mem1_aux1_train_ret50_s2",
    "file": "models/mem1_aux1_train_ret50_s2.onnx",
    "memory": true,
    "colour": "#f2a600",
-   "about": "The data fix and the loss fix together.",
+   "about": "Return data and the tracking loss together.",
    "bytes": 1996498,
    "free_running_candle_correct": {
     "test": 0.0,
@@ -3186,7 +3186,7 @@
    "file": "models/mem0_aux0_train_ret50_s2.onnx",
    "memory": false,
    "colour": "#666666",
-   "about": "Trained like the data fix, but sees only the last 4 frames.",
+   "about": "Trained on return data, but sees only the last 4 frames.",
    "bytes": 1996666,
    "free_running_candle_correct": {
     "test": 0.1,

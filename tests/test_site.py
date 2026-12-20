@@ -57,7 +57,7 @@ def test_seed_status_comes_from_the_scoring_version(tmp_path):
 
 
 def test_page_shows_the_numbers_links_only_to_real_files_and_no_local_paths(tmp_path):
-    runs = _runs(tmp_path, [2], [0], correct={(2, "Data fix"): 0.772})
+    runs = _runs(tmp_path, [2], [0], correct={(2, "Return data"): 0.772})
     _assets(tmp_path / "docs")
     page = site.build(runs, tmp_path / "docs").read_text()
     assert "77.2%" in page and "77%" in page                                # chart value and stat tile
@@ -73,7 +73,7 @@ def test_page_shows_the_numbers_links_only_to_real_files_and_no_local_paths(tmp_
 
 
 def test_two_available_seeds_show_their_mean(tmp_path):
-    runs = _runs(tmp_path, [0, 2], correct={(0, "Data fix"): 0.5, (2, "Data fix"): 0.772})
+    runs = _runs(tmp_path, [0, 2], correct={(0, "Return data"): 0.5, (2, "Return data"): 0.772})
     _assets(tmp_path / "docs")
     page = site.build(runs, tmp_path / "docs").read_text()
     assert "In short · mean of seeds 0 and 2" in page and "63.6%" in page  # (50% + 77.2%) / 2

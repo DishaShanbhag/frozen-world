@@ -12,6 +12,7 @@ Needs the onnx package to export, and onnxruntime to check the exported files ag
 """
 
 import json
+import re
 import warnings
 from pathlib import Path
 
@@ -25,11 +26,11 @@ from .replay import ALWAYS_REAL, FIXES, MEMORY
 from .report import load_model
 
 MODELS = [*FIXES, MEMORY[0]]                    # (label, run name without "_s{seed}"), as on the results page
-ABOUT = {"No fix": "Trained only on clips where nothing hidden ever comes back.",
-         "Data fix": "Half of its training clips show a hidden object coming back.",
-         "Loss fix": "Also trained to say where the ball and candle are, even when hidden.",
-         "Both fixes": "The data fix and the loss fix together.",
-         "Memory off": "Trained like the data fix, but sees only the last 4 frames."}
+ABOUT = {"Baseline": "Trained only on clips where nothing hidden ever comes back.",
+         "Return data": "Half of its training clips show a hidden object coming back.",
+         "Tracking loss": "Also trained to say where the ball and candle are, even when hidden.",
+         "Data + loss": "Return data and the tracking loss together.",
+         "Memory off": "Trained on return data, but sees only the last 4 frames."}
 RUNTIME = "1.31.1"                              # onnxruntime-web, loaded from the CDN by the page
 CDN = f"https://cdn.jsdelivr.net/npm/onnxruntime-web@{RUNTIME}/dist/"
 FORMAT = 1
@@ -106,7 +107,7 @@ def check_export(run_dir, path, states, cfg=GameConfig(), context=16):
 
 
 def _key(label):
-    return label.lower().replace(" ", "_")
+    return re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")      # "Data + loss" -> "data_loss"
 
 
 def _scores(run_dir):

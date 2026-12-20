@@ -112,9 +112,9 @@ def test_the_camera_follows_the_keys_and_the_models_are_told_the_same_moves(brow
     assert st["actions"][t0:] == want and st["cam"] == cam and st["states"] == st["t"] + 1
     assert want != plan and st["t"] >= 18                  # an edge refused a move; the round is past the run-in
     spec = json.loads((DOCS / "play" / "world.json").read_text())
-    run = next(m["run"] for m in spec["models"] if m["key"] == "data_fix")
+    run = next(m["run"] for m in spec["models"] if m["key"] == "return_data")
     for mode, context, upto in (("real", 10 ** 9, st["t"]), ("own", spec["model"]["context"], 18)):
-        got = np.array(page.evaluate("([w, a, m]) => window.FrozenWorldPlay.rollout('data_fix', w, a, m)",
+        got = np.array(page.evaluate("([w, a, m]) => window.FrozenWorldPlay.rollout('return_data', w, a, m)",
                                      [st["world"], st["actions"], mode])).reshape(-1, 3, CFG.height, CFG.view_w)
         ref, cams = _onnx_frames(run, st["world"], st["actions"], context)
         assert cams[st["t"]] == st["cam"]
@@ -156,6 +156,6 @@ def test_a_return_while_the_models_still_watch_the_real_game_is_shown_but_not_co
     page.wait_for_timeout(300)
     st = page.evaluate(ST)
     assert [p["mode"] for p in st["panels"]] == ["real", "own"] and st["mode"] == "mixed"    # each model has its own switch
-    assert set(st["tally"]) == {"data_fix|real"} and sum(st["tally"]["data_fix|real"]["candle"].values()) == 1
+    assert set(st["tally"]) == {"return_data|real"} and sum(st["tally"]["return_data|real"]["candle"].values()) == 1
     assert "(real frames)" in page.locator(".pl-banner").inner_text()                         # the two feeds are told apart
     page.close()

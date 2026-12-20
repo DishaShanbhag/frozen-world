@@ -32,10 +32,10 @@ BASE_URL = "https://dishashanbhag.github.io/frozen-world"
 REPO_URL = "https://github.com/DishaShanbhag/frozen-world"          # the header icon opens it in a new tab
 SEEDS = (0, 1, 2)                                      # one per teammate
 STEMS = dict(RP.FIXES + RP.MEMORY[:1])                 # label -> run name without the seed
-MEMORY_NOTE = {"Memory off": "data fix, no memory"}
+MEMORY_NOTE = {"Memory off": "return data, no memory"}
 OUT_RGB = {"correct": "#2e7d32", "frozen": "#1565c0", "missing": "#9e9e9e", "wrong": "#c62828", "not scored": "#bdbdbd"}
-WHO = {"No fix": "the model with no fix", "Data fix": "the data fix", "Loss fix": "the loss fix",
-       "Both fixes": "the model with both fixes", "Memory off": "the model with memory off",
+WHO = {"Baseline": "the baseline", "Return data": "the return-data model", "Tracking loss": "the tracking-loss model",
+       "Data + loss": "the data + loss model", "Memory off": "the model with memory off",
        "Memory on": "the model with memory on", "Teacher forced": "the teacher-forced run",
        "Free-running": "the free-running run"}
 DREW = {"correct": "the right {o}", "frozen": "the old {o}", "missing": "nothing", "wrong": "something wrong",
@@ -125,15 +125,15 @@ def results_view(models, name, n):
         return models[label].get("sd", {}).get(obj, {}).get(k, 0.0)
     cand = {l: m["candle"]["correct"] for l, m in models.items()}
     best = max(cand, key=cand.get)
-    loss = max((cand[l] for l in ("Loss fix", "Both fixes") if l in cand), default=None)
+    loss = max((cand[l] for l in ("Tracking loss", "Data + loss") if l in cand), default=None)
     ball = max((models[l]["ball"]["correct"] for l, _ in RP.FIXES if l in models), default=None)
     off = cand.get("Memory off")
     scope = f"Mean of {n} seeds. " if n > 1 else ""
     tiles = [("Best model", big(cand[best]), f"of candle returns drawn correctly: {WHO[best]}. {scope}".strip())]
     if off is not None:
-        tiles.append(("Without memory", big(off), "Same training data as the data fix, but the model only sees the last 4 frames."))
+        tiles.append(("Without memory", big(off), "Same training data as the return-data model, but it only sees the last 4 frames."))
     if loss is not None:
-        tiles.append(("With the loss fix", big(loss), "Best of the loss fix alone and together with the data fix."))
+        tiles.append(("With the tracking loss", big(loss), "Best of tracking loss alone and data + loss."))
     if ball is not None:
         tiles.append(("The moving ball", big(ball), "of ball returns drawn correctly, best of the models with memory."))
     tiles_html = "".join(f'<div class="kpi"><div class="kpi-label">{e(a)}</div><div class="kpi-value">{b}</div>'
@@ -143,8 +143,8 @@ def results_view(models, name, n):
     said = [f"{big(cand[best])} with {WHO[best]}"]
     if off is not None and best != "Memory off":
         said.append(f"{big(off)} with memory off")
-    if loss is not None and best not in ("Loss fix", "Both fixes"):
-        said.append(f"{most(loss)} with the loss fix")
+    if loss is not None and best not in ("Tracking loss", "Data + loss"):
+        said.append(f"{most(loss)} with the tracking loss")
     said = "Candle returns drawn correctly: " + ", ".join(said) + "."
     if ball is not None:
         said += f" Ball returns: {most(ball)}."
@@ -198,11 +198,11 @@ def replay_tabs(index):
     """Tab buttons and panels, one per replay in replays_s{seed}.json."""
     seed = index["seed"]
     meta = {
-        "fixes": ("Each fix", "Does each fix help?",
+        "fixes": ("Training", "Which training brings the candle back?",
                   lambda r: f"The four models with memory, on look-away clips where the camera turns away for "
                             f"{listing(x['away'] for x in r['rows'])} frames."),
         "memory": ("Memory", "Does it need memory?",
-                   lambda r: "Two models trained the same way, with the data fix. The only difference is memory."),
+                   lambda r: "Two models trained the same way, on return data. The only difference is memory."),
         "lengths": ("Look-away length", "Does it remember after longer look-aways?",
                     lambda r: f"The best model ({r['columns'][0]['label'].lower()}) with the camera away for "
                               f"{listing(x['away'] for x in r['rows'])} frames."),
@@ -432,11 +432,11 @@ has to remember anything the camera can't see.</p>
 <div class="steps">{steps}</div>
 <div class="grid2">
 <div class="card"><h3>The five models</h3><table class="key">
-<tr><td>No fix</td><td>Never sees a hidden object come back in training.</td></tr>
-<tr><td>Data fix</td><td>Half its clips show a hidden object come back.</td></tr>
-<tr><td>Loss fix</td><td>Also trained to say where hidden objects are.</td></tr>
-<tr><td>Both fixes</td><td>The data fix and the loss fix together.</td></tr>
-<tr><td>Memory off</td><td>The data fix, but it sees only the last 4 frames.</td></tr>
+<tr><td>Baseline</td><td>Never sees a hidden object come back in training.</td></tr>
+<tr><td>Return data</td><td>Half its clips show a hidden object come back.</td></tr>
+<tr><td>Tracking loss</td><td>Also trained to say where hidden objects are.</td></tr>
+<tr><td>Data + loss</td><td>Return data and the tracking loss together.</td></tr>
+<tr><td>Memory off</td><td>Return data, but it sees only the last 4 frames.</td></tr>
 </table></div>
 <div class="card"><h3>What we check at each return</h3><table class="key">
 <tr><td>{tag("correct")}</td><td>Drawn as it really is now.</td></tr>

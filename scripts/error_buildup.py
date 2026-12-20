@@ -68,7 +68,7 @@ def main():
     fig = B.figure(saved, out / "figures" / "error_buildup.png")
     print(f"\nwrote {out / 'error_buildup.json'}" + (f", {fig} (+ .pdf)" if fig else ""))
     if not fig:
-        print("no figure: none of the scored runs is one it shows (memory on, or memory off with the data fix)")
+        print("no figure: none of the scored runs is one it shows (memory on, or memory off trained on return data)")
     if differ:
         raise SystemExit("CHECK FAILED: the two modes differ before the model runs on its own frames (first line "
                          "above), so the scores above are not a clean comparison")

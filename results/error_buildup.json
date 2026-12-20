@@ -15,7 +15,7 @@
  "pairs": "rows: outcome teacher forced; columns: free-running",
  "runs": {
   "mem1_aux0_train_ret00_s0": {
-   "fix": "No fix",
+   "fix": "Baseline",
    "memory": true,
    "seed": 0,
    "sets": {
@@ -323,7 +323,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux0_train_ret50_s0": {
-   "fix": "Data fix",
+   "fix": "Return data",
    "memory": true,
    "seed": 0,
    "sets": {
@@ -631,7 +631,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux1_train_ret00_s0": {
-   "fix": "Loss fix",
+   "fix": "Tracking loss",
    "memory": true,
    "seed": 0,
    "sets": {
@@ -939,7 +939,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux1_train_ret50_s0": {
-   "fix": "Both fixes",
+   "fix": "Data + loss",
    "memory": true,
    "seed": 0,
    "sets": {
@@ -1247,7 +1247,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux0_train_ret00_s0": {
-   "fix": "No fix",
+   "fix": "Baseline",
    "memory": false,
    "seed": 0,
    "sets": {
@@ -1555,7 +1555,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux0_train_ret50_s0": {
-   "fix": "Data fix",
+   "fix": "Return data",
    "memory": false,
    "seed": 0,
    "sets": {
@@ -1863,7 +1863,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux1_train_ret00_s0": {
-   "fix": "Loss fix",
+   "fix": "Tracking loss",
    "memory": false,
    "seed": 0,
    "sets": {
@@ -2171,7 +2171,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux1_train_ret50_s0": {
-   "fix": "Both fixes",
+   "fix": "Data + loss",
    "memory": false,
    "seed": 0,
    "sets": {
@@ -2479,7 +2479,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux0_train_ret00_s2": {
-   "fix": "No fix",
+   "fix": "Baseline",
    "memory": true,
    "seed": 2,
    "sets": {
@@ -2787,7 +2787,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux0_train_ret50_s2": {
-   "fix": "Data fix",
+   "fix": "Return data",
    "memory": true,
    "seed": 2,
    "sets": {
@@ -3095,7 +3095,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux1_train_ret00_s2": {
-   "fix": "Loss fix",
+   "fix": "Tracking loss",
    "memory": true,
    "seed": 2,
    "sets": {
@@ -3403,7 +3403,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem1_aux1_train_ret50_s2": {
-   "fix": "Both fixes",
+   "fix": "Data + loss",
    "memory": true,
    "seed": 2,
    "sets": {
@@ -3711,7 +3711,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux0_train_ret00_s2": {
-   "fix": "No fix",
+   "fix": "Baseline",
    "memory": false,
    "seed": 2,
    "sets": {
@@ -4019,7 +4019,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux0_train_ret50_s2": {
-   "fix": "Data fix",
+   "fix": "Return data",
    "memory": false,
    "seed": 2,
    "sets": {
@@ -4327,7 +4327,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux1_train_ret00_s2": {
-   "fix": "Loss fix",
+   "fix": "Tracking loss",
    "memory": false,
    "seed": 2,
    "sets": {
@@ -4635,7 +4635,7 @@
    "scored_on": "cuda (NVIDIA A100-SXM4-40GB), float32, TF32 convolutions"
   },
   "mem0_aux1_train_ret50_s2": {
-   "fix": "Both fixes",
+   "fix": "Data + loss",
    "memory": false,
    "seed": 2,
    "sets": {

@@ -26,7 +26,7 @@ async function setup(root) {
     models: Object.fromEntries(spec.models.map(m => [m.key, m])), base: new URL(root.dataset.world, location.href),
     sessions: {}, ort: null, view: "game", tally: {},
     running: false, busy: false, loaded: false, nextAt: 0, held: 0, tap: 0, plan: [],
-    panels: [{ key: "data_fix", mode: "own" }, { key: "no_fix", mode: "own" }].filter(p => p.key in Object.fromEntries(spec.models.map(m => [m.key, 1]))),
+    panels: [{ key: "return_data", mode: "own" }, { key: "baseline", mode: "own" }].filter(p => p.key in Object.fromEntries(spec.models.map(m => [m.key, 1]))),
   });
   build(root);
   newRound(seedFromHash() ?? 7);

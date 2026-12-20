@@ -387,7 +387,7 @@ def test_figure_draws_where_an_object_is_never_off_screen_at_some_frame(tmp_path
     s = _made_up(off=(0,) * 5 + (3,) * 58)                      # never off screen in frames 1 to 5
     s["frames"]["rollout"]["ghosts"] = {o: [0] * 5 + [1] * 58 for o in E.OBJECTS}
     assert np.isnan(B.curve(s, "rollout", "ghosts", "ball")[:5]).all()
-    saved = {"runs": dict(_run("Data fix", seed, test=s) for seed in (0, 2))}
+    saved = {"runs": dict(_run("Return data", seed, test=s) for seed in (0, 2))}
     fig = B.figure(saved, tmp_path / "f.png")                   # warnings are errors in this suite's strict runs
     assert fig.stat().st_size > 10_000
 
@@ -397,14 +397,14 @@ def test_panels_draw_each_mode_from_its_own_scores():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     seeds = [_made_up(pairs=(2, 0, 2, 0)), _made_up(pairs=(0, 0, 4, 0))]        # free-running correct: 50%, then 0%
-    groups = {"Data fix": seeds}
+    groups = {"Return data": seeds}
     lines = lambda ax, mode: [x for x in ax.lines if x.get_linewidth() == B.STYLE[mode]["lw"]]
     fig, (a, b) = plt.subplots(1, 2)
     try:
         B._by_frame_panel(a, groups, lambda s, m: B.curve(s, m, "rms"), "t", "s")
         (tf,), (fr,) = lines(a, "teacher_forced"), lines(a, "rollout")
         assert list(tf.get_xdata()) == list(range(1, 64)) and np.allclose(tf.get_ydata(), 1.0)     # sqrt(1e-4): 1%
-        assert np.allclose(fr.get_ydata(), 10.0) and fr.get_color() == B.LA.SERIES["Data fix"][0]
+        assert np.allclose(fr.get_ydata(), 10.0) and fr.get_color() == B.LA.SERIES["Return data"][0]
         B._returns_panel(b, [("test set", groups), ("look-away set", {})])
         (tf,), (fr,) = lines(b, "teacher_forced"), lines(b, "rollout")
         assert list(tf.get_ydata()) == [100.0] and list(fr.get_ydata()) == [25.0]                  # the mean of the seeds
@@ -416,15 +416,26 @@ def test_panels_draw_each_mode_from_its_own_scores():
 
 def test_footnote_names_only_the_seeds_drawn_and_mixed_data_is_refused(tmp_path):
     s = _made_up()
-    saved = {"runs": dict([_run("Data fix", 2, test=s), _run("Loss fix", 1, memory=False, test=s)])}
+    saved = {"runs": dict([_run("Return data", 2, test=s), _run("Tracking loss", 1, memory=False, test=s)])}
     assert B._seed_note(saved) == "seed 2"                      # seed 1 only has a run the figure leaves out
-    saved["runs"].update([_run("Data fix", 0, test=s), _run("No fix", 1, lookaway=s)])
+    saved["runs"].update([_run("Return data", 0, test=s), _run("Baseline", 1, lookaway=s)])
     assert B._seed_note(saved) == "mean of seeds 0, 1 and 2" and B._seed_note(saved, ("test",)) == "mean of seeds 0 and 2"
     assert B.mixed(saved) == [] and B.figure(saved, tmp_path / "ok.png")
 
     other = _made_up(events=5, pairs=(3, 0, 2, 0))              # the same set, but with another number of returns
-    saved["runs"].update([_run("Both fixes", 2, test=other)])
+    saved["runs"].update([_run("Data + loss", 2, test=other)])
     assert B.mixed(saved) == ["test"]
     with pytest.raises(ValueError, match="different data"):
         B.figure(saved, tmp_path / "no.png")
     assert not (tmp_path / "no.png").exists()
+
+
+def test_results_saved_under_the_old_model_names_are_read_with_the_new_ones(tmp_path):
+    f = tmp_path / "error_buildup.json"                          # written before Dec 20 ("Data fix", "No fix", ...)
+    f.write_text(json.dumps({"scoring_version": E.SCORING_VERSION, "format": B.FORMAT, "runs": {
+        "mem1_aux0_train_ret50_s2": {"fix": "Data fix", "memory": True, "seed": 2, "sets": {}},
+        "mem0_aux0_train_ret00_s2": {"fix": "No fix", "memory": False, "seed": 2, "sets": {}}}}))
+    saved = B.collect(tmp_path / "runs", tmp_path, f, seeds=(2,))
+    assert {r: rec["fix"] for r, rec in saved["runs"].items()} == {"mem1_aux0_train_ret50_s2": "Return data",
+                                                                   "mem0_aux0_train_ret00_s2": "Baseline"}
+    assert [n for n, _ in B._ordered(saved)] == ["mem1_aux0_train_ret50_s2", "mem0_aux0_train_ret00_s2"]

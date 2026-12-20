@@ -26,7 +26,7 @@ def test_world_spec_holds_what_the_page_needs():
                             "min_diff_ball": E.MIN_DIFF_BALL, "min_diff_candle": E.MIN_DIFF_CANDLE, "fill": E.FILL,
                             "spill": E.SPILL, "band": E.BAND}
     assert s["model"] == {"k": 4, "context": 16, "memory_shape": [64, 8, 8]} and demo.RUNTIME in s["runtime"]["url"]
-    assert [label for label, _ in demo.MODELS] == ["No fix", "Data fix", "Loss fix", "Both fixes", "Memory off"]
+    assert [label for label, _ in demo.MODELS] == ["Baseline", "Return data", "Tracking loss", "Data + loss", "Memory off"]
 
 
 def _save_runs(tmp, seed=2):
