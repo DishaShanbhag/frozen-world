@@ -107,9 +107,12 @@ def test_play_section_appears_only_when_the_demo_is_exported(tmp_path):
         (play / f).write_text("x")
     page = site.build(runs, tmp_path / "docs").read_text()
     assert 'id="play" class="pl" data-world="play/world.json"' in page
-    assert '<script type="module" src="play/play.js"></script>' in page and 'href="play/play.css"' in page
+    v = site.play_version(tmp_path / "docs")                              # a cached script is never mixed with new files
+    assert f'<script type="module" src="play/play.js?v={v}"></script>' in page and f'href="play/play.css?v={v}"' in page
     order = [page.index(f'<span class="n">{n}</span><h2>{h}') for n, h in
              (("02", "Live game"), ("03", "Results overview"), ("04", "Replays"))]
     assert order == sorted(order)                                         # the game comes before the results
-    links = re.findall(r'(?:src|href|data-world)="(play/[^"]+)"', page)
+    links = re.findall(r'(?:src|href|data-world)="(play/[^"?]+)', page)
     assert len(links) == 3 and all((tmp_path / "docs" / l).exists() for l in links)
+    (play / "play.js").write_text("y")                                    # the game changes: so does its link
+    assert f"play/play.js?v={v}" not in site.build(runs, tmp_path / "docs").read_text()

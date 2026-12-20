@@ -19,20 +19,28 @@ if (root) setup(root).catch(e => { console.error(e); root.append(`The game could
 // ---------------------------------------------------------------------------------------------------------
 
 async function setup(root) {
-  const spec = await (await fetch(root.dataset.world)).json();
+  const spec = await (await fetch(root.dataset.world, { cache: "no-cache" })).json();   // never a stale copy
   Object.assign(S, {
     spec, cfg: spec.game, sc: spec.scoring, scen: Float32Array.from(spec.scenery), k: spec.model.k,
     ctx: spec.model.context, T: spec.game.clip_len, hShape: spec.model.memory_shape,
     models: Object.fromEntries(spec.models.map(m => [m.key, m])), base: new URL(root.dataset.world, location.href),
     sessions: {}, ort: null, view: "game", tally: {},
     running: false, busy: false, loaded: false, nextAt: 0, held: 0, tap: 0, plan: [],
-    panels: [{ key: "return_data", mode: "own" }, { key: "baseline", mode: "own" }].filter(p => p.key in Object.fromEntries(spec.models.map(m => [m.key, 1]))),
+    panels: firstPanels(spec.models),
   });
   build(root);
   newRound(seedFromHash() ?? 7);
   draw();
   requestAnimationFrame(loop);
   if (seedFromHash() !== null) root.closest("section")?.scrollIntoView();    // a link to a world opens at the game
+}
+
+// The two models shown at first: the return-data model and the baseline, or else the first ones the world file has,
+// so a world file with other model names still starts.
+function firstPanels(models) {
+  const keys = models.map(m => m.key), picked = ["return_data", "baseline"].filter(k => keys.includes(k));
+  for (const k of keys) if (picked.length < 2 && !picked.includes(k)) picked.push(k);
+  return picked.map(key => ({ key, mode: "own" }));
 }
 
 const el = (tag, attrs = {}, ...kids) => {

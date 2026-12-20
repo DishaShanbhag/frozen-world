@@ -17,6 +17,7 @@ written from the numbers and outcomes, so they stay true when new seeds arrive.
 """
 
 import argparse
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -357,6 +358,12 @@ STEPS = [("1", "The camera watches", "A red ball bounces and a green candle burn
          ("3", "It looks back", "The moment it is back on screen is a <b>return</b>. We check what the model drew.")]
 
 
+def play_version(out):
+    """A short hash of the game's files, put on their links so a browser never mixes a cached script with new files."""
+    d = Path(out) / "play"
+    return hashlib.sha256(b"".join((d / n).read_bytes() for n in ("play.js", "play.css", "engine.js", "world.json"))).hexdigest()[:10]
+
+
 def play_section(out):
     """The Play section, when the demo is exported into out/play (scripts/export_demo.py); "" otherwise."""
     f = Path(out) / "play" / "world.json"
@@ -418,7 +425,7 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
 <meta property="og:title" content="Frozen World"><meta property="og:description" content="{e(lede)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{e(base_url)}/">
 <meta property="og:image" content="{e(base_url)}/assets/{e(first_still)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{ICON}">{'<link rel="stylesheet" href="play/play.css">' if play else ""}
+<link rel="icon" href="{ICON}">{f'<link rel="stylesheet" href="play/play.css?v={play_version(out)}">' if play else ""}
 <style>{CSS}</style></head><body><div class="viz-root">
 <div class="topbar"><div class="in"><div class="brand">Frozen World<span>·</span><small>Deep Learning, Fall 2026 · Project 3</small></div>
 <a class="gh" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Code on GitHub (opens in a new tab)" title="Code on GitHub">{GITHUB}</a></div></div>
@@ -455,7 +462,7 @@ Replays are from seed {index["seed"]}. Pick a question below.</p>
 <div class="viewer"><div role="tablist" aria-label="Replays">{tabs}</div>{panels}</div></section>
 
 </main></div>
-<script>{JS}</script>{'<script type="module" src="play/play.js"></script>' if play else ""}</body></html>"""
+<script>{JS}</script>{f'<script type="module" src="play/play.js?v={play_version(out)}"></script>' if play else ""}</body></html>"""
     out.mkdir(parents=True, exist_ok=True)
     (out / ".nojekyll").write_text("")
     (out / "index.html").write_text(page)
