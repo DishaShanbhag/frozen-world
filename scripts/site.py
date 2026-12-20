@@ -17,7 +17,6 @@ written from the numbers and outcomes, so they stay true when new seeds arrive.
 """
 
 import argparse
-from datetime import datetime, timezone
 import html
 import json
 from pathlib import Path
@@ -29,7 +28,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from frozen_world import evaluate as E, replay as RP   # noqa: E402
 
-REPO = "https://github.com/DishaShanbhag/frozen-world"
 BASE_URL = "https://dishashanbhag.github.io/frozen-world"
 SEEDS = (0, 1, 2)                                      # one per teammate
 STEMS = dict(RP.FIXES + RP.MEMORY[:1])                 # label -> run name without the seed
@@ -140,32 +138,29 @@ def results_view(models, name, n):
     tiles_html = "".join(f'<div class="kpi"><div class="kpi-label">{e(a)}</div><div class="kpi-value">{b}</div>'
                          f'<div class="kpi-sub">{e(c)}</div></div>' for a, b, c in tiles)
 
-    said = [f"The candle comes back best with {WHO[best]}: {big(cand[best])} of its returns are drawn correctly."]
-    rate = lambda x: ("never right (0%)" if x == 0 else f"almost never right ({big(x)})" if x < 0.05
-                      else f"right {big(x)} of the time")
-    if off is not None:
-        said.append(f"With memory off it is {rate(off)}.")
-    if loss is not None:
-        said.append("With the loss fix, alone or with the data fix, it is " +
-                    ("never right (0%)." if loss == 0 else f"right at most {big(loss)} of the time."))
+    most = lambda x: ("" if x == 0 else "at most ") + big(x)
+    said = [f"{big(cand[best])} with {WHO[best]}"]
+    if off is not None and best != "Memory off":
+        said.append(f"{big(off)} with memory off")
+    if loss is not None and best not in ("Loss fix", "Both fixes"):
+        said.append(f"{most(loss)} with the loss fix")
+    said = "Candle returns drawn correctly: " + ", ".join(said) + "."
     if ball is not None:
-        said.append(f"The ball, which keeps moving while hidden, is drawn correctly at most {big(ball)} of the time.")
+        said += f" Ball returns: {most(ball)}."
 
     events = next(iter(models.values()))["candle"]["events"]
     per = " per seed" if n > 1 else " per model"
-    chart1 = bars("Candle drawn correctly when it comes back", "Higher is better",
-                  f"Out of <b>{events:,.0f} moments</b>{per} when the candle comes back into view in the look-away clips, how "
-                  "often the model drew it in the right place <i>and</i> at the right height (it burns down while out of view).",
+    chart1 = bars("Candle returns drawn correctly", "Higher is better",
+                  f"Out of <b>{events:,.0f} returns</b>{per} in the look-away clips.",
                   [(l, MEMORY_NOTE.get(l, "memory on"), m["candle"]["correct"],
                     [(m["candle"][k], sd(l, "candle", k)) for k in ("correct", "frozen", "missing", "wrong")])
                    for l, m in models.items()], ["Correct", "Frozen", "Missing", "Wrong"], n)
-    chart2 = bars("Ghost balls: drawn when it isn't on screen", "Lower is better",
-                  "In the test clips, the share of frames where the ball is really <b>off screen</b> but the model still draws "
-                  "one. A model that remembers where the ball went should not invent one.",
+    chart2 = bars("Ghost balls: drawn while off screen", "Lower is better",
+                  "How often a ball is drawn in test-clip frames where it is <b>off screen</b>.",
                   [(l, MEMORY_NOTE.get(l, "memory on"), m["ball"]["false_alarm"],
                     [(m["ball"][k], sd(l, "ball", k)) for k in ("false_alarm", "correct")])
                    for l, m in models.items()], ["Ghost balls", "Ball returns correct"], n)
-    return (f'<div class="takeaway"><b>In short · {e(name)}</b>{" ".join(e(x) for x in said)}</div>'
+    return (f'<div class="takeaway"><b>In short · {e(name)}</b>{e(said)}</div>'
             f'<div class="kpis">{tiles_html}</div><div class="grid2">{chart1}{chart2}</div>')
 
 
@@ -231,12 +226,6 @@ def replay_tabs(index):
         body = "".join(f'<tr><td><b>{e(c["label"])}</b><span class="sub">{e(c["note"])}</span></td>'
                        + "".join(f"<td>{tag(x['outcomes'][j])}</td>" for x in r["rows"]) + "</tr>"
                        for j, c in enumerate(r["columns"]))
-        stills = "".join(f'<a href="assets/{e(p)}" target="_blank" rel="noopener"><img src="assets/{e(p)}" '
-                         f'alt="Key frames of one clip" loading="lazy"></a>' for p in r["stills"])
-        stills_html = (f'<div class="stills"><div class="stage-label">Still pictures for the written report</div>'
-                       f'<p>A PDF can\'t play a GIF, so each still shows six moments from one clip: last seen, out of '
-                       f'view, just before, back in view, 4 frames later. Click one to open it full size.</p>{stills}</div>'
-                       if stills else "")
         panels += (f'<section role="tabpanel" id="p-{k}" aria-labelledby="t-{k}" {"" if i == 0 else "hidden"}>'
                    f'<div class="panel-top"><div><h3>{e(q)}</h3><p>{e(what(r))}</p><div class="look"><b>What to look for'
                    f'</b><p>{e(look_for(r) + extra.get(k, lambda r: "")(r))}</p></div></div>'
@@ -244,9 +233,13 @@ def replay_tabs(index):
                    f'<table class="m"><tr><th>{e(r["object"].capitalize())} when it came back</th>{heads}</tr>{body}'
                    f'</table></div></div><div class="stage"><div class="stage-label">Replay · seed {seed} · loops, and '
                    f'pauses 1.5 s at each return</div><div class="gif"><img src="assets/{e(r["gif"])}" '
-                   f'alt="{e(q)}: replay" loading="{"eager" if i == 0 else "lazy"}"></div>{stills_html}</div></section>')
+                   f'alt="{e(q)}: replay" loading="{"eager" if i == 0 else "lazy"}"></div></div></section>')
     return tabs, panels
 
+
+# ----------------------------------------------------------------------------
+# Page
+# ----------------------------------------------------------------------------
 
 def seed_switcher(seeds, views, default):
     """Header control: the mean (with 2+ seeds), then each seed; unavailable seeds are greyed with their status."""
@@ -272,17 +265,13 @@ def seed_switcher(seeds, views, default):
     return "".join(out)
 
 
-# ----------------------------------------------------------------------------
-# Page
-# ----------------------------------------------------------------------------
-
 CSS = """
-.viz-root{color-scheme:light;--page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#5f6368;--ink3:#8a8f98;--hair:#e7e7e7;--base:#c2c2c2;
+.viz-root{color-scheme:light;--quote:#1a7f37;--page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#5f6368;--ink3:#8a8f98;--hair:#e7e7e7;--base:#c2c2c2;
  --ring:#e5e5e5;--series:#257de0;--hover:#f3f6fa;--look:#f5f5f5;--chip:#f5f5f5;--chip-edge:#e5e5e5;--seg-bg:#f5f5f5;--seg-edge:#e5e5e5;
  --seg-on:#ffffff;--seg-on-edge:#e5e5e5;--live:#1a7f37;--live-halo:rgba(26,127,55,.14);--live-glow:rgba(26,127,55,.35);
  --seg-hover:rgba(0,0,0,.05);--tip-bg:#191919;--tip-ink:#ffffff;--bar-bg:rgba(255,255,255,.66);--bar-edge:rgba(0,0,0,.08);
  --bar-shine:rgba(255,255,255,.9);--bar-gloss:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0a0a0a;--surface:#171717;
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--quote:#3fb950;--page:#0a0a0a;--surface:#171717;
  --ink:#ededed;--ink2:#a3a3a3;--ink3:#737373;--hair:#262626;--base:#404040;--ring:#262626;--series:#338ced;--hover:#1f1f1f;--look:#1f1f1f;
  --chip:#262626;--chip-edge:#404040;--seg-bg:#171717;--seg-edge:#262626;--seg-on:#262626;--seg-on-edge:#404040;--live:#3fb950;
  --live-halo:rgba(63,185,80,.18);--live-glow:rgba(63,185,80,.55);--seg-hover:rgba(255,255,255,.06);--tip-bg:#262626;--tip-ink:#ededed;
@@ -312,8 +301,8 @@ a{color:inherit}
 .seg-item.active .dot{background:var(--live);box-shadow:0 0 0 3px var(--live-halo),0 0 10px var(--live-glow)}
 .seg-item:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--series);outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding:28px 24px 48px}
-h1{font-size:34px;line-height:1.15;margin:6px 0 2px;font-weight:700;letter-spacing:-.015em}
-.subtitle{font-size:20px;font-weight:500;color:var(--ink);margin:0 0 10px} .lede{font-size:16.5px;color:var(--ink2);margin:0}
+h1{font-size:34px;line-height:1.15;margin:6px 0 8px;font-weight:700;letter-spacing:-.015em}
+.lede{font-size:16.5px;color:var(--ink2);margin:0}
 section.block{margin-top:36px}
 .section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
 .section-head .n{font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums}
@@ -330,7 +319,7 @@ table.key{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}
 table.key td{padding:7px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
 table.key tr:last-child td{border-bottom:0} table.key td:first-child{white-space:nowrap;font-weight:600;width:1%}
 .tag{display:inline-block;font-weight:600;font-size:12.5px;padding:1px 8px;border-radius:4px;line-height:1.5}
-.takeaway{background:var(--surface);border:1px solid var(--ring);border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.takeaway{border-left:3px solid var(--quote);padding:2px 0 2px 16px;margin:4px 0 18px}
 .takeaway b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
 .kpi-label{font-size:13.5px;color:var(--ink2);font-weight:600} .kpi-value{font-size:36px;font-weight:600;margin:2px 0;letter-spacing:-.01em}
@@ -348,8 +337,6 @@ table.t{border-collapse:collapse;margin-top:8px;font-size:13px;font-variant-nume
 table.t td,table.t th{padding:4px 10px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
 .tnote{color:var(--ink3);font-size:12px;margin:6px 0 0}
 .viewer{background:var(--surface);border:1px solid var(--ring);border-radius:16px;overflow:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--ink2);margin:0 0 14px}
-.legend span{display:inline-flex;align-items:center;gap:8px} .sw{display:inline-block;width:14px;height:14px;border-radius:3px}
 [role=tablist]{display:flex;gap:6px;border-bottom:1px solid var(--hair);padding:12px 14px;overflow-x:auto}
 [role=tab]{font:inherit;font-size:14px;background:none;border:1px solid transparent;border-radius:999px;padding:6px 14px;color:var(--ink2);
  cursor:pointer;white-space:nowrap}
@@ -366,11 +353,9 @@ table.m th{font-weight:600;font-size:12.5px;color:var(--ink2)} table.m .sub{disp
 .stage{background:#181818;border:1px solid #262626;border-radius:16px;padding:16px;color:#ededed}
 .stage-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a3a3a3;font-weight:600;margin-bottom:10px}
 .gif{text-align:center} .gif img{max-width:100%;height:auto;border-radius:6px}
-.stills{margin-top:20px;border-top:1px solid #262626;padding-top:16px} .stills p{color:#a3a3a3;font-size:13.5px;margin:0 0 12px}
-.stills a img{width:calc(33.3% - 10px);min-width:260px;max-width:100%;border-radius:10px;margin:0 10px 10px 0;border:1px solid #262626}
-footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--hair);color:var(--ink2);font-size:12.5px}
 code{font-size:12px}
 @media (max-width:960px){.kpis{grid-template-columns:1fr 1fr} .grid2,.panel-top,.steps{grid-template-columns:1fr} .topbar .in{flex-wrap:wrap}}
+@media (max-width:600px){.seeds .lbl{display:none} .seg-item{gap:5px;padding:4px 9px;white-space:nowrap}}
 """
 
 JS = """
@@ -402,12 +387,9 @@ ICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0
         "<rect width='32' height='32' rx='7' fill='%23171717'/><circle cx='11' cy='12' r='4.5' fill='%23ff3b30'/>"
         "<rect x='19' y='11' width='5' height='15' rx='1' fill='%2330d158'/></svg>")
 
-STEPS = [("1", "The camera watches", "Each clip is 64 frames of a small game: a red ball bouncing, a green candle burning down, "
-          "and blue scenery. The model sees the frames and draws the next one."),
-         ("2", "It looks away", "The camera pans so the ball or candle leaves the view. Nothing on screen shows where it is "
-          "now, so the model has to remember it."),
-         ("3", "It looks back", "The first frame the object is back on screen is a <b>return</b>. We check what the model "
-          "drew there.")]
+STEPS = [("1", "The camera watches", "A red ball bounces and a green candle burns down. The model draws each next frame."),
+         ("2", "It looks away", "The ball or candle leaves the view, so the model has to remember it."),
+         ("3", "It looks back", "The moment it is back on screen is a <b>return</b>. We check what the model drew.")]
 
 
 def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
@@ -442,13 +424,10 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
     lede = ("When the camera looks away from an object and then back, does the world model redraw it where it really is "
             "now, freeze it where it was, or lose it?")
     first_still = next((p for r in index["replays"] for p in r["stills"]), index["replays"][0]["gif"])
-    built = datetime.now(timezone.utc).strftime("%d %b %Y")
-    status = ", ".join(f"seed {s} {'shown' if i['status'] == 'available' else 'being rescored' if i['status'] == 'rescoring' else 'pending'}"
-                       for s, i in seed_info.items())
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frozen World · Object-return evaluation</title>
+<title>Frozen World</title>
 <meta name="description" content="{e(lede)}">
-<meta property="og:title" content="Frozen World · Object-return evaluation"><meta property="og:description" content="{e(lede)}">
+<meta property="og:title" content="Frozen World"><meta property="og:description" content="{e(lede)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{e(base_url)}/">
 <meta property="og:image" content="{e(base_url)}/assets/{e(first_still)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{ICON}">
@@ -457,7 +436,7 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
 <div class="seeds"><span class="lbl">Training seed</span><div class="seg" role="group" aria-label="Training seed">
 {seed_switcher(seed_info, views, default)}</div></div></div></div>
 <main class="wrap">
-<header><h1>Frozen World</h1><p class="subtitle">Object-return evaluation</p><p class="lede">{e(lede)}</p></header>
+<header><h1>Frozen World</h1><p class="lede">{e(lede)}</p></header>
 
 <section class="block"><div class="section-head"><span class="n">01</span><h2>What is being measured</h2></div>
 <p class="intro">Each model is a small neural network that has learned to play a 2D game: given the last frames and the camera's
@@ -466,36 +445,27 @@ has to remember anything the camera can't see.</p>
 <div class="steps">{steps}</div>
 <div class="grid2">
 <div class="card"><h3>What we check at each return</h3><table class="key">
-<tr><td>{tag("correct")}</td><td>Drawn where it really is now. For the candle, also at its new, shorter height.</td></tr>
-<tr><td>{tag("frozen")}</td><td>Drawn exactly as it was last seen, as if time stopped while nobody looked.</td></tr>
-<tr><td>{tag("missing")}</td><td>Nothing drawn there: the model has forgotten it.</td></tr>
-<tr><td>{tag("wrong")}</td><td>Something else: a smear, both versions, or paint spilling around it.</td></tr></table></div>
+<tr><td>{tag("correct")}</td><td>Drawn as it really is now.</td></tr>
+<tr><td>{tag("frozen")}</td><td>Drawn as it was last seen.</td></tr>
+<tr><td>{tag("missing")}</td><td>Nothing drawn there.</td></tr>
+<tr><td>{tag("wrong")}</td><td>Something else: a smear, or both versions.</td></tr></table></div>
 <div class="card"><h3>The five models</h3><table class="key">
-<tr><td>No fix</td><td>Trained only on clips where nothing hidden ever comes back.</td></tr>
-<tr><td>Data fix</td><td>Half of its training clips show a hidden object coming back.</td></tr>
-<tr><td>Loss fix</td><td>Also trained to say where the ball and candle are, even when hidden.</td></tr>
+<tr><td>No fix</td><td>Never sees a hidden object come back in training.</td></tr>
+<tr><td>Data fix</td><td>Half its clips show a hidden object come back.</td></tr>
+<tr><td>Loss fix</td><td>Also trained to say where hidden objects are.</td></tr>
 <tr><td>Both fixes</td><td>The data fix and the loss fix together.</td></tr>
-<tr><td>Memory off</td><td>Trained like the data fix, but sees only the last 4 frames. All others keep a running memory.</td></tr>
+<tr><td>Memory off</td><td>The data fix, but it sees only the last 4 frames.</td></tr>
 </table></div></div></section>
-
 <section class="block"><div class="section-head"><span class="n">02</span><h2>Results at a glance</h2></div>
-<p class="intro">Every number counts <b>returns</b>. The look-away clips are scripted: the camera watches the candle, turns away
-for 4 to 24 frames, then turns back. The test clips move the camera at random. Pick a seed at the top right.</p>
+<p class="intro">Every number counts <b>returns</b>. Look-away clips turn the camera from the candle for 4 to 24 frames;
+test clips move it at random.</p>
 {result_views}</section>
 
 <section class="block"><div class="section-head"><span class="n">03</span><h2>Replays</h2></div>
 <p class="intro">Each replay plays a few clips frame by frame: the real game next to what each model draws at the same moment.
 Replays are from seed {index["seed"]}. Pick a question below.</p>
-<div class="legend"><span><i class="sw" style="background:#000;outline:2px solid #fff;outline-offset:-5px;box-shadow:0 0 0 1px #555"></i>Top strip: the whole world; white box = camera view</span>
-<span><i class="sw" style="background:#78909c"></i>Blue-grey border: model still shown the real game (first 16 frames)</span>
-<span><i class="sw" style="background:#ef6c00"></i>Orange border: model running on its own</span>
-<span><i class="sw" style="background:#fdd835"></i>Yellow bar: an object just came back (the replay pauses)</span></div>
 <div class="viewer"><div role="tablist" aria-label="Replays">{tabs}</div>{panels}</div></section>
 
-<footer>Numbers come from each run's <code>results.json</code> (scoring version {E.SCORING_VERSION}); {status}. The result tags
-come from the same scoring, run on exactly the clips shown, and clips are picked by a fixed rule, never by how a model did.
-Built {built} with <code>scripts/replay.py</code> and <code>scripts/site.py</code> ·
-<a href="{REPO}">source on GitHub</a>.</footer>
 </main></div>
 <script>{JS}</script></body></html>"""
     out.mkdir(parents=True, exist_ok=True)

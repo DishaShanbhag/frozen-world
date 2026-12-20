@@ -65,6 +65,7 @@ def test_page_shows_the_numbers_links_only_to_real_files_and_no_local_paths(tmp_
     assert (tmp_path / "docs" / ".nojekyll").exists()
     links = re.findall(r'(?:src|href)="(assets/[^"]+)"', page)
     assert links and all((tmp_path / "docs" / l).exists() for l in links)
+    assert links == ["assets/replay_memory_s2.gif"]                         # the replay; the stills are not on the page
     for local in ("file://", "/Users/", "/private/", "/content/"):
         assert local not in page
     assert "Only the model with memory on draws anything when the candle comes back" in page
