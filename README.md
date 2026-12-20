@@ -48,6 +48,7 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   lookaway.py        look-away curves: candle returns by time out of view and burn rate
   buildup.py         error build-up: every grid run scored teacher forced and free-running, frame by frame
   freeze.py          freeze score: where a returning object is drawn, from true (0) to last seen (1), no cut-off
+  knowledge.py       know or draw: what the memory holds at a return, and decoders retrained on a frozen memory
   demo.py            the playable demo: one seed's models exported for the browser (ONNX), and the game settings
 scripts/
   make_data.py       builds every dataset
@@ -56,6 +57,7 @@ scripts/
   lookaway_curves.py scores every seed's saved models and draws the look-away figure
   error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   freeze_scores.py   freeze scores of every saved run, one file per run
+  knowledge.py       probes every saved run and retrains the decoders of chosen ones
   export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
 notebooks/
@@ -63,6 +65,8 @@ notebooks/
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
   03_memory.ipynb    Colab: look-away curves, replays and error build-up from the saved models
   04_freeze.ipynb    Colab: freeze scores, where each returning object is drawn between its true and last-seen state
+  05_knowledge.ipynb Colab: does a model that draws nothing still know where the object is? Includes new training runs
+  06_map_memory.ipynb Colab: map and transformer memories against the original one, and the 64 x 64 world
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
 results/             saved numbers (lookaway_curves.json, error_buildup.json) and figures/
 docs/                results site, served by GitHub Pages

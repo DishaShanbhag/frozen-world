@@ -8,8 +8,9 @@ import matplotlib.pyplot as plt
 import torch
 
 from . import dataset as D
+from .config import GameConfig
 from .evaluate import OUTCOMES, teacher_forced, rollout
-from .models import WorldModel
+from .models import build
 from .render import render
 
 COLORS = {"correct": "#2e7d32", "frozen": "#1565c0", "missing": "#9e9e9e", "wrong": "#c62828"}
@@ -96,8 +97,9 @@ def curves(runs, ax, key="val_pixel"):
 
 
 def load_model(run_dir, device="cpu"):
-    c = json.loads((Path(run_dir) / "config.json").read_text())["run"]
-    m = WorldModel(memory=c["memory"], k=c["k"], ch=c["ch"])
+    saved = json.loads((Path(run_dir) / "config.json").read_text())
+    c, cfg = saved["run"], GameConfig.from_dict(saved["game"]) if "game" in saved else GameConfig()
+    m = build(c, cfg)
     m.load_state_dict(torch.load(Path(run_dir) / "model.pt", map_location=device))
     return m.to(device).eval(), c
 

@@ -16,7 +16,7 @@ import torch
 import torch.nn.functional as F
 
 from . import dataset as D, evaluate as E
-from .models import WorldModel, state_targets, count_params
+from .models import build, state_targets, count_params
 from .render import render
 
 
@@ -27,6 +27,8 @@ class RunConfig:
     aux: float = 0.0                     # loss experiment: weight of the hidden-state loss
     train_file: str = "train_ret50"      # data experiment: which return share to train on
     seed: int = 0
+    reach: bool = False                  # decoder can read the whole core state, not only nearby cells
+    core: str = "gru"                    # kind of memory: gru, map or attention (models.py)
     # fixed for every run
     steps: int = 6000
     batch: int = 32
@@ -43,7 +45,7 @@ class RunConfig:
     @property
     def name(self):
         aux = f"{self.aux:g}".replace(".", "p")
-        return f"mem{int(self.memory)}_aux{aux}_{self.train_file}_s{self.seed}"
+        return f"mem{int(self.memory)}_aux{aux}_{self.train_file}{'_reach' if self.reach else ''}{'' if self.core == 'gru' else '_' + self.core}_s{self.seed}"
 
 
 def _device():
@@ -100,6 +102,8 @@ def score(model, cfg, rc, data_dir, device, amp):
 
 
 def run(rc: RunConfig, data_dir, out_dir, log=print):
+    if rc.aux and rc.core == "map":
+        raise ValueError("the hidden-state head reads the part of the map in view, so it cannot be asked about hidden objects")
     out = Path(out_dir) / rc.name
     out.mkdir(parents=True, exist_ok=True)
     if (out / "results.json").exists():
@@ -117,7 +121,7 @@ def run(rc: RunConfig, data_dir, out_dir, log=print):
     train, val = to_dev(train_states), to_dev(val_states)
     n = len(train_states["cam_x"])
 
-    model = WorldModel(memory=rc.memory, k=rc.k, ch=rc.ch, height=cfg.height, width=cfg.view_w).to(device)
+    model = build(asdict(rc), cfg).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=rc.lr, weight_decay=rc.weight_decay)
     gen = torch.Generator(device="cpu").manual_seed(rc.seed)
     step, history = 0, []
@@ -188,7 +192,7 @@ def rescore(run_dir, data_dir, log=print):
     amp = _amp_dtype(device)
     rc = RunConfig(**res["run"])
     _, cfg, _ = D.load(Path(data_dir) / "val.npz")
-    model = WorldModel(memory=rc.memory, k=rc.k, ch=rc.ch, height=cfg.height, width=cfg.view_w).to(device)
+    model = build(asdict(rc), cfg).to(device)
     model.load_state_dict(torch.load(run_dir / "model.pt", map_location=device))
     log(f"{res['name']}: rescoring (scoring version {res.get('scoring_version', 1)} -> {E.SCORING_VERSION})")
     res["scores"] = score(model, cfg, rc, data_dir, device, amp)
@@ -212,7 +216,7 @@ def main():
         ap.add_argument(f"--{f.replace('_', '-')}", type=type(v) if not isinstance(v, bool) else int, default=v)
     a = vars(ap.parse_args())
     data, out = a.pop("data"), a.pop("out")
-    a["memory"] = bool(a["memory"])
+    a["memory"], a["reach"] = bool(a["memory"]), bool(a["reach"])
     run(RunConfig(**a), data, out)
 
 

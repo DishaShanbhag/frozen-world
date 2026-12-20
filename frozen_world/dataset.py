@@ -69,19 +69,34 @@ def _quotas(n, frac, q):
     return ret, per_bin - ret
 
 
-def build_split(n, return_frac, seed, cfg: GameConfig, q=None, chunk=20_000, max_rounds=200):
-    """n random clips with the given return share and the shared (moves, visibility) histogram."""
+def build_split(n, return_frac, seed, cfg: GameConfig, q=None, chunk=20_000, max_rounds=200,
+                still_returns=False):
+    """n random clips with the given return share and the shared (moves, visibility) histogram.
+
+    still_returns: in the return clips nothing moves, so every hidden object that comes back looks
+    exactly as it was last seen. In the no-return clips objects move as always. A few bins can then
+    never fill (with almost no camera moves, nothing that stands still comes back): after 20 rounds what
+    is left of a return quota moves to the next bin of camera moves. About 3 clips in 10,000.
+    """
     q = movement_target(cfg) if q is None else q
     need_ret, need_non = _quotas(n, return_frac, q)
     rng = np.random.default_rng(seed)
     picked = []
-    for _ in range(max_rounds):
+    for i in range(max_rounds):
         if need_ret.sum() + need_non.sum() == 0:
             break
+        if still_returns and i and i % 20 == 0:
+            n_vis = 2 * cfg.clip_len // VIS_BIN + 1
+            left = need_ret.copy()
+            need_ret[:] = 0
+            need_ret[n_vis:] = left[:-n_vis]
+            need_ret[-n_vis:] += left[-n_vis:]
         s = game.simulate(chunk, rng, cfg)
-        a = game.annotate(s, cfg)
-        bins = _bin(a, cfg)                    # bins past len(q) never match a quota
+        pools = {False: s, True: game.stand_still(s, rng, cfg) if still_returns else s}
         for label, need in ((True, need_ret), (False, need_non)):
+            s = pools[label]
+            a = game.annotate(s, cfg)
+            bins = _bin(a, cfg)                # bins past len(q) never match a quota
             for b in np.nonzero(need)[0]:
                 idx = np.nonzero((a["has_return"] == label) & (bins == b))[0][: need[b]]
                 if len(idx):
