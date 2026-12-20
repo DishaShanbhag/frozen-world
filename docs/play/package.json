@@ -1,0 +1,5 @@
+{
+ "type": "module",
+ "private": true,
+ "description": "Marks the files in this folder as JavaScript modules, so Node can load them for the tests."
+}

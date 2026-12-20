@@ -32,7 +32,7 @@ import torch
 
 from . import dataset as D, evaluate as E
 from .render import render
-from .replay import FIXES, MEMORY
+from .replay import FIXES, MEMORY, RENAMED
 from .report import load_model
 from .train import _amp_dtype
 
@@ -190,6 +190,8 @@ def collect(runs, data_dir, out_file, seeds=(0, 1, 2), modes=("teacher_forced",)
     saved = json.loads(out_file.read_text()) if out_file.exists() else {}
     if (saved.get("scoring_version"), saved.get("format")) != (E.SCORING_VERSION, FORMAT):
         saved = {"scoring_version": E.SCORING_VERSION, "format": FORMAT, "runs": {}}
+    for rec in saved["runs"].values():                     # results saved under the earlier model names
+        rec["label"] = RENAMED.get(rec["label"], rec["label"])
     data = {}
     for seed in seeds:
         for label, stem in MODELS:
@@ -312,8 +314,8 @@ def check_against_results(saved, runs, tol=0.01):
 # ----------------------------------------------------------------------------
 
 # Colour and marker follow the model, in every panel. Memory off is the baseline, so it is grey.
-SERIES = {"No fix": ("#257de0", "o"), "Data fix": ("#f47230", "s"), "Loss fix": ("#00b894", "^"),
-          "Both fixes": ("#f2a600", "D"), "Memory off": ("#666666", "X")}
+SERIES = {"Baseline": ("#257de0", "o"), "Return data": ("#f47230", "s"), "Tracking loss": ("#00b894", "^"),
+          "Data + loss": ("#f2a600", "D"), "Memory off": ("#666666", "X")}
 INK, INK2, GRID, BASE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 TITLE_PAD = 15                           # room under each panel title for its subtitle or legend
 RC = {"font.size": 7.5, "axes.titlesize": 8.5, "axes.labelsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7,
@@ -410,7 +412,7 @@ def _mix(ax, saved, key, name):
     ax.set_xticks([p for p, _ in ticks], [t for _, t in ticks])
     ax.grid(False)
     _percent_axis(ax)
-    ax.set_title(f"What the {name.lower()} model drew", loc="left", fontweight="bold", pad=TITLE_PAD)
+    ax.set_title(f"{name}: what it drew", loc="left", fontweight="bold", pad=TITLE_PAD)
     ax.set_xlabel("frames since last seen", labelpad=11)
     ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 0.985), ncols=4, frameon=False, handlelength=0.9,
               handleheight=0.9, columnspacing=0.9, handletextpad=0.4, borderpad=0, borderaxespad=0)

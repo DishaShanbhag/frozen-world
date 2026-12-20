@@ -167,3 +167,11 @@ def test_free_running_scores_only_what_the_model_generated(tmp_path):
     count = lambda min_t: len(E.evaluate(E.reference("oracle", CFG), test, CFG, min_t=min_t)[0]["candle"]["outcome"])
     n = {k: sum(c["events"] for c in v["cells"]) for k, v in out.items()}
     assert n == {"test/teacher_forced": count(1), "test/rollout": count(16)} and count(16) < count(1)
+
+
+def test_results_saved_under_the_old_model_names_are_read_with_the_new_ones(tmp_path):
+    f = tmp_path / "lookaway_curves.json"                        # written before Dec 20 ("Both fixes", ...)
+    f.write_text(json.dumps({"scoring_version": E.SCORING_VERSION, "format": LA.FORMAT, "runs": {
+        "mem1_aux1_train_ret50_s0": {"label": "Both fixes", "seed": 0, "scores": {}}}}))
+    saved = LA.collect(tmp_path / "runs", tmp_path, f, seeds=(0,))
+    assert saved["runs"]["mem1_aux1_train_ret50_s0"]["label"] == "Data + loss" and "Data + loss" in LA.SERIES

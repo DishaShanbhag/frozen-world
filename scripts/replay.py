@@ -1,11 +1,11 @@
-"""Replay GIFs of one seed: the real game next to models with and without each fix.
+"""Replay GIFs of one seed: the real game next to each model.
 
     python scripts/replay.py --runs runs --data data --seed 2 --out results/figures/replay
     python scripts/replay.py --runs runs --data data --seed 2 --out docs/assets --theme dark --scale 4
 
 Writes, for that seed (runs that are missing are skipped, and so is a replay without clips):
 
-    replay_fixes_s{seed}.gif         memory on: no fix, data fix, loss fix, both fixes (look-away clips)
+    replay_fixes_s{seed}.gif         memory on: baseline, return data, tracking loss, data + loss (look-away clips)
     replay_memory_s{seed}.gif        memory off against on, both trained on 50% return clips, no hidden-state loss
     replay_lengths_s{seed}.gif       the best memory-on run at every look-away length
     replay_modes_s{seed}.gif         the best run teacher forced against free-running (test clips)
@@ -133,11 +133,11 @@ def main():
     entries = []
     if fixes:
         rep = make(columns(fixes, cfg, dev, "lookaway/rollout"), look, shown, "lookaway", min_t=ctx)
-        entries.append(save(rep, out, "fixes", s, f"Each fix with memory on (seed {s}, look-away clips)",
+        entries.append(save(rep, out, "fixes", s, f"The four models with memory on (seed {s}, look-away clips)",
                             True, min_t=ctx, **style))
     if len(memory) == len(RP.MEMORY):             # the comparison needs both runs
         rep = make(columns(memory, cfg, dev, "lookaway/rollout"), look, shown, "lookaway", min_t=ctx)
-        entries.append(save(rep, out, "memory", s, f"Memory off against on, both with the data fix (seed {s})",
+        entries.append(save(rep, out, "memory", s, f"Memory off against on, both trained on return data (seed {s})",
                             True, min_t=ctx, **style))
     if fixes:
         best = max(fixes, key=lambda f: json.loads((f[1] / "results.json").read_text())
