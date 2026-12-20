@@ -357,6 +357,28 @@ STEPS = [("1", "The camera watches", "A red ball bounces and a green candle burn
          ("3", "It looks back", "The moment it is back on screen is a <b>return</b>. We check what the model drew.")]
 
 
+def play_section(out):
+    """The Play section, when the demo is exported into out/play (scripts/export_demo.py); "" otherwise."""
+    f = Path(out) / "play" / "world.json"
+    if not f.exists():
+        return ""
+    spec = json.loads(f.read_text())
+    if spec["scoring"]["version"] != E.SCORING_VERSION:
+        raise SystemExit(f"{f} was exported with scoring version {spec['scoring']['version']}, the code has "
+                         f"{E.SCORING_VERSION}: run scripts/export_demo.py again")
+    for name in ("engine.js", "play.js", "play.css", *(m["file"] for m in spec["models"])):
+        if not (f.parent / name).exists():
+            raise SystemExit(f"missing demo file {f.parent / name}")
+    return """
+<section class="block" id="play-it"><div class="section-head"><span class="n">02</span><h2>Live game</h2></div>
+<p class="intro">Move the camera yourself. Next to the real game, two of the trained models run in your browser.
+They see the real game for the first 16 frames, then draw every frame on their own. Look away from the candle, look back,
+and see which model still knows where it is and how far it has burned down. Each return is scored as in the results below.</p>
+<div id="play" class="pl" data-world="play/world.json"></div>
+</section>
+"""
+
+
 def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
     """Write out/index.html and out/.nojekyll; returns the page path."""
     out = Path(out)
@@ -388,13 +410,15 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL):
     lede = ("When the camera looks away from an object and then back, does the world model redraw it where it really is "
             "now, freeze it where it was, or lose it?")
     first_still = next((p for r in index["replays"] for p in r["stills"]), index["replays"][0]["gif"])
+    play = play_section(out)                                     # comes before the results when the demo is exported
+    results_n, replays_n = ("03", "04") if play else ("02", "03")
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frozen World</title>
 <meta name="description" content="{e(lede)}">
 <meta property="og:title" content="Frozen World"><meta property="og:description" content="{e(lede)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{e(base_url)}/">
 <meta property="og:image" content="{e(base_url)}/assets/{e(first_still)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{ICON}">
+<link rel="icon" href="{ICON}">{'<link rel="stylesheet" href="play/play.css">' if play else ""}
 <style>{CSS}</style></head><body><div class="viz-root">
 <div class="topbar"><div class="in"><div class="brand">Frozen World<span>·</span><small>Deep Learning, Fall 2026 · Project 3</small></div>
 <a class="gh" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Code on GitHub (opens in a new tab)" title="Code on GitHub">{GITHUB}</a></div></div>
@@ -419,18 +443,19 @@ has to remember anything the camera can't see.</p>
 <tr><td>{tag("frozen")}</td><td>Drawn as it was last seen.</td></tr>
 <tr><td>{tag("missing")}</td><td>Nothing drawn there.</td></tr>
 <tr><td>{tag("wrong")}</td><td>Something else: a smear, or both versions.</td></tr></table></div></div></section>
-<section class="block"><div class="section-head"><span class="n">02</span><h2>Results overview</h2></div>
+{play}
+<section class="block"><div class="section-head"><span class="n">{results_n}</span><h2>Results overview</h2></div>
 <p class="intro">Every number counts <b>returns</b>. Look-away clips turn the camera from the candle for 4 to 24 frames;
 test clips move it at random.</p>
 {results}</section>
 
-<section class="block"><div class="section-head"><span class="n">03</span><h2>Replays</h2></div>
+<section class="block"><div class="section-head"><span class="n">{replays_n}</span><h2>Replays</h2></div>
 <p class="intro">Each replay plays a few clips frame by frame: the real game next to what each model draws at the same moment.
 Replays are from seed {index["seed"]}. Pick a question below.</p>
 <div class="viewer"><div role="tablist" aria-label="Replays">{tabs}</div>{panels}</div></section>
 
 </main></div>
-<script>{JS}</script></body></html>"""
+<script>{JS}</script>{'<script type="module" src="play/play.js"></script>' if play else ""}</body></html>"""
     out.mkdir(parents=True, exist_ok=True)
     (out / ".nojekyll").write_text("")
     (out / "index.html").write_text(page)

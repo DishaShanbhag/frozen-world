@@ -6,7 +6,7 @@ Deep Learning, Fall 2026, NYU Tandon. Project 3.
 
 > Status: in progress. Results are added seed by seed as each seed is scored; see [Results](#results).
 
-**Results site:** [dishashanbhag.github.io/frozen-world](https://dishashanbhag.github.io/frozen-world/): the main results averaged over seeds and replays of every model. Built into `docs/` by `scripts/replay.py` and `scripts/site.py`.
+**Results site:** [dishashanbhag.github.io/frozen-world](https://dishashanbhag.github.io/frozen-world/): the main results averaged over seeds, a live game with two of the models, and replays of every model. Built into `docs/` by `scripts/replay.py`, `scripts/export_demo.py` and `scripts/site.py`.
 
 ## Question
 
@@ -48,6 +48,7 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   lookaway.py        look-away curves: candle returns by time out of view and burn rate
   buildup.py         error build-up: every grid run scored teacher forced and free-running, frame by frame
   freeze.py          freeze score: where a returning object is drawn, from true (0) to last seen (1), no cut-off
+  demo.py            the playable demo: one seed's models exported for the browser (ONNX), and the game settings
 scripts/
   make_data.py       builds every dataset
   preview.py         GIF of clips with the full world shown above the camera view
@@ -55,15 +56,17 @@ scripts/
   lookaway_curves.py scores every seed's saved models and draws the look-away figure
   error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   freeze_scores.py   freeze scores of every saved run, one file per run
+  export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
 notebooks/
   01_data.ipynb      Colab: tests, data generation, checks, preview
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
   03_memory.ipynb    Colab: look-away curves, replays and error build-up from the saved models
   04_freeze.ipynb    Colab: freeze scores, where each returning object is drawn between its true and last-seen state
-tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up and the site
+tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
 results/             saved numbers (lookaway_curves.json, error_buildup.json) and figures/
 docs/                results site, served by GitHub Pages
+  play/              the playable demo: engine.js (the game, renderer and scoring), play.js, the exported models
 ```
 
 ## Setup
@@ -313,6 +316,24 @@ Test set, by the frame the candle comes back:
 **Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the data fix keeps 45 to 58% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
 
 Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 32 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Against seed 0's, the returns are also identical in all 32 scores, and every share is within 0.9 points.
+
+## Playable demo
+
+The results site has a **Live game** section: the real game with two of seed 2's models next to it, running in your browser. Move the camera, look away from the candle, look back, and see what each model draws. Each return is scored with the same rules as above.
+
+* **Two ways to run a model.** By default a model watches 16 real frames and then runs on its own frames, as in the results. Each model also has a switch that feeds it the real frames instead.
+* **Game and Raw views.** *Game* redraws a ball or candle the model painted solidly as a clean shape. *Raw* shows the model's own pixels, and scoring always uses those.
+* **How it runs.** The game is ported to JavaScript (`docs/play/engine.js`) and the models are exported to ONNX, about 2 MB each (`scripts/export_demo.py`). Nothing runs on a server.
+* **How it was checked.** The browser game and its scoring match the Python ones (`tests/test_demo.py`), and the page is driven in Chrome (`tests/test_play_browser.py`). The exported models match PyTorch within 0.00005 when given the real frames. On their own frames tiny rounding gaps can grow, so a few frames can differ from the report's runs.
+
+To export another seed and rebuild the page:
+
+```bash
+pip install onnx onnxruntime
+python scripts/export_demo.py --runs runs --seed 2 --data data --out docs/play
+python scripts/site.py --runs runs --out docs
+python -m http.server -d docs      # then open http://localhost:8000 (the page needs a server, not a file)
+```
 
 ## References
 
