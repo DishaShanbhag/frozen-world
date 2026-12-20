@@ -47,17 +47,20 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   replay.py          replays: the real game next to each model, as GIFs and key-frame stills
   lookaway.py        look-away curves: candle returns by time out of view and burn rate
   buildup.py         error build-up: every grid run scored teacher forced and free-running, frame by frame
+  freeze.py          freeze score: where a returning object is drawn, from true (0) to last seen (1), no cut-off
 scripts/
   make_data.py       builds every dataset
   preview.py         GIF of clips with the full world shown above the camera view
   replay.py          builds the replays for one seed
   lookaway_curves.py scores every seed's saved models and draws the look-away figure
   error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
+  freeze_scores.py   freeze scores of every saved run, one file per run
   site.py            builds the results site in docs/
 notebooks/
   01_data.ipynb      Colab: tests, data generation, checks, preview
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
   03_memory.ipynb    Colab: look-away curves, replays and error build-up from the saved models
+  04_freeze.ipynb    Colab: freeze scores, where each returning object is drawn between its true and last-seen state
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up and the site
 results/             saved numbers (lookaway_curves.json, error_buildup.json) and figures/
 docs/                results site, served by GitHub Pages
