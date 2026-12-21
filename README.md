@@ -361,7 +361,7 @@ Both modes run the same step-by-step loop in full precision and differ only in w
 
 ![why it freezes](results/figures/why_it_freezes.png)
 
-**1. Freezing comes from the training clips.** Same model and settings as the return-data model (memory on, no hidden-state loss, 50% return clips), with one change: in the return clips nothing moves after frame 16, so whatever comes back into view looks just as it did when it left. The test clips are unchanged, and the candle keeps burning while hidden.
+**1. Freezing comes from the training clips.** Same model and settings as the return-data model (memory on, no hidden-state loss, 50% return clips), with one change: in the return clips nothing moves, so whatever comes back into view looks just as it did when it left. The test clips are unchanged, and the candle keeps burning while hidden.
 
 Candle returns, seed 0 / seed 1 / seed 2 (%):
 
@@ -402,7 +402,7 @@ So the knowledge is there and a decoder that can see all of it still does not le
 
 ## Can a better memory fix it?
 
-`notebooks/06_map_memory.ipynb` keeps everything else and changes only the memory. **Seed 0 only so far**; more seeds are running. Made by `scripts/map_memory.py` from the notebook's results zip; every number is in `results/map_memory.json`.
+`notebooks/06_map_memory.ipynb` keeps everything else and changes only the memory. Seeds 0, 1 and 2. Made by `scripts/map_memory.py` from the notebook's results zip; every number is in `results/map_memory.json`.
 
 * **Original memory**: the 8 x 8 grid that moves with the camera, so whatever leaves the view has no place of its own in it.
 * **Map memory**: the same network (627,417 parameters, the same as the original) on a grid as wide as the camera can travel. Each step it writes what it sees where the camera is, updates the whole map, including the parts nobody is looking at, and reads the part where the camera goes next. Its position on the map is the sum of the camera moves. That gives it two facts the original memory has to learn: how far one move shifts the view, and how far the camera can go. It is close to *Flow Equivariant World Models* (references, below).
@@ -411,30 +411,30 @@ So the knowledge is there and a decoder that can see all of it still does not le
 
 ![map memory](results/figures/map_memory.png)
 
-Candle returns drawn correctly, seed 0 (%):
+Candle returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 
 | | Original memory | **Map memory** | Transformer |
 |---|---|---|---|
-| Small world, test set | 66.4 | **90.8** | 22.5 |
-| Small world, look-away set | 82.2 | **94.6** | 39.9 |
-| Small world, free-running (test set) | 40.3 | **74.7** | 10.9 |
-| Small world, **no return clips**, test set | 1.4 | **55.1** | 0.0 |
-| Big world, test set | 63.4 | **96.6** | |
-| Big world, look-away set | 85.4 | **97.5** | |
-| Big world, free-running (test set) | 35.6 | **79.3** | |
+| Small world, test set | 66.4 / 62.7 / 46.7 | **90.8 / 88.0 / 83.0** | 22.5 / 16.5 / 17.5 |
+| Small world, look-away set | 82.2 / 83.9 / 80.6 | **94.6 / 93.8 / 89.5** | 39.9 / 27.3 / 27.2 |
+| Small world, free-running (test set) | 40.3 / 39.8 / 21.1 | **74.7 / 73.9 / 70.6** | 10.9 / 8.1 / 6.7 |
+| Small world, **no return clips**, test set | 1.4 / 1.8 / 0.9 | **55.1 / 70.0 / 52.2** | 0.0 / 0.0 / 0.0 |
+| Big world, test set | 63.4 / 63.7 / 59.9 | **96.6 / 97.0 / 97.7** | |
+| Big world, look-away set | 85.4 / 87.4 / 80.5 | **97.5 / 97.6 / 97.1** | |
+| Big world, free-running (test set) | 35.6 / 36.8 / 28.2 | **79.3 / 77.1 / 82.5** | |
 
-* **The map brings the candle back without return clips.** Trained only on clips where nothing hidden comes back, it draws 55% of candle returns correctly; the original memory draws 1.4%. With return clips, it reaches 91%.
-* **It holds up on its own frames.** Free-running, the map keeps 82% of its teacher-forced score in the small world (91 → 75) and the original memory 61% (66 → 40); in the big world, 82% against 56%.
-* **It scales.** In the 64 x 64 world the map draws 97% of candle returns correctly and the original memory 63%, about what it drew in the small world. Memory off still draws none.
-* **It does not freeze or guess.** Frozen is at most 0.1% teacher forced, and candle false alarms are 0.0%.
-* **Attention over past frames does worse than the original memory**: 22.5% with return clips, 0.0% without. What helps is where the memory keeps things, not a bigger or more general memory.
-* **The validation loss hardly moves:** 0.01513 for the map, 0.01519 for the original memory, 0.01523 for the transformer.
+* **The map brings the candle back without return clips.** Trained without them, it draws 52 to 70% of candle returns correctly; the original memory draws at most 1.8%. With return clips, it reaches 83 to 91%.
+* **It holds up on its own frames.** Free-running, the map keeps 82 to 85% of its teacher-forced score in the small world and the original memory 45 to 64%; in the big world, 80 to 84% against 47 to 58%.
+* **It scales.** In the 64 x 64 world the map draws 97 to 98% of candle returns correctly and the original memory 60 to 64%. Memory off still draws none.
+* **It rarely freezes on these training clips, and does not guess.** With return clips, frozen is at most 1.2% on the test set and 4.5% on the look-away set (both seed 2) in the small world, and at most 0.2% in the big one. Candle false alarms are 0.0%.
+* **It depends less on the seed.** With return clips in the small world, its three test-set scores lie within 8 points, the original memory's within 20.
+* **Attention over past frames does worse than the original memory**: 16.5 to 22.5% with return clips, 0.0% without. What helps is where the memory keeps things, not a bigger or more general memory.
+* **The validation loss hardly moves:** 0.01512 to 0.01515 for the map, 0.01517 to 0.01521 for the original memory, 0.01523 to 0.01529 for the transformer.
 
 **What it does not fix.**
 
-* **The ball.** The map draws 7.0% of ball returns correctly in the small world (the original memory 0.0%) and 3.5% in the big world. 12.7% and 14.1% are scored wrong: something is drawn, but not the ball where it is.
-* **Ghost balls when free-running.** On the test set, a ball is drawn in 37% of the frames where it is off screen, against 25% for the original memory (big world: 37% against 19%).
-* **One seed.** The data sweep shows seeds can differ by 20 points (66.4 against 46.7 for the original memory), so these numbers wait for seeds 1 and 2.
+* **The ball.** The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
+* **Ghost balls when free-running.** On the test set, a ball is drawn in 33 to 37% of the frames where it is off screen, against 25 to 27% for the original memory. In the big world the seeds disagree: 37 / 14 / 32% against 19 / 25 / 33%.
 
 ## Playable demo
 
