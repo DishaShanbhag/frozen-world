@@ -37,7 +37,7 @@ import torch
 from . import dataset as D, evaluate as E, game
 from . import lookaway as LA
 from .render import render
-from .replay import ALWAYS_REAL, FIXES, MEMORY
+from .replay import ALWAYS_REAL, FIXES, MEMORY, RENAMED
 from .report import load_model
 
 GRID = [(label, f"mem{int(memory)}{stem[4:]}", memory)            # (fix, run name without "_s{seed}", memory)
@@ -186,6 +186,8 @@ def collect(runs, data_dir, out_file, seeds=(0, 1, 2), device=None, log=print):
         saved = {"scoring_version": E.SCORING_VERSION, "format": FORMAT, "channels": list(CHANNELS),
                  "outcomes": list(E.OUTCOMES), "pairs": "rows: outcome teacher forced; columns: free-running",
                  "runs": {}}
+    for rec in saved["runs"].values():                     # results saved under the earlier model names
+        rec["fix"] = RENAMED.get(rec["fix"], rec["fix"])
     data = {}
     for seed in seeds:
         for label, stem, memory in GRID:
@@ -359,7 +361,7 @@ def check_against_results(saved, runs, tol=0.01):
 
 STYLE = {"rollout": dict(lw=2, ls="-"), "teacher_forced": dict(lw=1.2, ls=(0, (4, 3)))}
 KEY = "#a3a3a3"                          # legend samples of the two line styles: lighter than memory off's grey
-WORDS = {"rollout": "free-running: its own frames", "teacher_forced": "teacher forced: real frames"}
+WORDS = {"rollout": "free-running: own frames", "teacher_forced": "teacher forced: real frames"}
 
 
 def _series(run, rec):
@@ -471,7 +473,7 @@ def figure(saved, out, name="test"):
                 for n in groups]
         keys += [Line2D([], [], color=KEY, label=WORDS[m], **STYLE[m]) for m in ("rollout", "teacher_forced")]
         fig.legend(handles=keys, loc="upper left", bbox_to_anchor=(0.005, 1.0), ncols=len(keys), frameon=False,
-                   handlelength=1.9, columnspacing=1.0, handletextpad=0.5)
+                   handlelength=1.5, columnspacing=0.7, handletextpad=0.4)
         multi = any(len(scores) > 1 for _, g in both for scores in g.values())
         fig.text(0.995, 0.006, _seed_note(saved) + (", with a dot per seed on the solid lines" if multi else ""),
                  ha="right", va="bottom", fontsize=6.3, color=LA.INK2)

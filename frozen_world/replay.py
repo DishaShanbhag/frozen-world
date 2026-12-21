@@ -45,8 +45,10 @@ OUTCOME_RGB["not scored"] = (189, 189, 189)
 ALWAYS_REAL = 10 ** 9     # context for predictors that always get real frames (teacher forced)
 
 # The runs the replays compare: (label, run name without its "_s{seed}" suffix).
-FIXES = [("No fix", "mem1_aux0_train_ret00"), ("Data fix", "mem1_aux0_train_ret50"),
-         ("Loss fix", "mem1_aux1_train_ret00"), ("Both fixes", "mem1_aux1_train_ret50")]
+FIXES = [("Baseline", "mem1_aux0_train_ret00"), ("Return data", "mem1_aux0_train_ret50"),
+         ("Tracking loss", "mem1_aux1_train_ret00"), ("Data + loss", "mem1_aux1_train_ret50")]
+RENAMED = {"No fix": "Baseline", "Data fix": "Return data", "Loss fix": "Tracking loss",   # names before Dec 20,
+           "Both fixes": "Data + loss"}                                              # still in older saved results
 MEMORY = [("Memory off", "mem0_aux0_train_ret50"), ("Memory on", "mem1_aux0_train_ret50")]
 
 

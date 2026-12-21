@@ -5,7 +5,7 @@
  "replays": [
   {
    "key": "fixes",
-   "title": "Each fix with memory on (seed 2, look-away clips)",
+   "title": "The four models with memory on (seed 2, look-away clips)",
    "object": "candle",
    "gif": "replay_fixes_s2.gif",
    "stills": [
@@ -15,19 +15,19 @@
    ],
    "columns": [
     {
-     "label": "No fix",
+     "label": "Baseline",
      "note": "2% correct"
     },
     {
-     "label": "Data fix",
+     "label": "Return data",
      "note": "77% correct"
     },
     {
-     "label": "Loss fix",
+     "label": "Tracking loss",
      "note": "0% correct"
     },
     {
-     "label": "Both fixes",
+     "label": "Data + loss",
      "note": "0% correct"
     }
    ],
@@ -75,7 +75,7 @@
   },
   {
    "key": "memory",
-   "title": "Memory off against on, both with the data fix (seed 2)",
+   "title": "Memory off against on, both trained on return data (seed 2)",
    "object": "candle",
    "gif": "replay_memory_s2.gif",
    "stills": [
@@ -131,13 +131,13 @@
   },
   {
    "key": "lengths",
-   "title": "Data fix (best run, seed 2) at every look-away length",
+   "title": "Return data (best run, seed 2) at every look-away length",
    "object": "candle",
    "gif": "replay_lengths_s2.gif",
    "stills": [],
    "columns": [
     {
-     "label": "Data fix",
+     "label": "Return data",
      "note": "77% correct"
     }
    ],
@@ -206,7 +206,7 @@
   },
   {
    "key": "modes",
-   "title": "Data fix: real frames as input against its own (seed 2)",
+   "title": "Return data: real frames as input against its own (seed 2)",
    "object": "candle",
    "gif": "replay_modes_s2.gif",
    "stills": [
@@ -256,19 +256,19 @@
    "stills": [],
    "columns": [
     {
-     "label": "No fix",
+     "label": "Baseline",
      "note": "0% correct"
     },
     {
-     "label": "Data fix",
+     "label": "Return data",
      "note": "0% correct"
     },
     {
-     "label": "Loss fix",
+     "label": "Tracking loss",
      "note": "0% correct"
     },
     {
-     "label": "Both fixes",
+     "label": "Data + loss",
      "note": "1% correct"
     }
    ],

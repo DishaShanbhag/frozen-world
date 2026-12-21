@@ -3,7 +3,7 @@
  "format": 2,
  "runs": {
   "mem1_aux0_train_ret00_s0": {
-   "label": "No fix",
+   "label": "Baseline",
    "seed": 0,
    "scores": {
     "lookaway/teacher_forced": {
@@ -580,7 +580,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux0_train_ret50_s0": {
-   "label": "Data fix",
+   "label": "Return data",
    "seed": 0,
    "scores": {
     "lookaway/teacher_forced": {
@@ -1157,7 +1157,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux1_train_ret00_s0": {
-   "label": "Loss fix",
+   "label": "Tracking loss",
    "seed": 0,
    "scores": {
     "lookaway/teacher_forced": {
@@ -1734,7 +1734,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux1_train_ret50_s0": {
-   "label": "Both fixes",
+   "label": "Data + loss",
    "seed": 0,
    "scores": {
     "lookaway/teacher_forced": {
@@ -2888,7 +2888,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux0_train_ret00_s2": {
-   "label": "No fix",
+   "label": "Baseline",
    "seed": 2,
    "scores": {
     "lookaway/teacher_forced": {
@@ -3465,7 +3465,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux0_train_ret50_s2": {
-   "label": "Data fix",
+   "label": "Return data",
    "seed": 2,
    "scores": {
     "lookaway/teacher_forced": {
@@ -4042,7 +4042,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux1_train_ret00_s2": {
-   "label": "Loss fix",
+   "label": "Tracking loss",
    "seed": 2,
    "scores": {
     "lookaway/teacher_forced": {
@@ -4619,7 +4619,7 @@
    "scored_on": "mps, float32"
   },
   "mem1_aux1_train_ret50_s2": {
-   "label": "Both fixes",
+   "label": "Data + loss",
    "seed": 2,
    "scores": {
     "lookaway/teacher_forced": {
