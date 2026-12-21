@@ -106,7 +106,7 @@ function build(root) {
   ui.cover = el("div", { class: "pl-cover" },
     el("div", { class: "pl-cover-in" },
       el("button", { type: "button", class: "pl-start", "data-act": "start", text: "▶  Play" }),
-      el("p", {}, "Move the camera with ← → .", el("br"), "Look away from the candle, look back, and see which model remembers it."),
+      el("p", {}, "Use ← and → to move the camera."),
       el("p", { class: "pl-small" })));                    // empty until Play is pressed: loading and error messages go here
   const pad = el("div", { class: "pl-pad" },
     el("button", { type: "button", "data-move": "-1", "aria-label": "Move the camera left", text: "◀" }),

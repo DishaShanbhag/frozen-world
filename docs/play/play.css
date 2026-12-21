@@ -1,31 +1,31 @@
-/* Frozen World, playable: the Play section. Dark, like the replays, in light and dark page themes alike. */
-.pl{--pl-bg:#141414;--pl-card:#1c1c1c;--pl-edge:#2a2a2a;--pl-ink:#ededed;--pl-ink2:#a3a3a3;--pl-ink3:#737373;--pl-on:#2c2c2c;
- --pl-own:#ef6c00;--pl-real:#78909c;--pl-focus:#338ced;--pl-col:1000px}
-.pl-stage{position:relative;background:var(--pl-bg);border:1px solid var(--pl-edge);border-radius:16px;padding:16px;color:var(--pl-ink);
+/* Frozen World, playable: the Play section. Dark, like the page and the replays. */
+.pl{--pl-bg:#161618;--pl-card:#1f1f22;--pl-edge:#2c2c2e;--pl-ink:#f5f5f7;--pl-ink2:#a1a1a6;--pl-ink3:#86868b;--pl-on:#3a3a3d;
+ --pl-own:#ef6c00;--pl-real:#78909c;--pl-focus:#6aa9ff;--pl-col:1000px}
+.pl-stage{position:relative;background:var(--pl-bg);border-radius:24px;padding:22px;margin-top:44px;color:var(--pl-ink);
  outline:none}
 .pl-stage:focus-visible{box-shadow:0 0 0 2px var(--pl-focus)}
-.pl button,.pl select{font:inherit;font-size:13.5px;color:var(--pl-ink);background:var(--pl-card);border:1px solid var(--pl-edge);
- border-radius:999px;padding:5px 13px;cursor:pointer}
-.pl button:hover:not(:disabled),.pl select:hover{border-color:#404040;background:#232323}
+.pl button,.pl select{font:inherit;font-size:13.5px;color:var(--pl-ink);background:var(--pl-on);border:1px solid transparent;
+ border-radius:999px;padding:6px 14px;cursor:pointer}
+.pl button:hover:not(:disabled),.pl select:hover{background:#48484b}
 .pl button:focus-visible,.pl select:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}
 .pl button:disabled{opacity:.45;cursor:default}
-.pl-primary{background:#ededed!important;color:#141414!important;border-color:#ededed!important;font-weight:600}
+.pl-primary{background:#f5f5f7!important;color:#000!important;font-weight:600}
 /* Above the game, across the whole stage: the view on the left, looking away in the middle (over the game), the round on the
    right. Below it: the camera. */
 .pl-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:14px 24px;margin:0 0 16px}
 .pl-bar>:first-child{justify-self:start} .pl-bar>:last-child{justify-self:end} .pl-bar .pl-row{flex-wrap:nowrap}
 .pl-cluster{display:flex;align-items:flex-start;gap:14px 28px}
-.pl-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--pl-card);border:1px solid var(--pl-edge)}
+.pl-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--pl-card)}
 .pl-seg button{border:1px solid transparent;background:none;color:var(--pl-ink2);padding:4px 11px}
-.pl-seg button[aria-pressed=true]{background:var(--pl-on);border-color:#404040;color:var(--pl-ink);font-weight:600}
+.pl-seg button[aria-pressed=true]{background:var(--pl-on);color:var(--pl-ink);font-weight:600}
 .pl-world{margin:0 0 14px} .pl-worldcanvas{display:block;width:100%;max-width:640px;height:auto;border-radius:10px;margin:0 auto}
 .pl-world figcaption{font-size:12.5px;color:var(--pl-ink2);text-align:center;margin-top:6px}
 .pl-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:0 14px;max-width:var(--pl-col);
  margin:0 auto}
 .pl-view{display:grid;grid-row:span 3;grid-template-rows:subgrid;margin:0;min-width:0;background:var(--pl-card);
- border:1px solid var(--pl-edge);border-radius:12px;padding:10px}
+ border-radius:14px;padding:12px}
 .pl-view>*{min-width:0}                                  /* nothing inside a panel can push it wider than its column */
-.pl-view[data-panel="0"],.pl-view[data-panel="1"]{border-top:3px solid var(--model,#404040)}
+.pl-view[data-panel="0"],.pl-view[data-panel="1"]{box-shadow:inset 0 3px 0 var(--model,#48484b)}
 .pl-view figcaption{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 /* a model's heading: the list to pick it from and, beside it, what it is fed */
 .pl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;min-height:30px}
@@ -51,25 +51,25 @@
 .pl-bottom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px;padding-top:14px;
  border-top:1px solid var(--pl-edge)}
 .pl-bottom>*,.pl-bar>*{min-width:0}
-.pl-mini{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--pl-ink2);font-weight:600;margin-bottom:8px}
+.pl-mini{font-size:13px;color:var(--pl-ink2);font-weight:600;margin-bottom:8px}
 .pl-meter{display:block;width:100%;height:auto}
 .pl-tally{overflow-x:auto} .pl-tally table{border-collapse:collapse;font-size:12.5px;width:100%}
 .pl-tally th,.pl-tally td{padding:5px 7px;border-bottom:1px solid var(--pl-edge);text-align:left;white-space:nowrap}
 .pl-tally th{color:var(--pl-ink2);font-weight:600} .pl-n{text-align:right!important;font-variant-numeric:tabular-nums}
-.pl-tally thead tr:first-child th{border-bottom:0;padding-bottom:0;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.pl-tally thead tr:first-child th{border-bottom:0;padding-bottom:0;font-size:12.5px}
 .pl-tally th.pl-n{font-weight:500}
 .pl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .pl-small{font-size:12.5px;color:var(--pl-ink2)}
-.pl-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;
- background:rgba(12,12,12,.72);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);z-index:2}
+.pl-cover{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;border-radius:24px;padding-top:min(24%,250px);
+ background:rgba(14,14,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:2}
 .pl-cover[hidden],.pl-error[hidden],.pl-cover .pl-small:empty{display:none}
-.pl-cover-in{max-width:600px;text-align:center;padding:24px}
-.pl-cover-in p{color:#d4d4d4;margin:12px 0 0}
+.pl-cover-in{max-width:680px;text-align:center;padding:24px}
+.pl-cover-in p{color:#f5f5f7;margin:16px 0 0;text-wrap:balance}
 .pl-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--pl-ink2);margin-bottom:6px}
 .pl-key span{display:inline-flex;align-items:center;gap:7px}
 .pl-line{display:inline-block;width:22px;border-top:2.5px solid currentColor} .pl-line.pl-dashed{border-top-style:dashed}
-.pl-start{font-size:18px!important;font-weight:650;padding:12px 30px!important;background:#ededed!important;color:#141414!important;
- border-color:#ededed!important}
+.pl-start{font-size:19px!important;font-weight:600;padding:13px 32px!important;background:#ffd9a0!important;color:#2a1800!important}
+.pl-start:hover:not(:disabled){background:#ffe6c0!important}
 .pl-error{color:#c62828;font-size:14px}
 /* a little tighter on small laptops, so the switch still fits beside the list */
 @media (max-width:1100px){.pl-views{gap:0 10px} .pl-view{padding:8px} .pl-view[data-panel=real]{padding-top:10px}}

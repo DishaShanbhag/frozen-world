@@ -76,7 +76,7 @@ notebooks/
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the cut-off check, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
 results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json, why_it_freezes.json, map_memory.json, map_frozen_clips.json) and figures/
 docs/                results site, served by GitHub Pages
-  play/              the playable demo: engine.js (the game, renderer and scoring), play.js, the exported models
+  play/              the playable demo: engine.js (the game, renderer and scoring), paint.js, play.js, the exported models; scene.js is the site's opening
 ```
 
 ## Setup
