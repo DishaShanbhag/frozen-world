@@ -240,6 +240,82 @@
    "train_file": "train_ret50",
    "val_pixel": 0.015377626637928188
   },
+  "runs/mem0_aux0_train_ret50_s1": {
+   "aux": 0.0,
+   "folder": "runs",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.005034517962485552,
+     "probe_edge_px": 7.253488901854766,
+     "probe_px": 7.2679580152488095,
+     "probe_rest_px": 7.3158764136600505
+    },
+    "candle": {
+     "brightness": 0.018728025257587433,
+     "probe_edge_px": 3.263696730045809,
+     "probe_px": 3.265902295944474,
+     "probe_rest_px": 3.2654695509971488
+    }
+   },
+   "memory": false,
+   "name": "mem0_aux0_train_ret50_s1",
+   "params": 627417,
+   "reach": false,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 4.3213344280713883e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0,
+     "events": 517,
+     "false_alarm": 0.5042626631121089,
+     "frozen": 0.017408123791102514,
+     "missing": 0.8781431334622823,
+     "wrong": 0.10444874274661509
+    },
+    "test/rollout/candle": {
+     "correct": 0.0,
+     "events": 1045,
+     "false_alarm": 0.004566833242346618,
+     "frozen": 0.0,
+     "missing": 0.999043062200957,
+     "wrong": 0.0009569377990430622
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 4.674942731951533e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 1138,
+     "false_alarm": 0.00018786473738907985,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.015377840376459062
+  },
   "runs/mem0_aux0_train_ret50_s2": {
    "aux": 0.0,
    "folder": "runs",
@@ -696,6 +772,82 @@
    "train_file": "train_ret00",
    "val_pixel": 0.015283331624232233
   },
+  "runs/mem1_aux0_train_ret00_s1": {
+   "aux": 0.0,
+   "folder": "runs",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.0062769451178610325,
+     "probe_edge_px": 5.410805504877191,
+     "probe_px": 5.989978851924631,
+     "probe_rest_px": 7.052057998856444
+    },
+    "candle": {
+     "brightness": 0.031532734632492065,
+     "probe_edge_px": 1.9033086312546001,
+     "probe_px": 1.9878346095928192,
+     "probe_rest_px": 2.4148036404897257
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret00_s1",
+   "params": 627417,
+   "reach": false,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 0.0,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.06943192064923355,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.002705139765554554,
+     "missing": 0.9278629395852119,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0019342359767891683,
+     "events": 517,
+     "false_alarm": 0.2475712080819419,
+     "frozen": 0.01160541586073501,
+     "missing": 0.7852998065764023,
+     "wrong": 0.2011605415860735
+    },
+    "test/rollout/candle": {
+     "correct": 0.011483253588516746,
+     "events": 1045,
+     "false_alarm": 0.001889724100281359,
+     "frozen": 0.0009569377990430622,
+     "missing": 0.9789473684210527,
+     "wrong": 0.00861244019138756
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 1.699979175255103e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.01845342706502636,
+     "events": 1138,
+     "false_alarm": 0.0002678071788312415,
+     "frozen": 0.0008787346221441124,
+     "missing": 0.9806678383128296,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret00",
+   "val_pixel": 0.015277463244274259
+  },
   "runs/mem1_aux0_train_ret00_s2": {
    "aux": 0.0,
    "folder": "runs",
@@ -1151,6 +1303,82 @@
    "seed": 0,
    "train_file": "train_ret50",
    "val_pixel": 0.015189039637334645
+  },
+  "runs/mem1_aux0_train_ret50_s1": {
+   "aux": 0.0,
+   "folder": "runs",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.028169643133878708,
+     "probe_edge_px": 4.687499729743181,
+     "probe_px": 4.958859014732548,
+     "probe_rest_px": 6.507805948518098
+    },
+    "candle": {
+     "brightness": 0.6490598917007446,
+     "probe_edge_px": 1.3718467668735141,
+     "probe_px": 1.4417308091157341,
+     "probe_rest_px": 2.2215610156681938
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret50_s1",
+   "params": 627417,
+   "reach": false,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.008771929824561403,
+     "events": 114,
+     "false_alarm": 0.0,
+     "frozen": 0.0,
+     "missing": 0.9649122807017544,
+     "wrong": 0.02631578947368421
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.8390441839495041,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.08340847610459874,
+     "missing": 0.0775473399458972,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0019342359767891683,
+     "events": 517,
+     "false_alarm": 0.26119264767784484,
+     "frozen": 0.009671179883945842,
+     "missing": 0.8665377176015474,
+     "wrong": 0.1218568665377176
+    },
+    "test/rollout/candle": {
+     "correct": 0.3980861244019139,
+     "events": 1045,
+     "false_alarm": 0.001606265485239155,
+     "frozen": 0.02583732057416268,
+     "missing": 0.5263157894736842,
+     "wrong": 0.049760765550239235
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.001838235294117647,
+     "events": 544,
+     "false_alarm": 8.499895876275516e-06,
+     "frozen": 0.003676470588235294,
+     "missing": 0.9632352941176471,
+     "wrong": 0.03125
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.6265377855887522,
+     "events": 1138,
+     "false_alarm": 0.00017187624910064753,
+     "frozen": 0.013181019332161687,
+     "missing": 0.3602811950790861,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.015173253370448947
   },
   "runs/mem1_aux0_train_ret50_s2": {
    "aux": 0.0,
@@ -1760,6 +1988,82 @@
    "train_file": "train_ret50",
    "val_pixel": 0.015362462843768299
   },
+  "runs/mem1_aux1_train_ret50_s1": {
+   "aux": 1.0,
+   "folder": "runs",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.031049886718392372,
+     "probe_edge_px": 2.677497059598506,
+     "probe_px": 2.030627945199776,
+     "probe_rest_px": 2.4466067186645852
+    },
+    "candle": {
+     "brightness": 0.0600142627954483,
+     "probe_edge_px": 1.3945197044404916,
+     "probe_px": 1.4498733757047666,
+     "probe_rest_px": 1.6727204401734594
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux1_train_ret50_s1",
+   "params": 627417,
+   "reach": false,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.008771929824561403,
+     "events": 114,
+     "false_alarm": 7.7784019705285e-05,
+     "frozen": 0.0,
+     "missing": 0.9912280701754386,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 2218,
+     "false_alarm": 6.666666666666667e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.009671179883945842,
+     "events": 517,
+     "false_alarm": 0.3659323698610916,
+     "frozen": 0.009671179883945842,
+     "missing": 0.8704061895551257,
+     "wrong": 0.1102514506769826
+    },
+    "test/rollout/candle": {
+     "correct": 0.0009569377990430622,
+     "events": 1045,
+     "false_alarm": 0.016109897954898585,
+     "frozen": 0.0,
+     "missing": 0.9779904306220095,
+     "wrong": 0.021052631578947368
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 0.00023374713659757667,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 1138,
+     "false_alarm": 0.0003157726436965385,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.015404029283672571
+  },
   "runs/mem1_aux1_train_ret50_s2": {
    "aux": 1.0,
    "folder": "runs",
@@ -1911,6 +2215,82 @@
    "seed": 0,
    "train_file": "train_ret50",
    "val_pixel": 0.0154324242612347
+  },
+  "runs_reach/mem0_aux1_train_ret50_reach_s1": {
+   "aux": 1.0,
+   "folder": "runs_reach",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.005593449808657169,
+     "probe_edge_px": 7.415544785299794,
+     "probe_px": 7.397350377138334,
+     "probe_rest_px": 7.402123181224172
+    },
+    "candle": {
+     "brightness": 0.019637959077954292,
+     "probe_edge_px": 3.260176484269122,
+     "probe_px": 3.256299765300943,
+     "probe_rest_px": 3.2578904880994672
+    }
+   },
+   "memory": false,
+   "name": "mem0_aux1_train_ret50_reach_s1",
+   "params": 892841,
+   "reach": true,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 3.457067542457111e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 2218,
+     "false_alarm": 0.0003111111111111111,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0,
+     "events": 517,
+     "false_alarm": 0.4499677283569524,
+     "frozen": 0.013539651837524178,
+     "missing": 0.8723404255319149,
+     "wrong": 0.11411992263056092
+    },
+    "test/rollout/candle": {
+     "correct": 0.0009569377990430622,
+     "events": 1045,
+     "false_alarm": 0.0592428505438206,
+     "frozen": 0.0009569377990430622,
+     "missing": 0.9808612440191388,
+     "wrong": 0.01722488038277512
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 0.00013174838608227048,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 1138,
+     "false_alarm": 0.00035174674234551124,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.01543620799202472
   },
   "runs_reach/mem0_aux1_train_ret50_reach_s2": {
    "aux": 1.0,
@@ -2064,6 +2444,82 @@
    "train_file": "train_ret50",
    "val_pixel": 0.015175022534094751
   },
+  "runs_reach/mem1_aux0_train_ret50_reach_s1": {
+   "aux": 0.0,
+   "folder": "runs_reach",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.030198227614164352,
+     "probe_edge_px": 5.136961321609031,
+     "probe_px": 4.873780636321533,
+     "probe_rest_px": 6.229021005770284
+    },
+    "candle": {
+     "brightness": 0.6547198295593262,
+     "probe_edge_px": 1.4446041432224734,
+     "probe_px": 1.5080856080838223,
+     "probe_rest_px": 2.481203343340969
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret50_reach_s1",
+   "params": 892841,
+   "reach": true,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 8.642668856142777e-06,
+     "frozen": 0.0,
+     "missing": 0.9473684210526315,
+     "wrong": 0.05263157894736842
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.8160504959422904,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.09693417493237151,
+     "missing": 0.08701532912533815,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.013539651837524178,
+     "events": 517,
+     "false_alarm": 0.25760067349515925,
+     "frozen": 0.007736943907156673,
+     "missing": 0.8181818181818182,
+     "wrong": 0.16054158607350097
+    },
+    "test/rollout/candle": {
+     "correct": 0.4258373205741627,
+     "events": 1045,
+     "false_alarm": 0.0017217486247007936,
+     "frozen": 0.03253588516746411,
+     "missing": 0.47464114832535886,
+     "wrong": 0.06698564593301436
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.003676470588235294,
+     "events": 544,
+     "false_alarm": 8.499895876275516e-06,
+     "frozen": 0.001838235294117647,
+     "missing": 0.9577205882352942,
+     "wrong": 0.03676470588235294
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.6239015817223199,
+     "events": 1138,
+     "false_alarm": 0.00019186185946118794,
+     "frozen": 0.014938488576449912,
+     "missing": 0.36115992970123023,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.015166078112088144
+  },
   "runs_reach/mem1_aux0_train_ret50_reach_s2": {
    "aux": 0.0,
    "folder": "runs_reach",
@@ -2215,6 +2671,82 @@
    "seed": 0,
    "train_file": "train_ret50",
    "val_pixel": 0.015290503273718059
+  },
+  "runs_reach/mem1_aux1_train_ret50_reach_s1": {
+   "aux": 1.0,
+   "folder": "runs_reach",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.06784239411354065,
+     "probe_edge_px": 2.8138303827705355,
+     "probe_px": 2.299827018691598,
+     "probe_rest_px": 2.288382862830133
+    },
+    "candle": {
+     "brightness": 0.20218980312347412,
+     "probe_edge_px": 1.3692508061334623,
+     "probe_px": 1.4566479527945972,
+     "probe_rest_px": 1.6669208836606875
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux1_train_ret50_reach_s1",
+   "params": 892841,
+   "reach": true,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 3.457067542457111e-05,
+     "frozen": 0.0,
+     "missing": 0.9736842105263158,
+     "wrong": 0.02631578947368421
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.07484220018034266,
+     "events": 2218,
+     "false_alarm": 2.2222222222222223e-05,
+     "frozen": 0.0004508566275924256,
+     "missing": 0.9211000901713255,
+     "wrong": 0.0036068530207394047
+    },
+    "test/rollout/ball": {
+     "correct": 0.0038684719535783366,
+     "events": 517,
+     "false_alarm": 0.291685141013049,
+     "frozen": 0.02321083172147002,
+     "missing": 0.7640232108317214,
+     "wrong": 0.20889748549323017
+    },
+    "test/rollout/candle": {
+     "correct": 0.03253588516746411,
+     "events": 1045,
+     "false_alarm": 0.027149036240708857,
+     "frozen": 0.0019138755980861245,
+     "missing": 0.8267942583732057,
+     "wrong": 0.13875598086124402
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.007352941176470588,
+     "events": 544,
+     "false_alarm": 0.00010624869845344394,
+     "frozen": 0.0,
+     "missing": 0.9852941176470589,
+     "wrong": 0.007352941176470588
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.09050966608084358,
+     "events": 1138,
+     "false_alarm": 0.0009353265648732913,
+     "frozen": 0.0,
+     "missing": 0.9042179261862917,
+     "wrong": 0.005272407732864675
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.015280331601388752
   },
   "runs_reach/mem1_aux1_train_ret50_reach_s2": {
    "aux": 1.0,
@@ -2441,6 +2973,158 @@
     }
    },
    "seed": 0,
+   "train_file": "train_ret50",
+   "val_pixel": null
+  },
+  "runs_redraw/mem0_aux0_train_ret50_s1": {
+   "aux": 0.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.005041121039539576,
+     "probe_edge_px": 7.253488901854766,
+     "probe_px": 7.2679580152488095,
+     "probe_rest_px": 7.3158764136600505
+    },
+    "candle": {
+     "brightness": 0.020248200744390488,
+     "probe_edge_px": 3.263696730045809,
+     "probe_px": 3.265902295944474,
+     "probe_rest_px": 3.2654695509971488
+    }
+   },
+   "memory": false,
+   "name": "mem0_aux0_train_ret50_s1",
+   "params": null,
+   "reach": false,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 4.3213344280713883e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0,
+     "events": 517,
+     "false_alarm": 0.5351368037042233,
+     "frozen": 0.015473887814313346,
+     "missing": 0.874274661508704,
+     "wrong": 0.1102514506769826
+    },
+    "test/rollout/candle": {
+     "correct": 0.0,
+     "events": 1045,
+     "false_alarm": 0.005212488976609415,
+     "frozen": 0.0,
+     "missing": 0.999043062200957,
+     "wrong": 0.0009569377990430622
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 4.249947938137758e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 1138,
+     "false_alarm": 0.00021584459189383644,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": null
+  },
+  "runs_redraw/mem0_aux0_train_ret50_s1_reach": {
+   "aux": 0.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.005035235546529293,
+     "probe_edge_px": 7.253488901854766,
+     "probe_px": 7.2679580152488095,
+     "probe_rest_px": 7.3158764136600505
+    },
+    "candle": {
+     "brightness": 0.020226500928401947,
+     "probe_edge_px": 3.263696730045809,
+     "probe_px": 3.265902295944474,
+     "probe_rest_px": 3.2654695509971488
+    }
+   },
+   "memory": false,
+   "name": "mem0_aux0_train_ret50_s1_reach",
+   "params": null,
+   "reach": true,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 4.3213344280713883e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0,
+     "events": 517,
+     "false_alarm": 0.5354005893082644,
+     "frozen": 0.01160541586073501,
+     "missing": 0.8878143133462283,
+     "wrong": 0.10058027079303675
+    },
+    "test/rollout/candle": {
+     "correct": 0.0,
+     "events": 1045,
+     "false_alarm": 0.005285978247175912,
+     "frozen": 0.0,
+     "missing": 0.999043062200957,
+     "wrong": 0.0009569377990430622
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 4.249947938137758e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 1138,
+     "false_alarm": 0.00021584459189383644,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
    "train_file": "train_ret50",
    "val_pixel": null
   },
@@ -2748,6 +3432,158 @@
    "train_file": "train_ret00",
    "val_pixel": null
   },
+  "runs_redraw/mem1_aux0_train_ret00_s1": {
+   "aux": 0.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.01266355812549591,
+     "probe_edge_px": 5.410805504877191,
+     "probe_px": 5.989978851924631,
+     "probe_rest_px": 7.052057998856444
+    },
+    "candle": {
+     "brightness": 0.0805971622467041,
+     "probe_edge_px": 1.9033086312546001,
+     "probe_px": 1.9878346095928192,
+     "probe_rest_px": 2.4148036404897257
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret00_s1",
+   "params": null,
+   "reach": false,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 8.642668856142777e-06,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.16816952209197475,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.015329125338142471,
+     "missing": 0.8160504959422904,
+     "wrong": 0.0004508566275924256
+    },
+    "test/rollout/ball": {
+     "correct": 0.0019342359767891683,
+     "events": 517,
+     "false_alarm": 0.30102427388803144,
+     "frozen": 0.01160541586073501,
+     "missing": 0.8143133462282398,
+     "wrong": 0.172147001934236
+    },
+    "test/rollout/candle": {
+     "correct": 0.024880382775119617,
+     "events": 1045,
+     "false_alarm": 0.001091840591273674,
+     "frozen": 0.0019138755980861245,
+     "missing": 0.9483253588516747,
+     "wrong": 0.024880382775119617
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 2.9749635566964305e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.05272407732864675,
+     "events": 1138,
+     "false_alarm": 0.0002797985450475658,
+     "frozen": 0.0008787346221441124,
+     "missing": 0.9463971880492091,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret00",
+   "val_pixel": null
+  },
+  "runs_redraw/mem1_aux0_train_ret00_s1_reach": {
+   "aux": 0.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.014606606215238571,
+     "probe_edge_px": 5.410805504877191,
+     "probe_px": 5.989978851924631,
+     "probe_rest_px": 7.052057998856444
+    },
+    "candle": {
+     "brightness": 0.08191612362861633,
+     "probe_edge_px": 1.9033086312546001,
+     "probe_px": 1.9878346095928192,
+     "probe_rest_px": 2.4148036404897257
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret00_s1_reach",
+   "params": null,
+   "reach": true,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 8.642668856142777e-06,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.1708746618575293,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.014878268710550046,
+     "missing": 0.8142470694319206,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0019342359767891683,
+     "events": 517,
+     "false_alarm": 0.3003788410270801,
+     "frozen": 0.013539651837524178,
+     "missing": 0.8104448742746615,
+     "wrong": 0.17408123791102514
+    },
+    "test/rollout/candle": {
+     "correct": 0.022966507177033493,
+     "events": 1045,
+     "false_alarm": 0.0012913114685255953,
+     "frozen": 0.0019138755980861245,
+     "missing": 0.9492822966507177,
+     "wrong": 0.02583732057416268
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 4.249947938137758e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.050966608084358524,
+     "events": 1138,
+     "false_alarm": 0.00028379566711967384,
+     "frozen": 0.0008787346221441124,
+     "missing": 0.9481546572934973,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret00",
+   "val_pixel": null
+  },
   "runs_redraw/mem1_aux0_train_ret00_s2": {
    "aux": 0.0,
    "folder": "runs_redraw",
@@ -3049,6 +3885,158 @@
     }
    },
    "seed": 0,
+   "train_file": "train_ret50",
+   "val_pixel": null
+  },
+  "runs_redraw/mem1_aux0_train_ret50_s1": {
+   "aux": 0.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.028774268925189972,
+     "probe_edge_px": 4.687499729743181,
+     "probe_px": 4.958859014732548,
+     "probe_rest_px": 6.507805948518098
+    },
+    "candle": {
+     "brightness": 0.7296867370605469,
+     "probe_edge_px": 1.3718467668735141,
+     "probe_px": 1.4417308091157341,
+     "probe_rest_px": 2.2215610156681938
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret50_s1",
+   "params": null,
+   "reach": false,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.008771929824561403,
+     "events": 114,
+     "false_alarm": 8.642668856142777e-06,
+     "frozen": 0.0,
+     "missing": 0.956140350877193,
+     "wrong": 0.03508771929824561
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.830477908025248,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.1127141568981064,
+     "missing": 0.056807935076645624,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0,
+     "events": 517,
+     "false_alarm": 0.2721481689350358,
+     "frozen": 0.005802707930367505,
+     "missing": 0.8413926499032882,
+     "wrong": 0.1528046421663443
+    },
+    "test/rollout/candle": {
+     "correct": 0.43732057416267944,
+     "events": 1045,
+     "false_alarm": 0.0014645361777180532,
+     "frozen": 0.031578947368421054,
+     "missing": 0.4660287081339713,
+     "wrong": 0.06507177033492823
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.001838235294117647,
+     "events": 544,
+     "false_alarm": 1.699979175255103e-05,
+     "frozen": 0.003676470588235294,
+     "missing": 0.9669117647058824,
+     "wrong": 0.027573529411764705
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.6766256590509666,
+     "events": 1138,
+     "false_alarm": 0.00026381005675913343,
+     "frozen": 0.01757469244288225,
+     "missing": 0.30579964850615116,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": null
+  },
+  "runs_redraw/mem1_aux0_train_ret50_s1_reach": {
+   "aux": 0.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.02936255931854248,
+     "probe_edge_px": 4.687499729743181,
+     "probe_px": 4.958859014732548,
+     "probe_rest_px": 6.507805948518098
+    },
+    "candle": {
+     "brightness": 0.7311098575592041,
+     "probe_edge_px": 1.3718467668735141,
+     "probe_px": 1.4417308091157341,
+     "probe_rest_px": 2.2215610156681938
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_ret50_s1_reach",
+   "params": null,
+   "reach": true,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.008771929824561403,
+     "events": 114,
+     "false_alarm": 8.642668856142777e-06,
+     "frozen": 0.0,
+     "missing": 0.956140350877193,
+     "wrong": 0.03508771929824561
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.830477908025248,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.11226330027051398,
+     "missing": 0.05725879170423805,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.0019342359767891683,
+     "events": 517,
+     "false_alarm": 0.2706384172863758,
+     "frozen": 0.007736943907156673,
+     "missing": 0.8355899419729207,
+     "wrong": 0.15473887814313347
+    },
+    "test/rollout/candle": {
+     "correct": 0.43444976076555025,
+     "events": 1045,
+     "false_alarm": 0.001543274681896443,
+     "frozen": 0.03349282296650718,
+     "missing": 0.4688995215311005,
+     "wrong": 0.06315789473684211
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.001838235294117647,
+     "events": 544,
+     "false_alarm": 1.699979175255103e-05,
+     "frozen": 0.003676470588235294,
+     "missing": 0.9669117647058824,
+     "wrong": 0.027573529411764705
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.6766256590509666,
+     "events": 1138,
+     "false_alarm": 0.0002678071788312415,
+     "frozen": 0.01757469244288225,
+     "missing": 0.30579964850615116,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
    "train_file": "train_ret50",
    "val_pixel": null
   },
@@ -3356,6 +4344,158 @@
    "train_file": "train_ret50",
    "val_pixel": null
   },
+  "runs_redraw/mem1_aux1_train_ret50_s1": {
+   "aux": 1.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.03462889790534973,
+     "probe_edge_px": 2.677497059598506,
+     "probe_px": 2.030627945199776,
+     "probe_rest_px": 2.4466067186645852
+    },
+    "candle": {
+     "brightness": 0.07100582122802734,
+     "probe_edge_px": 1.3945197044404916,
+     "probe_px": 1.4498733757047666,
+     "probe_rest_px": 1.6727204401734594
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux1_train_ret50_s1",
+   "params": null,
+   "reach": false,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 114,
+     "false_alarm": 6.914135084914221e-05,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.0004508566275924256,
+     "events": 2218,
+     "false_alarm": 8.888888888888889e-05,
+     "frozen": 0.0,
+     "missing": 0.9995491433724075,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.007736943907156673,
+     "events": 517,
+     "false_alarm": 0.3604489967728357,
+     "frozen": 0.009671179883945842,
+     "missing": 0.8201160541586073,
+     "wrong": 0.16247582205029013
+    },
+    "test/rollout/candle": {
+     "correct": 0.0009569377990430622,
+     "events": 1045,
+     "false_alarm": 0.01669256288581867,
+     "frozen": 0.0,
+     "missing": 0.9818181818181818,
+     "wrong": 0.01722488038277512
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 0.00019549760515433687,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.0,
+     "events": 1138,
+     "false_alarm": 0.00029578703333599807,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": null
+  },
+  "runs_redraw/mem1_aux1_train_ret50_s1_reach": {
+   "aux": 1.0,
+   "folder": "runs_redraw",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.037581510841846466,
+     "probe_edge_px": 2.677497059598506,
+     "probe_px": 2.030627945199776,
+     "probe_rest_px": 2.4466067186645852
+    },
+    "candle": {
+     "brightness": 0.1482086032629013,
+     "probe_edge_px": 1.3945197044404916,
+     "probe_px": 1.4498733757047666,
+     "probe_rest_px": 1.6727204401734594
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux1_train_ret50_s1_reach",
+   "params": null,
+   "reach": true,
+   "redraw": true,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.008771929824561403,
+     "events": 114,
+     "false_alarm": 6.049868199299944e-05,
+     "frozen": 0.0,
+     "missing": 0.9912280701754386,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.013525698827772768,
+     "events": 2218,
+     "false_alarm": 0.00011111111111111112,
+     "frozen": 0.0,
+     "missing": 0.9864743011722272,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.007736943907156673,
+     "events": 517,
+     "false_alarm": 0.35789532762733267,
+     "frozen": 0.009671179883945842,
+     "missing": 0.8317214700193424,
+     "wrong": 0.15087040618955513
+    },
+    "test/rollout/candle": {
+     "correct": 0.004784688995215311,
+     "events": 1045,
+     "false_alarm": 0.014356653928526435,
+     "frozen": 0.0,
+     "missing": 0.9291866028708134,
+     "wrong": 0.0660287081339713
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0,
+     "events": 544,
+     "false_alarm": 0.00018699770927806133,
+     "frozen": 0.0,
+     "missing": 1.0,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.005272407732864675,
+     "events": 1138,
+     "false_alarm": 0.0005516028459509153,
+     "frozen": 0.0,
+     "missing": 0.9947275922671354,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": null
+  },
   "runs_redraw/mem1_aux1_train_ret50_s2": {
    "aux": 1.0,
    "folder": "runs_redraw",
@@ -3584,6 +4724,82 @@
    "train_file": "train_still50",
    "val_pixel": 0.015530939912423491
   },
+  "runs_still/mem1_aux0_train_still50_s1": {
+   "aux": 0.0,
+   "folder": "runs_still",
+   "knowledge": {
+    "ball": {
+     "brightness": 0.003438830841332674,
+     "probe_edge_px": 6.789963030069031,
+     "probe_px": 6.604807365640742,
+     "probe_rest_px": 7.4576976771185075
+    },
+    "candle": {
+     "brightness": 0.8723511695861816,
+     "probe_edge_px": 1.585033395201156,
+     "probe_px": 1.6292850329953739,
+     "probe_rest_px": 2.434640139906153
+    }
+   },
+   "memory": true,
+   "name": "mem1_aux0_train_still50_s1",
+   "params": 627417,
+   "reach": false,
+   "redraw": false,
+   "scores": {
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.008771929824561403,
+     "events": 114,
+     "false_alarm": 0.0004580614493755672,
+     "frozen": 0.008771929824561403,
+     "missing": 0.8859649122807017,
+     "wrong": 0.09649122807017543
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.06266907123534717,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.9188458070333634,
+     "missing": 0.018034265103697024,
+     "wrong": 0.0004508566275924256
+    },
+    "test/rollout/ball": {
+     "correct": 0.009671179883945842,
+     "events": 517,
+     "false_alarm": 0.27113231373649505,
+     "frozen": 0.10444874274661509,
+     "missing": 0.6479690522243714,
+     "wrong": 0.2379110251450677
+    },
+    "test/rollout/candle": {
+     "correct": 0.09473684210526316,
+     "events": 1045,
+     "false_alarm": 0.00520199050938563,
+     "frozen": 0.4851674641148325,
+     "missing": 0.23062200956937798,
+     "wrong": 0.18947368421052632
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0055147058823529415,
+     "events": 544,
+     "false_alarm": 0.0013982328716473224,
+     "frozen": 0.03308823529411765,
+     "missing": 0.8731617647058824,
+     "wrong": 0.08823529411764706
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.15114235500878734,
+     "events": 1138,
+     "false_alarm": 0.0026221120793029017,
+     "frozen": 0.7434094903339191,
+     "missing": 0.1054481546572935,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_still50",
+   "val_pixel": 0.015488079749047756
+  },
   "runs_still/mem1_aux0_train_still50_s2": {
    "aux": 0.0,
    "folder": "runs_still",
@@ -3693,8 +4909,8 @@
     "not drawn": 100.0,
     "not the object": 0.0,
     "reach": false,
-    "returns": 4436,
-    "seeds": 2,
+    "returns": 6654,
+    "seeds": 3,
     "smeared": 0.0,
     "steps": 6000,
     "too far": 0.0,
@@ -3750,8 +4966,8 @@
     "not drawn": 100.0,
     "not the object": 0.0,
     "reach": true,
-    "returns": 4436,
-    "seeds": 2,
+    "returns": 6654,
+    "seeds": 3,
     "smeared": 0.0,
     "steps": 6000,
     "too far": 0.0,
@@ -3761,21 +4977,21 @@
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 10.0,
-    "last seen": 0.2,
+    "in between": 10.4,
+    "last seen": 0.5,
     "median a": 0.27,
     "median spread": 0.36,
     "memory": true,
-    "not drawn": 63.9,
-    "not the object": 0.4,
+    "not drawn": 61.5,
+    "not the object": 1.3,
     "reach": false,
-    "returns": 4436,
-    "seeds": 2,
-    "smeared": 19.1,
+    "returns": 6654,
+    "seeds": 3,
+    "smeared": 19.7,
     "steps": 6000,
     "too far": 3.8,
     "train_file": "train_ret00",
-    "true": 2.6
+    "true": 2.7
    },
    {
     "aux": 0.0,
@@ -3818,55 +5034,55 @@
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 32.6,
-    "last seen": 0.1,
-    "median a": 0.19,
+    "in between": 32.9,
+    "last seen": 0.0,
+    "median a": 0.18,
     "median spread": 0.29,
     "memory": true,
     "not drawn": 1.1,
     "not the object": 0.0,
     "reach": false,
-    "returns": 4436,
-    "seeds": 2,
-    "smeared": 24.1,
+    "returns": 6654,
+    "seeds": 3,
+    "smeared": 22.6,
     "steps": 6000,
-    "too far": 8.0,
+    "too far": 7.7,
     "train_file": "train_ret50",
-    "true": 34.0
+    "true": 35.7
    },
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 30.7,
+    "in between": 30.8,
     "last seen": 0.0,
-    "median a": 0.1,
-    "median spread": 0.28,
+    "median a": 0.13,
+    "median spread": 0.29,
     "memory": true,
-    "not drawn": 0.8,
+    "not drawn": 0.9,
     "not the object": 0.0,
     "reach": true,
-    "returns": 4436,
-    "seeds": 2,
-    "smeared": 22.7,
+    "returns": 6654,
+    "seeds": 3,
+    "smeared": 26.5,
     "steps": 6000,
-    "too far": 8.8,
+    "too far": 7.5,
     "train_file": "train_ret50",
-    "true": 36.9
+    "true": 34.4
    },
    {
     "aux": 0.0,
-    "beyond last seen": 1.6,
-    "in between": 5.2,
-    "last seen": 70.0,
-    "median a": 0.96,
-    "median spread": 0.25,
+    "beyond last seen": 1.1,
+    "in between": 6.6,
+    "last seen": 69.2,
+    "median a": 0.94,
+    "median spread": 0.26,
     "memory": true,
     "not drawn": 0.3,
     "not the object": 0.0,
     "reach": false,
-    "returns": 4436,
-    "seeds": 2,
-    "smeared": 22.6,
+    "returns": 6654,
+    "seeds": 3,
+    "smeared": 22.5,
     "steps": 6000,
     "too far": 0.2,
     "train_file": "train_still50",
@@ -3913,40 +5129,40 @@
    {
     "aux": 1.0,
     "beyond last seen": 0.0,
-    "in between": 6.2,
-    "last seen": 1.0,
-    "median a": 0.21,
-    "median spread": 0.25,
+    "in between": 6.0,
+    "last seen": 0.8,
+    "median a": 0.23,
+    "median spread": 0.26,
     "memory": true,
-    "not drawn": 75.9,
-    "not the object": 1.6,
+    "not drawn": 77.6,
+    "not the object": 1.2,
     "reach": false,
-    "returns": 4436,
-    "seeds": 2,
-    "smeared": 5.8,
+    "returns": 6654,
+    "seeds": 3,
+    "smeared": 5.7,
     "steps": 6000,
-    "too far": 4.7,
+    "too far": 4.3,
     "train_file": "train_ret50",
-    "true": 4.8
+    "true": 4.4
    },
    {
     "aux": 1.0,
     "beyond last seen": 0.0,
-    "in between": 11.9,
-    "last seen": 1.0,
-    "median a": 0.17,
-    "median spread": 0.32,
+    "in between": 12.6,
+    "last seen": 0.9,
+    "median a": 0.18,
+    "median spread": 0.33,
     "memory": true,
-    "not drawn": 44.6,
-    "not the object": 3.2,
+    "not drawn": 42.1,
+    "not the object": 2.7,
     "reach": true,
-    "returns": 4436,
-    "seeds": 2,
-    "smeared": 21.5,
+    "returns": 6654,
+    "seeds": 3,
+    "smeared": 24.5,
     "steps": 6000,
-    "too far": 9.1,
+    "too far": 8.7,
     "train_file": "train_ret50",
-    "true": 8.7
+    "true": 8.3
    },
    {
     "aux": 10.0,
@@ -3999,8 +5215,8 @@
     "not drawn": 100.0,
     "not the object": 0.0,
     "reach": false,
-    "returns": 1088,
-    "seeds": 2,
+    "returns": 1632,
+    "seeds": 3,
     "smeared": 0.0,
     "steps": 6000,
     "too far": 0.0,
@@ -4056,8 +5272,8 @@
     "not drawn": 100.0,
     "not the object": 0.0,
     "reach": true,
-    "returns": 1088,
-    "seeds": 2,
+    "returns": 1632,
+    "seeds": 3,
     "smeared": 0.0,
     "steps": 6000,
     "too far": 0.0,
@@ -4067,21 +5283,21 @@
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 0.2,
+    "in between": 0.4,
     "last seen": 0.2,
-    "median a": 0.33,
-    "median spread": 0.35,
+    "median a": 0.43,
+    "median spread": 0.32,
     "memory": true,
-    "not drawn": 96.5,
-    "not the object": 0.6,
+    "not drawn": 96.6,
+    "not the object": 0.5,
     "reach": false,
-    "returns": 1088,
-    "seeds": 2,
-    "smeared": 1.5,
+    "returns": 1632,
+    "seeds": 3,
+    "smeared": 1.2,
     "steps": 6000,
     "too far": 0.0,
     "train_file": "train_ret00",
-    "true": 1.1
+    "true": 1.2
    },
    {
     "aux": 0.0,
@@ -4124,59 +5340,59 @@
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 1.7,
-    "last seen": 0.1,
-    "median a": 0.22,
-    "median spread": 0.34,
+    "in between": 2.0,
+    "last seen": 0.2,
+    "median a": 0.12,
+    "median spread": 0.3,
     "memory": true,
-    "not drawn": 83.5,
+    "not drawn": 81.0,
     "not the object": 4.0,
     "reach": false,
-    "returns": 1088,
-    "seeds": 2,
-    "smeared": 5.9,
+    "returns": 1632,
+    "seeds": 3,
+    "smeared": 5.6,
     "steps": 6000,
     "too far": 0.0,
     "train_file": "train_ret50",
-    "true": 4.9
+    "true": 7.2
    },
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
     "in between": 2.5,
-    "last seen": 0.4,
-    "median a": 0.12,
-    "median spread": 0.32,
+    "last seen": 0.3,
+    "median a": 0.13,
+    "median spread": 0.3,
     "memory": true,
-    "not drawn": 80.1,
-    "not the object": 3.8,
+    "not drawn": 78.9,
+    "not the object": 3.6,
     "reach": true,
-    "returns": 1088,
-    "seeds": 2,
-    "smeared": 6.4,
+    "returns": 1632,
+    "seeds": 3,
+    "smeared": 6.7,
     "steps": 6000,
     "too far": 0.1,
     "train_file": "train_ret50",
-    "true": 6.7
+    "true": 7.9
    },
    {
     "aux": 0.0,
-    "beyond last seen": 0.3,
-    "in between": 0.3,
-    "last seen": 5.7,
-    "median a": 0.94,
+    "beyond last seen": 0.2,
+    "in between": 0.4,
+    "last seen": 6.1,
+    "median a": 0.92,
     "median spread": 0.11,
     "memory": true,
-    "not drawn": 87.7,
-    "not the object": 2.9,
+    "not drawn": 86.6,
+    "not the object": 2.8,
     "reach": false,
-    "returns": 1088,
-    "seeds": 2,
+    "returns": 1632,
+    "seeds": 3,
     "smeared": 0.5,
     "steps": 6000,
     "too far": 0.0,
     "train_file": "train_still50",
-    "true": 2.7
+    "true": 3.4
    },
    {
     "aux": 0.1,
@@ -4218,41 +5434,41 @@
    },
    {
     "aux": 1.0,
-    "beyond last seen": 0.0,
-    "in between": 0.3,
-    "last seen": 0.0,
-    "median a": 0.05,
+    "beyond last seen": 0.1,
+    "in between": 0.4,
+    "last seen": 0.1,
+    "median a": 0.04,
     "median spread": 0.14,
     "memory": true,
-    "not drawn": 91.2,
+    "not drawn": 89.9,
     "not the object": 0.2,
     "reach": false,
-    "returns": 1088,
-    "seeds": 2,
+    "returns": 1632,
+    "seeds": 3,
     "smeared": 0.7,
     "steps": 6000,
-    "too far": 0.0,
+    "too far": 0.1,
     "train_file": "train_ret50",
-    "true": 7.6
+    "true": 8.6
    },
    {
     "aux": 1.0,
     "beyond last seen": 0.0,
-    "in between": 0.8,
+    "in between": 0.9,
     "last seen": 0.1,
     "median a": 0.04,
     "median spread": 0.15,
     "memory": true,
-    "not drawn": 75.4,
-    "not the object": 0.5,
+    "not drawn": 73.1,
+    "not the object": 0.6,
     "reach": true,
-    "returns": 1088,
-    "seeds": 2,
-    "smeared": 4.0,
+    "returns": 1632,
+    "seeds": 3,
+    "smeared": 3.7,
     "steps": 6000,
     "too far": 0.1,
     "train_file": "train_ret50",
-    "true": 19.1
+    "true": 21.5
    },
    {
     "aux": 10.0,
@@ -4305,8 +5521,8 @@
     "not drawn": 100.0,
     "not the object": 0.0,
     "reach": false,
-    "returns": 2276,
-    "seeds": 2,
+    "returns": 3414,
+    "seeds": 3,
     "smeared": 0.0,
     "steps": 6000,
     "too far": 0.0,
@@ -4356,14 +5572,14 @@
     "beyond last seen": 0.0,
     "in between": 0.0,
     "last seen": 0.0,
-    "median a": NaN,
-    "median spread": NaN,
+    "median a": 1.16,
+    "median spread": 0.17,
     "memory": false,
     "not drawn": 100.0,
     "not the object": 0.0,
     "reach": true,
-    "returns": 2276,
-    "seeds": 2,
+    "returns": 3414,
+    "seeds": 3,
     "smeared": 0.0,
     "steps": 6000,
     "too far": 0.0,
@@ -4373,21 +5589,21 @@
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 3.1,
+    "in between": 3.5,
     "last seen": 0.2,
     "median a": 0.24,
-    "median spread": 0.34,
+    "median spread": 0.33,
     "memory": true,
-    "not drawn": 86.4,
-    "not the object": 0.4,
+    "not drawn": 85.7,
+    "not the object": 0.6,
     "reach": false,
-    "returns": 2276,
-    "seeds": 2,
-    "smeared": 6.5,
+    "returns": 3414,
+    "seeds": 3,
+    "smeared": 6.3,
     "steps": 6000,
-    "too far": 1.5,
+    "too far": 1.6,
     "train_file": "train_ret00",
-    "true": 1.9
+    "true": 2.1
    },
    {
     "aux": 0.0,
@@ -4430,59 +5646,59 @@
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 18.9,
+    "in between": 19.2,
     "last seen": 0.0,
-    "median a": 0.02,
+    "median a": 0.01,
     "median spread": 0.26,
     "memory": true,
-    "not drawn": 16.5,
+    "not drawn": 15.6,
     "not the object": 0.0,
     "reach": false,
-    "returns": 2276,
-    "seeds": 2,
-    "smeared": 16.7,
+    "returns": 3414,
+    "seeds": 3,
+    "smeared": 16.2,
     "steps": 6000,
-    "too far": 11.3,
+    "too far": 11.4,
     "train_file": "train_ret50",
-    "true": 36.5
+    "true": 37.5
    },
    {
     "aux": 0.0,
     "beyond last seen": 0.0,
-    "in between": 21.3,
-    "last seen": 0.0,
+    "in between": 20.9,
+    "last seen": 0.1,
     "median a": -0.01,
-    "median spread": 0.25,
+    "median spread": 0.26,
     "memory": true,
-    "not drawn": 11.6,
+    "not drawn": 12.5,
     "not the object": 0.0,
     "reach": true,
-    "returns": 2276,
-    "seeds": 2,
-    "smeared": 17.9,
+    "returns": 3414,
+    "seeds": 3,
+    "smeared": 18.8,
     "steps": 6000,
-    "too far": 10.3,
+    "too far": 10.5,
     "train_file": "train_ret50",
-    "true": 38.8
+    "true": 37.3
    },
    {
     "aux": 0.0,
-    "beyond last seen": 1.8,
-    "in between": 13.7,
-    "last seen": 62.0,
+    "beyond last seen": 1.3,
+    "in between": 13.4,
+    "last seen": 61.9,
     "median a": 0.89,
-    "median spread": 0.22,
+    "median spread": 0.23,
     "memory": true,
-    "not drawn": 2.3,
+    "not drawn": 2.7,
     "not the object": 0.1,
     "reach": false,
-    "returns": 2276,
-    "seeds": 2,
-    "smeared": 17.8,
+    "returns": 3414,
+    "seeds": 3,
+    "smeared": 17.9,
     "steps": 6000,
-    "too far": 0.7,
+    "too far": 0.8,
     "train_file": "train_still50",
-    "true": 1.6
+    "true": 1.9
    },
    {
     "aux": 0.1,
@@ -4525,40 +5741,40 @@
    {
     "aux": 1.0,
     "beyond last seen": 0.0,
-    "in between": 5.3,
+    "in between": 4.9,
     "last seen": 0.2,
-    "median a": 0.22,
+    "median a": 0.24,
     "median spread": 0.25,
     "memory": true,
-    "not drawn": 80.9,
-    "not the object": 0.9,
+    "not drawn": 82.2,
+    "not the object": 0.7,
     "reach": false,
-    "returns": 2276,
-    "seeds": 2,
-    "smeared": 4.7,
+    "returns": 3414,
+    "seeds": 3,
+    "smeared": 4.8,
     "steps": 6000,
-    "too far": 3.6,
+    "too far": 3.0,
     "train_file": "train_ret50",
-    "true": 4.5
+    "true": 4.1
    },
    {
     "aux": 1.0,
     "beyond last seen": 0.1,
-    "in between": 10.3,
+    "in between": 11.4,
     "last seen": 0.7,
-    "median a": 0.14,
-    "median spread": 0.31,
+    "median a": 0.12,
+    "median spread": 0.32,
     "memory": true,
-    "not drawn": 49.8,
-    "not the object": 1.2,
+    "not drawn": 45.4,
+    "not the object": 1.3,
     "reach": true,
-    "returns": 2276,
-    "seeds": 2,
-    "smeared": 18.8,
+    "returns": 3414,
+    "seeds": 3,
+    "smeared": 21.4,
     "steps": 6000,
-    "too far": 9.0,
+    "too far": 8.8,
     "train_file": "train_ret50",
-    "true": 10.1
+    "true": 10.9
    },
    {
     "aux": 10.0,
