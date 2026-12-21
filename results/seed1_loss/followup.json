@@ -1,0 +1,394 @@
+{
+ "val": {
+  "mem1_aux0_train_ret50_s1": {
+   "history_val_hidden": 0.27388378232717514,
+   "first256_total": 0.27388378977775574,
+   "all_total": 0.2758329510688782,
+   "dims": {
+    "ball_x": {
+     "all": 0.25335782766342163,
+     "share_of_total": 0.15308651328086853,
+     "visible": 0.24232235550880432,
+     "partial": 0.22954310476779938,
+     "hidden_seen": 0.25018373131752014,
+     "hidden_never_seen": 0.2780779302120209
+    },
+    "ball_y": {
+     "all": 0.40729033946990967,
+     "share_of_total": 0.24609722197055817,
+     "visible": 0.4057922661304474,
+     "partial": 0.40983787178993225,
+     "hidden_seen": 0.4081014394760132,
+     "hidden_never_seen": 0.4069479703903198
+    },
+    "ball_vx": {
+     "all": 0.25224465131759644,
+     "share_of_total": 0.15241388976573944,
+     "visible": 0.25263771414756775,
+     "partial": 0.2528355121612549,
+     "hidden_seen": 0.2690249979496002,
+     "hidden_never_seen": 0.22815990447998047
+    },
+    "ball_vy": {
+     "all": 0.2408706247806549,
+     "share_of_total": 0.14554135501384735,
+     "visible": 0.2415516972541809,
+     "partial": 0.23787471652030945,
+     "hidden_seen": 0.2270713597536087,
+     "hidden_never_seen": 0.2604185938835144
+    },
+    "candle_h": {
+     "all": 0.15687181055545807,
+     "share_of_total": 0.09478672593832016,
+     "visible": 0.15825383365154266,
+     "partial": 0.15535876154899597,
+     "hidden_seen": 0.09668560326099396,
+     "hidden_never_seen": 0.22325481474399567
+    },
+    "candle_x": {
+     "all": 0.3443625569343567,
+     "share_of_total": 0.20807433128356934,
+     "visible": 0.3416418135166168,
+     "partial": 0.3329618573188782,
+     "hidden_seen": 0.31170517206192017,
+     "hidden_never_seen": 0.38490626215934753
+    }
+   },
+   "bucket_frac": {
+    "ball": {
+     "visible": 0.2876984126984127,
+     "partial": 0.08835714285714286,
+     "hidden_seen": 0.3636904761904762,
+     "hidden_never_seen": 0.26025396825396824
+    },
+    "candle": {
+     "visible": 0.30587301587301585,
+     "partial": 0.032857142857142856,
+     "hidden_seen": 0.3497698412698413,
+     "hidden_never_seen": 0.3115
+    }
+   }
+  },
+  "mem1_aux0p1_train_ret50_s1": {
+   "history_val_hidden": 0.03782683075405657,
+   "first256_total": 0.03782683238387108,
+   "all_total": 0.037434790283441544,
+   "dims": {
+    "ball_x": {
+     "all": 0.01407705619931221,
+     "share_of_total": 0.06267368048429489,
+     "visible": 0.0009249868453480303,
+     "partial": 0.01195995882153511,
+     "hidden_seen": 0.0031509564723819494,
+     "hidden_never_seen": 0.04460342600941658
+    },
+    "ball_y": {
+     "all": 0.019788833335042,
+     "share_of_total": 0.08810357004404068,
+     "visible": 0.0005101163405925035,
+     "partial": 0.009470541961491108,
+     "hidden_seen": 0.005837178789079189,
+     "hidden_never_seen": 0.06410030275583267
+    },
+    "ball_vx": {
+     "all": 0.07137224823236465,
+     "share_of_total": 0.317762553691864,
+     "visible": 0.01314730104058981,
+     "partial": 0.04892691597342491,
+     "hidden_seen": 0.03508240729570389,
+     "hidden_never_seen": 0.1940704584121704
+    },
+    "ball_vy": {
+     "all": 0.08776897937059402,
+     "share_of_total": 0.39076387882232666,
+     "visible": 0.015014377422630787,
+     "partial": 0.04563947394490242,
+     "hidden_seen": 0.03233574703335762,
+     "hidden_never_seen": 0.259963721036911
+    },
+    "candle_h": {
+     "all": 0.01218909490853548,
+     "share_of_total": 0.05426812171936035,
+     "visible": 0.002079116413369775,
+     "partial": 0.005557894241064787,
+     "hidden_seen": 0.00623785937204957,
+     "hidden_never_seen": 0.02949829399585724
+    },
+    "candle_x": {
+     "all": 0.019412506371736526,
+     "share_of_total": 0.08642809838056564,
+     "visible": 0.005664254073053598,
+     "partial": 0.012250024825334549,
+     "hidden_seen": 0.0027766546700149775,
+     "hidden_never_seen": 0.052347585558891296
+    }
+   },
+   "bucket_frac": {
+    "ball": {
+     "visible": 0.2876984126984127,
+     "partial": 0.08835714285714286,
+     "hidden_seen": 0.3636904761904762,
+     "hidden_never_seen": 0.26025396825396824
+    },
+    "candle": {
+     "visible": 0.30587301587301585,
+     "partial": 0.032857142857142856,
+     "hidden_seen": 0.3497698412698413,
+     "hidden_never_seen": 0.3115
+    }
+   }
+  },
+  "mem1_aux1_train_ret50_s1": {
+   "history_val_hidden": 0.03752747504040599,
+   "first256_total": 0.03752747178077698,
+   "all_total": 0.03677131608128548,
+   "dims": {
+    "ball_x": {
+     "all": 0.013705913908779621,
+     "share_of_total": 0.06212230399250984,
+     "visible": 0.0008072750060819089,
+     "partial": 0.011538263410329819,
+     "hidden_seen": 0.0024381610564887524,
+     "hidden_never_seen": 0.04444672539830208
+    },
+    "ball_y": {
+     "all": 0.019409986212849617,
+     "share_of_total": 0.0879761204123497,
+     "visible": 0.0004573820042423904,
+     "partial": 0.009212383069097996,
+     "hidden_seen": 0.005019479431211948,
+     "hidden_never_seen": 0.06393323838710785
+    },
+    "ball_vx": {
+     "all": 0.06899141520261765,
+     "share_of_total": 0.312704861164093,
+     "visible": 0.01343628577888012,
+     "partial": 0.04818982258439064,
+     "hidden_seen": 0.029040027409791946,
+     "hidden_never_seen": 0.19329701364040375
+    },
+    "ball_vy": {
+     "all": 0.08681708574295044,
+     "share_of_total": 0.39350005984306335,
+     "visible": 0.014335183426737785,
+     "partial": 0.045030128210783005,
+     "hidden_seen": 0.030551260337233543,
+     "hidden_never_seen": 0.2597575783729553
+    },
+    "candle_h": {
+     "all": 0.012340784072875977,
+     "share_of_total": 0.055934831500053406,
+     "visible": 0.002200888004153967,
+     "partial": 0.0062451739795506,
+     "hidden_seen": 0.006727042142301798,
+     "hidden_never_seen": 0.02924390882253647
+    },
+    "candle_x": {
+     "all": 0.019362743943929672,
+     "share_of_total": 0.08776199072599411,
+     "visible": 0.0058183325454592705,
+     "partial": 0.012754064053297043,
+     "hidden_seen": 0.002876830520108342,
+     "hidden_never_seen": 0.051870886236429214
+    }
+   },
+   "bucket_frac": {
+    "ball": {
+     "visible": 0.2876984126984127,
+     "partial": 0.08835714285714286,
+     "hidden_seen": 0.3636904761904762,
+     "hidden_never_seen": 0.26025396825396824
+    },
+    "candle": {
+     "visible": 0.30587301587301585,
+     "partial": 0.032857142857142856,
+     "hidden_seen": 0.3497698412698413,
+     "hidden_never_seen": 0.3115
+    }
+   }
+  },
+  "mem1_aux10_train_ret50_s1": {
+   "history_val_hidden": 0.037778644589707255,
+   "first256_total": 0.037778645753860474,
+   "all_total": 0.03709869831800461,
+   "dims": {
+    "ball_x": {
+     "all": 0.013720511458814144,
+     "share_of_total": 0.061639681458473206,
+     "visible": 0.0006639963248744607,
+     "partial": 0.011197895742952824,
+     "hidden_seen": 0.002454594010487199,
+     "hidden_never_seen": 0.044753801077604294
+    },
+    "ball_y": {
+     "all": 0.019550317898392677,
+     "share_of_total": 0.08783020824193954,
+     "visible": 0.0005096090608276427,
+     "partial": 0.009268227033317089,
+     "hidden_seen": 0.005397361237555742,
+     "hidden_never_seen": 0.06386769562959671
+    },
+    "ball_vx": {
+     "all": 0.07022454589605331,
+     "share_of_total": 0.3154852092266083,
+     "visible": 0.014288611710071564,
+     "partial": 0.047989893704652786,
+     "hidden_seen": 0.03134307265281677,
+     "hidden_never_seen": 0.19394250214099884
+    },
+    "ball_vy": {
+     "all": 0.08721359819173813,
+     "share_of_total": 0.3918088674545288,
+     "visible": 0.014835388399660587,
+     "partial": 0.04496929794549942,
+     "hidden_seen": 0.03139762952923775,
+     "hidden_never_seen": 0.259566068649292
+    },
+    "candle_h": {
+     "all": 0.012460427358746529,
+     "share_of_total": 0.05597872659564018,
+     "visible": 0.0023110450711101294,
+     "partial": 0.0060166483744978905,
+     "hidden_seen": 0.006569653749465942,
+     "hidden_never_seen": 0.029720650985836983
+    },
+    "candle_x": {
+     "all": 0.01942281424999237,
+     "share_of_total": 0.08725739270448685,
+     "visible": 0.0058149793185293674,
+     "partial": 0.012040750123560429,
+     "hidden_seen": 0.002680516568943858,
+     "hidden_never_seen": 0.052362699061632156
+    }
+   },
+   "bucket_frac": {
+    "ball": {
+     "visible": 0.2876984126984127,
+     "partial": 0.08835714285714286,
+     "hidden_seen": 0.3636904761904762,
+     "hidden_never_seen": 0.26025396825396824
+    },
+    "candle": {
+     "visible": 0.30587301587301585,
+     "partial": 0.032857142857142856,
+     "hidden_seen": 0.3497698412698413,
+     "hidden_never_seen": 0.3115
+    }
+   }
+  }
+ },
+ "q3": {
+  "mem1_aux0_train_ret50_s1": {
+   "ball": {
+    "events": 544,
+    "head_within_2px": 0.0,
+    "frozen_within_2px": 0.009191176470588236,
+    "head_mean_px": 44.677398681640625,
+    "frozen_mean_px": 12.817397117614746,
+    "head_median_px": 43.5687370300293,
+    "frozen_median_px": 11.016523361206055,
+    "head_closer": 0.0625,
+    "both": 0,
+    "head_only": 0,
+    "frozen_only": 5
+   },
+   "candle": {
+    "events": 1138,
+    "head_within_2px": 0.09929701230228472,
+    "frozen_within_2px": 0.04305799648506151,
+    "head_mean_px": 7.493931293487549,
+    "frozen_mean_px": 6.4593586921691895,
+    "head_median_px": 7.153676986694336,
+    "frozen_median_px": 5.75,
+    "head_closer": 0.4384885764499121,
+    "both": 4,
+    "head_only": 109,
+    "frozen_only": 45
+   }
+  },
+  "mem1_aux0p1_train_ret50_s1": {
+   "ball": {
+    "events": 544,
+    "head_within_2px": 0.32536764705882354,
+    "frozen_within_2px": 0.009191176470588236,
+    "head_mean_px": 3.742149829864502,
+    "frozen_mean_px": 12.817397117614746,
+    "head_median_px": 2.8929061889648438,
+    "frozen_median_px": 11.016523361206055,
+    "head_closer": 0.9209558823529411,
+    "both": 0,
+    "head_only": 177,
+    "frozen_only": 5
+   },
+   "candle": {
+    "events": 1138,
+    "head_within_2px": 0.5571177504393673,
+    "frozen_within_2px": 0.04305799648506151,
+    "head_mean_px": 1.985958456993103,
+    "frozen_mean_px": 6.4593586921691895,
+    "head_median_px": 1.836679220199585,
+    "frozen_median_px": 5.75,
+    "head_closer": 0.9894551845342706,
+    "both": 43,
+    "head_only": 591,
+    "frozen_only": 6
+   }
+  },
+  "mem1_aux1_train_ret50_s1": {
+   "ball": {
+    "events": 544,
+    "head_within_2px": 0.3897058823529412,
+    "frozen_within_2px": 0.009191176470588236,
+    "head_mean_px": 3.338273525238037,
+    "frozen_mean_px": 12.817397117614746,
+    "head_median_px": 2.4411091804504395,
+    "frozen_median_px": 11.016523361206055,
+    "head_closer": 0.9375,
+    "both": 0,
+    "head_only": 212,
+    "frozen_only": 5
+   },
+   "candle": {
+    "events": 1138,
+    "head_within_2px": 0.5413005272407733,
+    "frozen_within_2px": 0.04305799648506151,
+    "head_mean_px": 2.009887456893921,
+    "frozen_mean_px": 6.4593586921691895,
+    "head_median_px": 1.838660717010498,
+    "frozen_median_px": 5.75,
+    "head_closer": 0.9903339191564148,
+    "both": 41,
+    "head_only": 575,
+    "frozen_only": 8
+   }
+  },
+  "mem1_aux10_train_ret50_s1": {
+   "ball": {
+    "events": 544,
+    "head_within_2px": 0.4117647058823529,
+    "frozen_within_2px": 0.009191176470588236,
+    "head_mean_px": 3.2514119148254395,
+    "frozen_mean_px": 12.817397117614746,
+    "head_median_px": 2.414963722229004,
+    "frozen_median_px": 11.016523361206055,
+    "head_closer": 0.9503676470588235,
+    "both": 2,
+    "head_only": 222,
+    "frozen_only": 3
+   },
+   "candle": {
+    "events": 1138,
+    "head_within_2px": 0.5808435852372583,
+    "frozen_within_2px": 0.04305799648506151,
+    "head_mean_px": 1.940743327140808,
+    "frozen_mean_px": 6.4593586921691895,
+    "head_median_px": 1.732248306274414,
+    "frozen_median_px": 5.75,
+    "head_closer": 0.9859402460456942,
+    "both": 44,
+    "head_only": 617,
+    "frozen_only": 5
+   }
+  }
+ }
+}
