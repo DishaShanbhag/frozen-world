@@ -484,9 +484,21 @@ Returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 
 * **It brings the candle back more often, with both memories.** On all three candle rows, every seed with the weighted loss is above every seed with the ordinary one. The gain is large for the original memory and smaller for the map, which has less left to gain.
 * **It depends less on the seed.** With the original memory the three test-set scores lie within 3 points instead of 20.
-* **It matters which pixels count more.** With the same weight on as many columns at the opposite edge, which the input already shows, the original memory reaches 56.4% on the test set, against 77.9% in the right place and 46.7% with the ordinary loss (seed 2 only).
+* **It matters which pixels count more.** With the same weight on as many columns at the opposite edge, which the input already shows, the original memory gets 62.5 / 65.9 / 56.4% on the test set: close to the ordinary loss, and below every seed with the weight in the right place. Free-running it gets 33.0 / 48.3 / 31.8%.
 * **It does not add candles that are not there.** Candle false alarms stay at 0.0%, and frozen is at most 1.8% on the test set.
 * **The ordinary validation loss does not show the gain.** For seed 2 it is slightly worse with the weighted loss (0.01528 against 0.01521), while the candle comes back 31 points more often.
+
+**How much weight.** The original memory, seed 0 / seed 1 / seed 2 (%):
+
+| Weight | Candle, test set | Candle, look-away set | Candle, free-running (test set) |
+|---|---|---|---|
+| 1 (ordinary loss) | 66.4 / 62.7 / 46.7 | 82.2 / 83.9 / 80.6 | 40.3 / 39.8 / 21.1 |
+| 3 | 75.9 / 76.3 / 74.5 | 88.5 / 89.0 / 86.7 | 53.4 / 56.3 / 47.8 |
+| **10** | **79.3 / 80.1 / 77.9** | **89.9 / 91.9 / 89.7** | **61.1 / 62.0 / 59.4** |
+| 30 | 79.7 / 80.1 / 79.6 | 91.2 / 88.9 / 89.1 | 63.1 / 66.1 / 63.7 |
+
+* **Every weight above 1 helps, and the gain levels off.** Weight 3 is above the ordinary loss on every seed and set, and 10 is above 3. From 10 to 30 the test and look-away scores move by at most 3 points; free-running, 30 is 2 to 4 points higher on every seed.
+* **The ball does not change:** at most 0.6% of ball returns are drawn correctly at any weight, and false candles stay at 0.0%.
 
 **Training three times longer.** One seed only (seed 2), 18,000 steps instead of 6,000:
 
@@ -501,7 +513,7 @@ Returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 * **The weighted loss mostly makes the model learn to remember sooner.** On the candle, 6,000 steps with it come close to 18,000 steps without it, for both memories. After 18,000 steps it is still ahead, but by less.
 * **Longer training is what brings the ball back.** The original memory goes from 0.2% to 33.1% and the map from 3.9% to 64.7% with the ordinary loss. The weighted loss does not add to that here. So the low ball scores elsewhere in this README describe 6,000 steps; those other settings were not trained longer.
 
-**Limits.** The long runs and the wrong-place control are one seed. 10 is the only weight trained in full. The weighted loss was picked from several ideas tried on seed 2; seeds 0 and 1 were trained after that choice. It needs to know how the camera moved. Weighting newly shown pixels has been used for video prediction (Gao et al.) and weighting by the effect of an action for world models (CAER); here the weight goes only to what was seen before and has left the input.
+**Limits.** The long runs are one seed. The weighted loss was picked from several ideas tried on seed 2; seeds 0 and 1, and the weights 3 and 30, were trained after that choice. It needs to know how the camera moved. Weighting newly shown pixels has been used for video prediction (Gao et al.) and weighting by the effect of an action for world models (CAER); here the weight goes only to what was seen before and has left the input.
 
 ## Playable demo
 
