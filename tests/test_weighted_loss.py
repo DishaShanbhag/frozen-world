@@ -1,4 +1,6 @@
+import importlib.util
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -72,6 +74,24 @@ def test_runs_have_their_own_names_and_record_the_weight(tmp_path, states):
     rc = T.RunConfig(back=10.0, steps=2, batch=2, ckpt_every=1)
     r = T.run(rc, tmp_path, tmp_path / "runs", log=lambda *a: None)
     assert r["run"]["back"] == 10.0 and json.loads((tmp_path / "runs" / rc.name / "results.json").read_text())["name"] == rc.name
+
+
+def test_other_weights_and_control_seeds_get_their_own_rows(tmp_path):
+    spec = importlib.util.spec_from_file_location("weighted_loss", Path(__file__).parents[1] / "scripts" / "weighted_loss.py")
+    W = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(W)
+    share = lambda c: {"events": 10, "false_alarm": 0.0, "correct": c, "frozen": 0.0, "missing": 1 - c, "wrong": 0.0}
+    for back, mirror, seed, c in ((1.0, False, 0, 0.5), (10.0, False, 0, 0.8), (3.0, False, 0, 0.6), (3.0, False, 1, 0.7),
+                                  (30.0, False, 0, 0.75), (10.0, True, 0, 0.55), (10.0, True, 2, 0.56)):
+        run = {**T.asdict(T.RunConfig(back=back, mirror=mirror, seed=seed)), "steps": 6000}
+        f = tmp_path / T.RunConfig(**run).name / "results.json"
+        f.parent.mkdir()
+        f.write_text(json.dumps({"run": run, "params": 1, "scoring_version": 3, "history": [],
+                                 "scores": {s: {o: share(c) for o in W.OBJECTS} for s in W.SPLITS}}))
+    saved = W.collect([tmp_path])
+    assert W.kinds(saved) == ["original", "weighted", "weight 3", "weight 30", "control"]
+    rows = {r["model"]: r["candle, test"] for r in W.table(saved)}
+    assert rows["weighted loss, weight 3"].startswith("60.0 / 70.0 / –") and rows["weight in the wrong place"] == "55.0 / – / 56.0"
 
 
 def test_the_validation_loss_is_always_the_ordinary_one(states):
