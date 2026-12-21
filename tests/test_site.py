@@ -138,16 +138,19 @@ def test_a_tiny_share_is_not_shown_as_zero():
 def test_fixes_section_reads_the_results_files_and_is_left_out_without_them(tmp_path):
     runs = _runs(tmp_path, [2])
     _assets(tmp_path / "docs")
-    assert 'id="methods"' not in site.build(runs, tmp_path / "docs", results=tmp_path / "none").read_text()
+    assert 'id="improvements"' not in site.build(runs, tmp_path / "docs", results=tmp_path / "none").read_text()
     share = lambda c: {"events": 1045, "correct": c, "frozen": 0.0, "missing": 1 - c, "wrong": 0.0, "false_alarm": 0.0}
     rows = {f"{k}/s{s}": {"setting": k, "seed": s, "scores": {"test/rollout/candle": share(c + s / 100), "test/teacher_forced/ball": share(b)}}
-            for k, c, b in (("original", 0.3, 0.001), ("weighted", 0.6, 0.002), ("map", 0.7, 0.07), ("map weighted", 0.78, 0.29), ("longer", 0.99, 0.9))
-            for s in (0, 1, 2)}
+            for k, c, b in (("original", 0.3, 0.001), ("weighted", 0.6, 0.002), ("map", 0.7, 0.07), ("map weighted", 0.78, 0.29), ("longer", 0.5, 0.33),
+                             ("map longer", 0.99, 0.65))
+            for s in ((2,) if "longer" in k else (0, 1, 2))}
     (tmp_path / "results").mkdir()
     (tmp_path / "results" / "weighted_loss.json").write_text(json.dumps({"runs": rows}))
     page = site.build(runs, tmp_path / "docs", results=tmp_path / "results").read_text()
-    part = page[page.index('id="methods"'):page.index('id="replays"')]
-    assert "Two changes help it remember." in part and "79.0%" in part and "31.0%" in part      # means over the three seeds
-    assert "99" not in part and "With map + weighted loss it is 29%." in part                    # other settings are left out
-    assert page.index('id="ball"') < page.index('id="methods"') and 'href="#methods"' in page
+    part = page[page.index('id="improvements"'):page.index('id="replays"')]
+    assert "Two improvements help it remember." in part and "79.0%" in part and "31.0%" in part      # means over the three seeds
+    assert "99" not in part and "With map + weighted loss it is 29%." in part                    # the longer runs are not in the chart
+    assert "Without it, three times the training gets the model to 52%." in part and "The longer runs are seed 2 only." in part
+    assert "the return-data model gets 33% and map memory gets 65%." in part and 'href="#longer"' in page and 'id="longer"' in part
+    assert page.index('id="ball"') < page.index('id="improvements"') and 'href="#improvements"' in page
     assert "compared further down" in page[page.index('id="results"'):page.index('id="ball"')]

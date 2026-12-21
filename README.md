@@ -63,6 +63,7 @@ scripts/
   knowledge.py       probes every saved run and retrains the decoders of chosen ones
   why_it_freezes.py  the numbers of notebook 05 in one file, and its figure (no models or GPU needed)
   map_memory.py      the numbers of notebook 06 in one file, and its figure (no models or GPU needed)
+  weighted_loss.py   the numbers of notebook 08 in one file, and its figure (no models or GPU needed)
   export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
 notebooks/
@@ -73,8 +74,9 @@ notebooks/
   05_knowledge.ipynb Colab: does a model that draws nothing still know where the object is? Includes new training runs
   06_map_memory.ipynb Colab: map and transformer memories against the original one, and the 64 x 64 world
   07_map_frozen_clips.ipynb Colab: the map memory trained on return clips where nothing moves
+  08_weighted_loss.ipynb Colab: a loss that counts what comes back into view ten times, with both memories
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the cut-off check, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
-results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json, why_it_freezes.json, map_memory.json, map_frozen_clips.json) and figures/
+results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json, why_it_freezes.json, map_memory.json, map_frozen_clips.json, weighted_loss.json) and figures/
 docs/                results site, served by GitHub Pages
   play/              the playable demo: engine.js (the game, renderer and scoring), paint.js, play.js, the exported models; scene.js is the site's opening
 ```
@@ -435,7 +437,7 @@ Candle returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 
 **What it does not fix.**
 
-* **The ball.** The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
+* **The ball, at this training length.** (Trained three times longer, the map draws 64.7% of ball returns in the small world, one seed: see [below](#can-a-better-loss-fix-it).) The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
 * **Ghost balls when free-running.** On the test set, a ball is drawn in 33 to 37% of the frames where it is off screen, against 25 to 27% for the original memory. In the big world the seeds disagree: 37 / 14 / 32% against 19 / 25 / 33%.
 ## Does the map memory freeze too?
 
@@ -464,6 +466,43 @@ This suggests that the memory mostly affects whether the candle comes back, and 
 
 **Limit.** In these return clips nothing moves for the whole clip, not only while the object is hidden, so a model could learn to tell them from the other clips. This shows that such clips can make the map memory freeze, not how it would act on clips where objects stop only while out of view.
 
+## Can a better loss fix it?
+
+The ordinary loss counts every pixel the same, and the pixels that only memory can fill in are about 2% of the picture. So training hardly rewards remembering. The **weighted loss** counts those pixels 10 times: the columns that an earlier frame of the clip showed but none of the 4 input frames does. They are found from the camera moves alone, with no object positions. The model, the data and the number of steps stay the same. `notebooks/08_weighted_loss.ipynb` trains it with the original memory and with the map memory, seeds 0, 1 and 2. Made by `scripts/weighted_loss.py`; every number is in `results/weighted_loss.json`.
+
+![weighted loss](results/figures/weighted_loss.png)
+
+Returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
+
+| | Original memory, ordinary loss | Original memory, **weighted loss** | Map memory, ordinary loss | Map memory, **weighted loss** |
+|---|---|---|---|---|
+| Candle, test set | 66.4 / 62.7 / 46.7 | **79.3 / 80.1 / 77.9** | 90.8 / 88.0 / 83.0 | **93.4 / 92.4 / 94.2** |
+| Candle, look-away set | 82.2 / 83.9 / 80.6 | **89.9 / 91.9 / 89.7** | 94.6 / 93.8 / 89.5 | **97.6 / 97.2 / 95.9** |
+| Candle, free-running (test set) | 40.3 / 39.8 / 21.1 | **61.1 / 62.0 / 59.4** | 74.7 / 73.9 / 70.6 | **77.6 / 76.1 / 79.7** |
+| Ball, test set | 0.0 / 0.2 / 0.2 | 0.2 / 0.4 / 0.2 | 7.0 / 9.7 / 3.9 | **26.7 / 34.9 / 26.1** |
+| Ball, free-running (test set) | 1.4 / 0.2 / 0.2 | 0.4 / 0.0 / 0.4 | 4.8 / 3.9 / 3.9 | **8.5 / 12.2 / 8.5** |
+
+* **It brings the candle back more often, with both memories.** On all three candle rows, every seed with the weighted loss is above every seed with the ordinary one. The gain is large for the original memory and smaller for the map, which has less left to gain.
+* **It depends less on the seed.** With the original memory the three test-set scores lie within 3 points instead of 20.
+* **It matters which pixels count more.** With the same weight on as many columns at the opposite edge, which the input already shows, the original memory reaches 56.4% on the test set, against 77.9% in the right place and 46.7% with the ordinary loss (seed 2 only).
+* **It does not add candles that are not there.** Candle false alarms stay at 0.0%, and frozen is at most 1.8% on the test set.
+* **The ordinary validation loss does not show the gain.** For seed 2 it is slightly worse with the weighted loss (0.01528 against 0.01521), while the candle comes back 31 points more often.
+
+**Training three times longer.** One seed only (seed 2), 18,000 steps instead of 6,000:
+
+| | Original memory, ordinary | Original memory, weighted | Map memory, ordinary | Map memory, weighted |
+|---|---|---|---|---|
+| Candle, test set | 46.7 → 76.1 | 77.9 → 80.1 | 83.0 → 94.9 | 94.2 → **97.5** |
+| Candle, look-away set | 80.6 → 84.5 | 89.7 → 89.1 | 89.5 → 95.8 | 95.9 → **98.1** |
+| Candle, free-running (test set) | 21.1 → 56.6 | 59.4 → 63.3 | 70.6 → 81.9 | 79.7 → **85.6** |
+| Ball, test set | 0.2 → 33.1 | 0.2 → 22.2 | 3.9 → **64.7** | 26.1 → 63.2 |
+| Ball, free-running (test set) | 0.2 → 10.6 | 0.4 → 6.4 | 3.9 → 30.8 | 8.5 → **34.2** |
+
+* **The weighted loss mostly makes the model learn to remember sooner.** On the candle, 6,000 steps with it come close to 18,000 steps without it, for both memories. After 18,000 steps it is still ahead, but by less.
+* **Longer training is what brings the ball back.** The original memory goes from 0.2% to 33.1% and the map from 3.9% to 64.7% with the ordinary loss. The weighted loss does not add to that here. So the low ball scores elsewhere in this README describe 6,000 steps; those other settings were not trained longer.
+
+**Limits.** The long runs and the wrong-place control are one seed. 10 is the only weight trained in full. The weighted loss was picked from several ideas tried on seed 2; seeds 0 and 1 were trained after that choice. It needs to know how the camera moved. Weighting newly shown pixels has been used for video prediction (Gao et al.) and weighting by the effect of an action for world models (CAER); here the weight goes only to what was seen before and has left the input.
+
 ## Playable demo
 
 The results site has a **Live game** section: the real game with two of seed 0's models next to it, running in your browser. It opens with the return-data model (the original memory) next to the map memory; four other models can be picked. Move the camera, look away from the candle, look back, and see what each model draws. Each return is scored with the same rules as above.
@@ -487,3 +526,5 @@ python -m http.server -d docs      # then open http://localhost:8000 (the page n
 - Ma et al. *Out of Sight, Out of Mind? Evaluating State Evolution in Video World Models.* [arXiv:2603.13215](https://arxiv.org/abs/2603.13215)
 - Lu et al. *Current World Models Lack a Persistent State Core.* [arXiv:2606.20545](https://arxiv.org/abs/2606.20545)
 - *Flow Equivariant World Models: Memory for Partially Observed Dynamic Environments.* [arXiv:2601.01075](https://arxiv.org/abs/2601.01075)
+- Gao et al. *Disentangling Propagation and Generation for Video Prediction.* [arXiv:1812.00452](https://arxiv.org/abs/1812.00452)
+- Fang et al. *CAER: Causal Action Effect Reweighting for World Model Training.* [arXiv:2608.30897](https://arxiv.org/abs/2608.30897)
