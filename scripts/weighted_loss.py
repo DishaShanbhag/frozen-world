@@ -20,7 +20,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from frozen_world.evaluate import OUTCOMES                 # noqa: E402
-from frozen_world.lookaway import RC, INK2, TITLE_PAD      # noqa: E402
+from frozen_world.lookaway import RC, INK, INK2, TITLE_PAD  # noqa: E402
 from frozen_world.report import COLORS, print_rows         # noqa: E402
 
 SPLITS = ("test/teacher_forced", "lookaway/teacher_forced", "test/rollout", "lookaway/rollout")
@@ -35,6 +35,7 @@ KINDS = {("gru", 1.0, False, 6000): "original", ("gru", 10.0, False, 6000): "wei
          ("gru", 10.0, False, 18000): "weighted longer", ("map", 1.0, False, 18000): "map longer",
          ("map", 10.0, False, 18000): "map weighted longer"}
 FIGURE = (("original", "ordinary"), ("weighted", "weighted"), ("map", "ordinary"), ("map weighted", "weighted"))
+LONGER = {"original": "longer", "weighted": "weighted longer", "map": "map longer", "map weighted": "map weighted longer"}
 PANELS = (("test/teacher_forced/candle", "a  Candle, test set"), ("test/rollout/candle", "b  Candle, free-running"),
           ("test/teacher_forced/ball", "c  Ball, test set"))
 
@@ -88,7 +89,10 @@ def table(saved):
 
 
 def _panel(ax, saved, key, title):
-    """Original memory, then map memory: one stacked bar per seed, and above each group its mean share drawn correctly."""
+    """Original memory, then map memory: one stacked bar per seed, and above each group its mean share drawn correctly.
+
+    A diamond marks the same model and loss after three times the training.
+    """
     x, ticks = 0.0, []
     for i, (kind, word) in enumerate(FIGURE):
         runs = of(saved, kind)
@@ -102,6 +106,11 @@ def _panel(ax, saved, key, title):
         if runs:
             mean = 100 * np.mean([r["scores"][key]["correct"] for r in runs])
             ax.text(np.mean(at), 102, f"{mean:.0f}%", ha="center", va="bottom", fontsize=7, fontweight="bold", color=COLORS["correct"])
+        longer = [100 * r["scores"][key]["correct"] for r in of(saved, LONGER[kind])]
+        if longer:
+            ax.plot(np.mean(at), np.mean(longer), "D", ms=4.5, color=INK, mec="white", mew=0.7, zorder=5)
+            ax.plot(np.mean(at) - 0.21, 113.2, "D", ms=2.8, color=INK, clip_on=False)
+            ax.text(np.mean(at) - 0.1, 110, f"{np.mean(longer):.0f}%", ha="left", va="bottom", fontsize=7, color=INK)
         ticks.append((np.mean(at), word))
         if i % 2:
             ax.text((ticks[-2][0] + ticks[-1][0]) / 2, -0.115, ("original memory", "map memory")[i // 2], ha="center", va="top",
@@ -111,7 +120,7 @@ def _panel(ax, saved, key, title):
     ax.grid(False)
     ax.set_ylim(0, 100)
     ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
-    ax.set_title(title, loc="left", fontweight="bold", pad=TITLE_PAD)
+    ax.set_title(title, loc="left", fontweight="bold", pad=TITLE_PAD + 9)
 
 
 def figure(saved, out):
@@ -120,17 +129,19 @@ def figure(saved, out):
     seeds = {k: [r["seed"] for r in of(saved, k)] for k, _ in FIGURE}
     most = max(seeds.values(), key=len)
     fewer = "".join(f"; {SETTINGS[k]}: {', '.join(map(str, s)) or 'none'}" for k, s in seeds.items() if s != most)
+    long = sorted({r["seed"] for k in LONGER.values() for r in of(saved, k)})
+    diamonds = f" Diamonds: 3x longer training, seed {', '.join(map(str, long))}." if long else ""
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.9), sharey=True)
+        fig, ax = plt.subplots(1, 3, figsize=(7.4, 3.1), sharey=True)
         for a, (key, title) in zip(ax, PANELS):
             _panel(a, saved, key, title)
         ax[0].set_ylabel("share of returns")
         fig.legend(handles=[Patch(color=COLORS[o], label=o) for o in OUTCOMES], loc="upper left", bbox_to_anchor=(0.065, 1.0),
                    ncols=4, frameon=False, handlelength=0.9, handleheight=0.9, columnspacing=1.2, handletextpad=0.4)
-        fig.text(0.995, 0.012, f"Ordinary, weighted: the loss. One bar per seed ({', '.join(map(str, most))}{fewer}).\n"
+        fig.text(0.995, 0.012, f"Ordinary, weighted: the loss. One bar per seed ({', '.join(map(str, most))}{fewer}).{diamonds}\n"
                  "Numbers: mean share drawn correctly. a, c: teacher forced. b: test set, from frame 16.",
                  ha="right", va="bottom", fontsize=6.0, color=INK2, linespacing=1.4)
-        fig.subplots_adjust(left=0.075, right=0.995, top=0.8, bottom=0.24, wspace=0.08)
+        fig.subplots_adjust(left=0.075, right=0.995, top=0.77, bottom=0.225, wspace=0.08)
         out = Path(out)
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=220)
