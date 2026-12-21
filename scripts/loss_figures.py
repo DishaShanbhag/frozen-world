@@ -141,7 +141,8 @@ def _save(fig, out_dir, name):
     paths = []
     for ext in ("pdf", "png"):
         p = out_dir / f"{name}.{ext}"
-        fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.02)
+        fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.02,
+                    metadata={"CreationDate": None} if ext == "pdf" else None)
         paths.append(p)
     plt.close(fig)
     return paths
@@ -334,7 +335,95 @@ def _f(m, s):
     return f"{m:.1f} ± {s:.1f}" if np.isfinite(s) else (f"{m:.1f}" if np.isfinite(m) else "–")
 
 
-def tables_md(seeds, merge_info, sweep, knows, gallery):
+# ----------------------------------------------------------------------------
+# Outcome and pixel tables over the main grid
+# ----------------------------------------------------------------------------
+
+GRID = [(mem, aux, ret) for mem in (True, False) for aux in (0.0, 1.0) for ret in ("train_ret00", "train_ret50")]
+SWEEP_EXTRA = [(True, 0.1, "train_ret50"), (True, 10.0, "train_ret50")]
+PIXEL_CHANNELS = ("ball", "candle", "scenery")
+
+
+def _plain(runs):
+    return [r for r in runs if not r["run"].get("reach") and r["run"].get("core", "gru") == "gru"]
+
+
+def _select(runs, mem, aux, train_file):
+    return sorted((r for r in runs if bool(r["run"]["memory"]) == mem and np.isclose(r["run"]["aux"], aux)
+                   and r["run"]["train_file"] == train_file), key=lambda r: r["run"]["seed"])
+
+
+def _label(mem, aux, train_file):
+    return f"{'on' if mem else 'off'} | {aux:g} | {int(train_file[-2:])}%"
+
+
+def outcome_rows(team, settings, split):
+    """Per setting and object: mean and std over seeds of % correct, missing, frozen and false alarm."""
+    runs = _plain(R.load_runs(Path(team) / "runs"))
+    rows = []
+    for setting in settings:
+        rs = _select(runs, *setting)
+        for obj in ("candle", "ball"):
+            row = {"setting": setting, "object": obj, "seeds": [r["run"]["seed"] for r in rs]}
+            for m in ("correct", "missing", "frozen", "false_alarm"):
+                row[m], row[m + "_std"] = _ms([100 * r["scores"][split][obj][m] for r in rs])
+            rows.append(row)
+    return rows
+
+
+def pixel_rows(team, aux_values=R.SWEEP_AUX):
+    """Memory on, 50% returns: pixel MSE x 1e4 per channel, teacher forced and rollout."""
+    runs = _plain(R.load_runs(Path(team) / "runs"))
+    rows = []
+    for aux in aux_values:
+        rs = _select(runs, True, aux, "train_ret50")
+        row = {"aux": aux, "seeds": [r["run"]["seed"] for r in rs]}
+        for split in ("test/teacher_forced", "test/rollout"):
+            for ch in PIXEL_CHANNELS:
+                row[(split, ch)] = _ms([1e4 * r["scores"][split]["pixel_mse"][ch] for r in rs])
+        rows.append(row)
+    return rows
+
+
+def _fa(m, s):
+    return f"{m:.2f} ± {s:.2f}" if np.isfinite(s) else f"{m:.2f}"
+
+
+def outcome_md(rows):
+    L = ["| object | memory | aux | returns | seeds | % correct | % missing | % frozen | % false alarm |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for obj in ("candle", "ball"):
+        for r in (r for r in rows if r["object"] == obj):
+            L.append(f"| {obj} | {_label(*r['setting'])} | {', '.join(map(str, r['seeds'])) or '–'} | "
+                     f"{_f(r['correct'], r['correct_std'])} | {_f(r['missing'], r['missing_std'])} | "
+                     f"{_f(r['frozen'], r['frozen_std'])} | {_fa(r['false_alarm'], r['false_alarm_std'])} |")
+    return L
+
+
+def grid_md(team):
+    L = ["", "## Main grid, teacher forced", "",
+         "Test set, `test/teacher_forced`, plain runs (no reach, gru memory). Memory {on, off} × aux {0, 1} × "
+         "return clips in training {0%, 50%}.", ""]
+    L += outcome_md(outcome_rows(team, GRID, "test/teacher_forced"))
+    L += ["", "## Main grid and aux sweep, free running", "",
+          "Test set, `test/rollout` (the model runs on its own predictions after the context frames). "
+          "The 8 main-grid settings plus aux 0.1 and 10 with memory on and 50% return clips.", ""]
+    L += outcome_md(outcome_rows(team, GRID + SWEEP_EXTRA, "test/rollout"))
+    L += ["", "## Pixel MSE per channel", "",
+          "Memory on, 50% return clips. Mean squared error per pixel of each rendered channel, × 1e4, "
+          "on the test set.", "",
+          "| aux | seeds | " + " | ".join(f"{ch} (TF)" for ch in PIXEL_CHANNELS) + " | "
+          + " | ".join(f"{ch} (rollout)" for ch in PIXEL_CHANNELS) + " |",
+          "|---|---|" + "---|" * (2 * len(PIXEL_CHANNELS))]
+    for r in pixel_rows(team):
+        cells = [_fa(*r[(split, ch)])
+                 for split in ("test/teacher_forced", "test/rollout") for ch in PIXEL_CHANNELS]
+        L.append(f"| {r['aux']:g} | {', '.join(map(str, r['seeds']))} | " + " | ".join(cells) + " |")
+    L += ["", "TF: teacher forced (`test/teacher_forced`); rollout: free running (`test/rollout`)."]
+    return L
+
+
+def tables_md(seeds, merge_info, sweep, knows, gallery, team=None):
     L = ["# Loss figures: numbers behind each figure", "",
          f"All values are on `{SPLIT}`, mean ± sample std (ddof=1) over the seeds listed. "
          "With one seed only the value is shown. Shares are % of return events "
@@ -374,6 +463,8 @@ def tables_md(seeds, merge_info, sweep, knows, gallery):
               "| event | clip | t | gap | aux 0 outcome | aux 1 outcome |", "|---|---|---|---|---|---|"]
         L += [f"| {i + 1} | {e['clip']} | {e['t']} | {e['gap']} | {e['aux0']} | {e['aux1']} |"
               for i, e in enumerate(gallery["events"])]
+    if team is not None:
+        L += grid_md(team)
     return "\n".join(L) + "\n"
 
 
@@ -410,7 +501,7 @@ def main():
     p3, gal = fig_gallery_candle(s1 / "mem1_aux0_train_ret50_s1", s1 / "mem1_aux1_train_ret50_s1",
                                  Path(a.data) / "test.npz", figs, seed=a.gallery_seed,
                                  n_clips=a.gallery_clips, require_aux0=req, device=a.device)
-    (out / "loss_tables.md").write_text(tables_md(seeds, info, sweep, knows, gal))
+    (out / "loss_tables.md").write_text(tables_md(seeds, info, sweep, knows, gal, a.team))
     print("\nwrote:", *[str(p) for p in (*p1, *p2, *p3, out / "loss_tables.md")], sep="\n  ")
 
 
