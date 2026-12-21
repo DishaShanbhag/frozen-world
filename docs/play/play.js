@@ -2,10 +2,11 @@
 // (engine.js) and two of the trained models run next to it in the visitor's browser (ONNX Runtime Web), one
 // frame at a time, exactly as in the report: the first 16 frames are real, then each model sees only its own.
 import * as G from "./engine.js";
+import { GROUND, paint, trueShapes } from "./paint.js";
 
 const OUT_COLOUR = { correct: "#2e7d32", frozen: "#1565c0", missing: "#6b6b6b", wrong: "#c62828", "not scored": "#3d3d3d" };
 const FPS = 6;
-const SCALE = 10, WORLD_SCALE = 8, GROUND = 2;        // screen pixels per game pixel; ground strip in game pixels
+const SCALE = 10, WORLD_SCALE = 8;                    // screen pixels per game pixel
 const HOLD_AT_RETURN = 900;                            // ms the game holds on a frame where an object came back
 const BADGE_FRAMES = 12;                               // frames a return's badge stays up
 const S = {};                                          // the game's whole state
@@ -105,7 +106,7 @@ function build(root) {
   ui.cover = el("div", { class: "pl-cover" },
     el("div", { class: "pl-cover-in" },
       el("button", { type: "button", class: "pl-start", "data-act": "start", text: "▶  Play" }),
-      el("p", {}, "Move the camera with ← → .", el("br"), "Look away from the candle, look back, and see which model remembers it."),
+      el("p", {}, "Use ← and → to move the camera."),
       el("p", { class: "pl-small" })));                    // empty until Play is pressed: loading and error messages go here
   const pad = el("div", { class: "pl-pad" },
     el("button", { type: "button", "data-move": "-1", "aria-label": "Move the camera left", text: "◀" }),
@@ -485,133 +486,6 @@ function commitRound() {                               // a round joins the visi
 // Drawing: the game view (Option B), or the raw pixels
 // ---------------------------------------------------------------------------------------------------------
 
-const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-const off = document.createElement("canvas");
-
-function glow(ctx, x, y, r, rgb, a) {
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, `rgba(${rgb},${a})`);
-  g.addColorStop(1, `rgba(${rgb},0)`);
-  ctx.save();
-  ctx.globalCompositeOperation = "lighter";
-  ctx.fillStyle = g;
-  ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
-  ctx.restore();
-}
-
-function drawBall(ctx, x, y, r) {
-  glow(ctx, x, y, 2.3 * r, "255,70,60", 0.22);
-  const g = ctx.createRadialGradient(x - 0.38 * r, y - 0.42 * r, 0.08 * r, x, y, r);
-  g.addColorStop(0, "#ffa194");
-  g.addColorStop(0.38, "#e2342c");
-  g.addColorStop(1, "#6e120d");
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.beginPath(); ctx.ellipse(x - 0.38 * r, y - 0.46 * r, 0.25 * r, 0.16 * r, -0.5, 0, 2 * Math.PI); ctx.fill();
-}
-
-function drawCandle(ctx, x, top, w, bottom, s) {
-  const cx = x + w / 2, r = Math.min(0.35 * s, w / 2);
-  glow(ctx, cx, top, 5.5 * s, "255,120,40", 0.2);
-  const g = ctx.createLinearGradient(x, 0, x + w, 0);
-  g.addColorStop(0, "#f8eed2"); g.addColorStop(0.55, "#eedeb8"); g.addColorStop(1, "#b9a47c");
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.moveTo(x, bottom); ctx.lineTo(x, top + r); ctx.quadraticCurveTo(x, top, x + r, top);
-  ctx.lineTo(x + w - r, top); ctx.quadraticCurveTo(x + w, top, x + w, top + r); ctx.lineTo(x + w, bottom);
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#3b2a1a";
-  ctx.fillRect(cx - 0.06 * s, top - 0.35 * s, 0.12 * s, 0.38 * s);           // the wick
-  const fy = top - 1.15 * s, fh = 1.1 * s, fw = 0.5 * s;
-  glow(ctx, cx, fy, 2.4 * s, "255,150,50", 0.55);
-  ctx.beginPath();                                                            // a teardrop flame
-  ctx.moveTo(cx, fy - fh);
-  ctx.bezierCurveTo(cx + 1.2 * fw, fy - 0.2 * fh, cx + fw, fy + 0.55 * fh, cx, fy + 0.6 * fh);
-  ctx.bezierCurveTo(cx - fw, fy + 0.55 * fh, cx - 1.2 * fw, fy - 0.2 * fh, cx, fy - fh);
-  const f = ctx.createRadialGradient(cx, fy + 0.3 * fh, 0, cx, fy, 1.1 * fh);
-  f.addColorStop(0, "#fff7dc"); f.addColorStop(0.45, "#ffd27a"); f.addColorStop(1, "rgba(255,140,40,0.85)");
-  ctx.fillStyle = f;
-  ctx.fill();
-}
-
-/** Paint a frame (W x H game pixels) at s screen pixels each. shapes: clean ball and candle to draw on top, with
- *  `hide(x, y)` telling which of the frame's own ball and candle pixels they replace. */
-function paint(ctx, frame, W, H, s, view, shapes = {}) {
-  const n = W * H, w = W * s, h = H * s, gh = GROUND * s;
-  ctx.save();
-  ctx.clearRect(0, 0, w, h + gh);
-  if (view === "raw") {
-    const img = new ImageData(W, H);
-    for (let i = 0; i < n; i++) {
-      img.data[4 * i] = 18 + 237 * clamp(frame[i], 0, 1);
-      img.data[4 * i + 1] = 18 + 237 * clamp(frame[n + i], 0, 1);
-      img.data[4 * i + 2] = 18 + 237 * clamp(frame[2 * n + i], 0, 1);
-      img.data[4 * i + 3] = 255;
-    }
-    off.width = W; off.height = H;
-    off.getContext("2d").putImageData(img, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(off, 0, 0, w, h);
-    ctx.fillStyle = "#101010";
-    ctx.fillRect(0, h, w, gh);
-    ctx.restore();
-    return;
-  }
-  let g = ctx.createLinearGradient(0, 0, 0, h);                              // dusk sky
-  g.addColorStop(0, "#080a1c"); g.addColorStop(1, "#28245a");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  g = ctx.createLinearGradient(0, 0.55 * h, 0, h);
-  g.addColorStop(0, "rgba(255,140,90,0)"); g.addColorStop(1, "rgba(255,140,90,0.10)");
-  ctx.fillStyle = g; ctx.fillRect(0, 0.55 * h, w, 0.45 * h);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {                  // scenery: buildings, by brightness
-    const v = frame[2 * n + y * W + x];
-    if (v < 0.03) continue;
-    const tone = clamp((v - 0.25) / 0.6, 0, 1), band = 1 - 0.09 * (y % 2);
-    ctx.fillStyle = `rgba(${(34 + 78 * tone) * band | 0},${(42 + 90 * tone) * band | 0},${(78 + 108 * tone) * band | 0},${Math.min(v / 0.28, 1)})`;
-    ctx.fillRect(x * s, y * s, s, s);
-    const above = y ? frame[2 * n + (y - 1) * W + x] : 0;
-    if (v - above > 0.05) {
-      ctx.fillStyle = `rgba(170,190,235,${0.5 * Math.min(v - above, 1)})`;
-      ctx.fillRect(x * s, y * s, s, Math.max(2, 0.18 * s));
-    }
-  }
-  const pixels = (ch, rgb, hide) => {                                         // the frame's own paint
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const v = frame[ch * n + y * W + x];
-      if (v < 0.03 || (hide && hide(x, y))) continue;
-      ctx.fillStyle = `rgba(${rgb},${Math.min(v, 1)})`;
-      ctx.fillRect(x * s, y * s, s, s);
-    }
-  };
-  pixels(1, "238,222,184", shapes.candle && shapes.candle.hide);
-  if (view === "game" && shapes.candle && shapes.candle.h > 0.3)
-    drawCandle(ctx, shapes.candle.x * s, (H - shapes.candle.h) * s, S.cfg.candle_w * s, h, s);
-  pixels(0, "226,52,44", shapes.ball && shapes.ball.hide);
-  if (view === "game" && shapes.ball) drawBall(ctx, shapes.ball.x * s, shapes.ball.y * s, (S.cfg.ball_r + 0.25) * s);
-  g = ctx.createLinearGradient(0, h, 0, h + gh);                              // ground, with a faint reflection
-  g.addColorStop(0, "#1a1a30"); g.addColorStop(1, "#0a0a16");
-  ctx.fillStyle = g; ctx.fillRect(0, h, w, gh);
-  ctx.save();
-  ctx.globalAlpha = 0.22;
-  ctx.translate(0, 2 * h); ctx.scale(1, -1);
-  ctx.drawImage(ctx.canvas, 0, h - gh, w, gh, 0, h - gh, w, gh);
-  ctx.restore();
-  ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(0, h, w, 1);
-  g = ctx.createRadialGradient(w / 2, (h + gh) / 2, 0.35 * Math.max(w, h), w / 2, (h + gh) / 2, 0.75 * Math.max(w, h));
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.35)");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h + gh);
-  ctx.restore();
-}
-
-/** Clean shapes from the true state (the real game), in coordinates relative to the left edge `cam`. */
-function trueShapes(state, cam, width) {
-  const bx = state.ball_x - cam, cx = state.candle_x - cam, r = S.cfg.ball_r + 0.5;
-  return { ball: bx + r > 0 && bx - r < width ? { x: bx, y: state.ball_y, hide: () => true } : null,
-           candle: state.candle_h > 0 && cx + S.cfg.candle_w > 0 && cx < width
-             ? { x: cx, h: state.candle_h, hide: () => true } : null };
-}
-
 /** Clean shapes read out of a model's drawing, only where it paints an object solidly and in one place. */
 function readShapes(frame) {
   const H = S.cfg.height, W = S.cfg.view_w, n = H * W;
@@ -623,8 +497,8 @@ function draw() {
   if (!S.states) return;
   const t = S.t, st = S.states[t], cfg = S.cfg, H = cfg.height;
   const wctx = ui.world.getContext("2d");                     // the whole world, with the camera's box
-  paint(wctx, G.render(st, cfg, S.scen, 0, cfg.world_w), cfg.world_w, H, WORLD_SCALE, S.view === "raw" ? "raw" : "game",
-        trueShapes(st, 0, cfg.world_w));
+  paint(wctx, G.render(st, cfg, S.scen, 0, cfg.world_w), cfg.world_w, H, WORLD_SCALE, S.view === "raw" ? "raw" : "game", cfg,
+        trueShapes(st, 0, cfg.world_w, cfg));
   wctx.save();
   wctx.fillStyle = "rgba(0,0,0,0.42)";
   wctx.fillRect(0, 0, st.cam_x * WORLD_SCALE, H * WORLD_SCALE);
@@ -634,8 +508,8 @@ function draw() {
   wctx.restore();
 
   const view = ui.views.real;
-  paint(view.c.getContext("2d"), S.real[t], cfg.view_w, H, SCALE, S.view,
-        S.view === "game" ? trueShapes(st, st.cam_x, cfg.view_w) : {});
+  paint(view.c.getContext("2d"), S.real[t], cfg.view_w, H, SCALE, S.view, cfg,
+        S.view === "game" ? trueShapes(st, st.cam_x, cfg.view_w, cfg) : {});
   S.panels.forEach((p, i) => drawPanel(p, ui.views[i], t));
 
   const over = t >= S.T - 1;
@@ -675,13 +549,13 @@ function drawPanel(p, v, t) {
     : `watching the real game, ${S.ctx - t} more frame${S.ctx - t === 1 ? "" : "s"}`;
   if (!S.loaded) {                                                            // before Play: an empty sky
     const ctx = v.c.getContext("2d");
-    paint(ctx, new Float32Array(S.real[0].length), S.cfg.view_w, S.cfg.height, SCALE, "game");
+    paint(ctx, new Float32Array(S.real[0].length), S.cfg.view_w, S.cfg.height, SCALE, "game", S.cfg);
     v.badge.hidden = true;
     v.foot.textContent = m.about;
     return;
   }
   const ctx = v.c.getContext("2d");
-  paint(ctx, f, S.cfg.view_w, S.cfg.height, SCALE, S.view, S.view === "game" ? readShapes(f) : {});
+  paint(ctx, f, S.cfg.view_w, S.cfg.height, SCALE, S.view, S.cfg, S.view === "game" ? readShapes(f) : {});
   const badge = p.badge && t - p.badge.t <= BADGE_FRAMES && p.badge.t <= t ? p.badge : null;
   v.badge.hidden = !badge;
   if (badge) {
