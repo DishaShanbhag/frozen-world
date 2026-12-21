@@ -61,8 +61,10 @@ def main():
     for burn, word in ((LA.SLOW, "slow-burning"), (LA.FAST, "fast-burning")):
         print(f"\n{look} · {word} candles · drawn height (0 true, 1 as last seen), by frames since last seen")
         print_rows(LA.table(saved, look, burn, "height"))
-        print(f"\n{look} · {word} candles · correct / frozen / missing (%) by brightness cut-off, all lengths")
-        print_rows(LA.cutoff_table(saved, look, burn))
+    for key in (look, f"test/{a.figure_mode}"):
+        for burn, word in ((LA.SLOW, "slow-burning"), (LA.FAST, "fast-burning")):
+            print(f"\n{key} · {word} candles · correct / frozen / missing (%) by brightness cut-off, all lengths")
+            print_rows(LA.cutoff_table(saved, key, burn))
 
     figs = [LA.figure(saved, out / "figures" / "lookaway_curves.png", a.figure_mode),
             LA.robustness_figure(saved, out / "figures" / "lookaway_robustness.png", a.figure_mode)]
