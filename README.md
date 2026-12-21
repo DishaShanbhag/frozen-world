@@ -57,6 +57,7 @@ scripts/
   lookaway_curves.py scores every seed's saved models and draws the look-away figure
   error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   cutoff_check.py    scores every seed's grid runs at three brightness cut-offs
+  map_frozen_clips.py the numbers of notebook 07 in one file, and its figure (no models or GPU needed)
   freeze_scores.py   freeze scores of every saved run, one file per run
   export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
@@ -65,8 +66,9 @@ notebooks/
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
   03_memory.ipynb    Colab: look-away curves, replays, error build-up and the cut-off check from the saved models
   04_freeze.ipynb    Colab: freeze scores, where each returning object is drawn between its true and last-seen state
+  07_map_frozen_clips.ipynb Colab: the map memory trained on return clips where nothing moves
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the cut-off check, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
-results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json) and figures/
+results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json, map_frozen_clips.json) and figures/
 docs/                results site, served by GitHub Pages
   play/              the playable demo: engine.js (the game, renderer and scoring), play.js, the exported models
 ```
@@ -348,6 +350,33 @@ Test set, by the frame the candle comes back:
 **Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the return-data model keeps 45 to 58% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
 
 Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 48 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Against seed 0's, the returns are also identical in all 32 scores, and every share is within 0.9 points. Against seed 1's, the returns are identical in all 32 scores, and every share is within 1.8 points (9 of the 517 ball returns on the test set, in one run).
+
+## Does the map memory freeze too?
+
+The **map memory** is the same network with the same 627,417 parameters, but its memory is a grid that stays fixed to the world instead of moving with the camera. `notebooks/07_map_frozen_clips.ipynb` trains it, for seeds 0, 1 and 2, on a training set where half the clips are return clips and nothing moves in those (`train_still50`). Trained on those clips, the original memory mostly freezes; the question is whether a better memory helps. The test clips are the usual ones, where the candle keeps burning while hidden. The code for the map memory and for building these clips is on the `feat/map-memory` branch, where the notebook takes it from. Made by `scripts/map_frozen_clips.py`; every number is in `results/map_frozen_clips.json`.
+
+![map memory on frozen clips](results/figures/map_frozen_clips.png)
+
+Candle returns, seed 0 / seed 1 / seed 2 (%), by what the return clips used for training show (– is a run not in yet):
+
+| | Original memory, clips move | Original memory, nothing moves | Map memory, clips move | Map memory, nothing moves |
+|---|---|---|---|---|
+| Test set, correct | 66.4 / 62.7 / 46.7 | 12.4 / 15.1 / 14.5 | 90.8 / – / 83.0 | 19.6 / 12.4 / 5.3 |
+| Test set, frozen | 1.6 / 1.3 / 0.7 | 77.2 / 74.3 / 72.7 | 0.1 / – / 1.2 | **79.7 / 86.5 / 94.1** |
+| Test set, missing | 32.0 / 36.0 / 52.5 | 9.8 / 10.5 / 11.8 | 9.1 / – / 15.8 | 0.6 / 0.9 / 0.4 |
+| Look-away set, correct | 82.2 / 83.9 / 80.6 | 3.9 / 6.3 / 6.1 | 94.6 / – / 89.5 | 9.4 / 7.7 / 5.3 |
+| Look-away set, frozen | 6.9 / 8.3 / 5.9 | 93.5 / 91.9 / 91.0 | 0.0 / – / 4.5 | **89.9 / 90.9 / 92.7** |
+| Free-running, test set, correct | 40.3 / 39.8 / 21.1 | 7.1 / 9.5 / 8.6 | 74.7 / – / 70.6 | 17.4 / 12.7 / 6.9 |
+| Free-running, test set, frozen | 1.9 / 2.6 / 0.9 | 41.4 / 48.5 / 43.5 | 3.3 / – / 3.4 | **64.8 / 67.9 / 75.9** |
+
+* **The map memory freezes too, in all three seeds.** Trained on clips where nothing moves, it redraws 80 to 94% of candle returns on the test set, and 90 to 93% on the look-away set, at the height it last saw. Trained on clips that move, the same network freezes at most 1.2% and 4.5%.
+* **It almost never loses the candle.** Missing is at most 0.9% on the test set, against 10 to 12% for the original memory on the same clips. It seems to remember the candle but bring it back in the wrong state.
+* **It freezes about as much as the original memory, and possibly more.** On the test set every map seed freezes more than every original seed, but the map's seeds spread over 14 points and the two are about level on the look-away set, so three seeds are too few to be sure. Free-running the gap is wider, 65 to 76% against 41 to 49%; there the original memory more often draws nothing or something wrong.
+* **The ball freezes about as rarely as with the original memory:** frozen 2.0 / 3.5 / 2.8% on the test set, against 3.3 / 3.3 / 3.1%. Correct is at most 0.4%.
+
+This suggests that the memory mostly affects whether the candle comes back, and the training clips mostly affect in what state. In these runs, a better memory did not undo what the clips taught.
+
+**Limits.** In these return clips nothing moves for the whole clip, not only while the object is hidden, so a model could learn to tell them from the other clips. This shows that such clips can make the map memory freeze, not how it would act on clips where objects stop only while out of view. The map memory trained on clips that move has two seeds so far, so that comparison may still shift.
 
 ## Playable demo
 
