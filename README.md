@@ -276,7 +276,16 @@ Return data with memory on, slow-burning candles: share of returns drawn correct
 | Fast-burning, correct | 53 / 62 | 78 / 78 | 84 / 81 |
 | Fast-burning, frozen | 43 / 33 | 15 / 13 | 4 / 4 |
 
-At all three cut-offs, only the return-data model brings the candle back (the other four models reach at most 15% correct, all lengths together) and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen.
+The same on the test set, where the camera moves at random: return data, all lengths together, seed 0 / seed 2 (%).
+
+| | Cut-off 0.4 | 0.5 (the scoring) | 0.6 |
+|---|---|---|---|
+| Slow-burning, correct | 66 / 49 | 59 / 39 | 49 / 28 |
+| Slow-burning, frozen | 0 / 0 | 0 / 0 | 0 / 0 |
+| Fast-burning, correct | 77 / 67 | 85 / 65 | 82 / 54 |
+| Fast-burning, frozen | 17 / 9 | 5 / 2 | 0 / 0 |
+
+At all three cut-offs and on both sets, only the return-data model brings the candle back (the other four models reach at most 15% correct on the look-away set and 4% on the test set, all lengths together), and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen, and on the test set that happens less often (frozen at cut-off 0.4: 17 / 9%, against 43 / 33% on the look-away set). Only the candle is checked here; the ball is scored at 0.5 only.
 
 These counts were scored in full precision on an Apple GPU, seed 0 from its saved models. Against the `results.json` files of seeds 0 and 2 the returns are identical and every outcome share is within 0.5 points.
 
