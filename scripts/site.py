@@ -41,7 +41,8 @@ HOW = {"Baseline": "Never sees a hidden object come back in training.",       # 
 FIXES = {"original": ("Return data", "The same model as above."),                      # setting in results/weighted_loss.json
          "weighted": ("Weighted loss", "The same model. In training, pixels that come back into view count 10 times."),
          "map": ("Map memory", "A memory that keeps a place for everything the camera can reach."),
-         "map weighted": ("Map + weighted loss", "Both changes together.")}
+         "map weighted": ("Map + weighted loss", "Both improvements together.")}
+LONGER = {"original": "longer", "weighted": "weighted longer", "map": "map longer", "map weighted": "map weighted longer"}   # 3x the training
 MEANS = {"correct": "As it really is now: shorter, because it kept burning.", "frozen": "As it was last seen, as if time had stopped.",
          "missing": "Nothing is drawn there.", "wrong": "Something else: a smear, or both versions at once."}
 WHO = {"Baseline": "the baseline", "Return data": "the return-data model", "Tracking loss": "the tracking-loss model",
@@ -173,9 +174,12 @@ def results_view(models, name, n, improved=""):
     notes_html = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in notes)
     events = next(iter(models.values()))["candle"]["events"]
     ball = max((models[l]["ball"]["correct"] for l, _ in RP.FIXES if l in models), default=None)
+    longer = ""
     ball_said = "" if ball is None else f" With memory on, {most(ball)} of ball returns are drawn correctly."
+    if 'id="longer"' in improved:
+        longer = ' Longer training <a href="#longer">brings it back more often</a>.'
     ball_title = "The ball is still lost." if ball is not None and ball < 0.05 else "The ball is harder."
-    further = ' The map memory from the live game is compared further down, under <a href="#methods">our methods</a>.' if improved else ""
+    further = ' The map memory from the live game is compared further down, under <a href="#improvements">our improvements</a>.' if improved else ""
     return f"""<section class="block" id="results"><h2>Which model remembers the candle?</h2>
 <p class="intro">{e(lead)}</p>
 <div class="chart">{outcome_chart(models, n)}</div>
@@ -183,14 +187,14 @@ def results_view(models, name, n, improved=""):
 <div class="notes">{notes_html}</div></section>
 
 <section class="block split" id="ball"><div><h2>{e(ball_title)}</h2>
-<p class="intro">A candle only burns down. The ball keeps moving while it is hidden, so the model has to work out where it went.{e(ball_said)}</p>
+<p class="intro">A candle only burns down. The ball keeps moving while it is hidden, so the model has to work out where it went.{e(ball_said)}{longer}</p>
 <p class="intro">The models also draw balls that are not there.</p></div>
 <div><h3>Ghost balls</h3><p class="sub">How often a ball is drawn while the real one is off screen. Lower is better. {e(say(name))}.</p>
 {ghost_chart(models, n)}</div></section>{improved}"""
 
 
 def fixes(results):
-    """{setting: runs} for the improvements: results/weighted_loss.json, or the map alone from results/map_memory.json."""
+    """{setting: runs}, the longer ones included: results/weighted_loss.json, or the map alone from results/map_memory.json."""
     out, f = {}, Path(results) / "weighted_loss.json"
     if f.exists():
         for r in json.loads(f.read_text())["runs"].values():
@@ -200,12 +204,13 @@ def fixes(results):
             if r["world"] == "small" and r["memory"] and not r["aux"] and not r["reach"] and r["train_file"] == "train_ret50" \
                     and r["core"] in ("gru", "map"):
                 out.setdefault("original" if r["core"] == "gru" else "map", []).append(r)
-    return {k: out[k] for k in FIXES if k in out}
+    return out
 
 
 def fixes_view(results):
     """The improvements on the harder test, where the camera wanders. "" without results for them."""
-    found = fixes(results)
+    saved = fixes(results)
+    found = {k: saved[k] for k in FIXES if k in saved}
     if "original" not in found or len(found) < 2:
         return ""
     def shares(runs, key):
@@ -220,15 +225,31 @@ def fixes_view(results):
     events = found["original"][0]["scores"]["test/rollout/candle"]["events"]
     ball = {k: shares(runs, "test/teacher_forced/ball")[0]["correct"] for k, runs in found.items()}
     top = max(ball, key=ball.get)
-    notes = ""
+    long = {k: saved[v] for k, v in LONGER.items() if k in found and v in saved}
+    notes, after = [], ""
+    if "original" in long and "weighted" in found:
+        slow, fast = shares(long["original"], "test/rollout/candle")[0]["correct"], models[FIXES["weighted"][0]]["candle"]["correct"]
+        if first < slow < fast:
+            notes.append(("The weighted loss gets there sooner", f"With it, the return-data model gets {big(fast)} of candles right. "
+                          f"Without it, three times the training gets the model to {big(slow)}."))
     if ball[top] >= 0.02:
+        title = "The ball starts to come back"
         said = (f"Shown the real frames at every step, the return-data model draws {big(ball['original'])} of ball returns correctly. "
                 f"With {FIXES[top][0].lower()} it is {big(ball[top])}.")
-        notes = (f'<div class="notes one"><div><h3>The ball starts to come back</h3><p>{e(said)}</p></div></div>')
-    count = {2: "One change helps", 3: "Two changes help", 4: "Two changes help"}[len(found)]
+        late = {k: shares(runs, "test/teacher_forced/ball")[0]["correct"] for k, runs in long.items()}
+        if "original" in late and len(late) > 1 and max(late.values()) > ball[top]:
+            title, most = "Longer training brings the ball back", max((k for k in late if k != "original"), key=late.get)
+            said += f" After three times the training, the return-data model gets {big(late['original'])} and {FIXES[most][0].lower()} gets {big(late[most])}."
+        notes.append((title, said))
+    if long and notes:
+        seen = sorted({r["seed"] for runs in long.values() for r in runs})
+        after = f'<p class="note">The longer runs are {f"seed {seen[0]} only" if len(seen) == 1 else f"the mean of seeds {listing(seen)}"}.</p>'
+    notes = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in notes)
+    notes = f'<div class="notes{" one" if notes.count("<h3>") == 1 else ""}"{' id="longer"' if after else ''}>{notes}</div>{after}' if notes else ""
+    count = {2: "One improvement helps", 3: "Two improvements help", 4: "Two improvements help"}[len(found)]
     return f"""
 
-<section class="block" id="methods"><h2>{e(count)} it remember.</h2>
+<section class="block" id="improvements"><h2>{e(count)} it remember.</h2>
 <p class="intro">For the candle scores above, the camera turned away once and came back. Here it wanders at random, which is much harder: the same
 return-data model gets {big(first)} of candles right. {e(best)} gets {big(models[best]["candle"]["correct"])}.</p>
 <div class="chart">{outcome_chart(models, len(seeds), {label: how for label, how in FIXES.values()})}</div>
@@ -367,6 +388,7 @@ details{margin-top:14px} summary{cursor:pointer;color:var(--ink2);font-size:14px
 .scroll{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 table.t{margin-top:12px} th,td{padding:8px 18px 8px 0;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap;vertical-align:top;font-weight:400}
 th{color:var(--ink2);font-weight:600}
+[data-tip]{cursor:pointer}
 .tip{position:fixed;z-index:6;pointer-events:none;background:var(--raised);color:var(--ink);font-size:13px;line-height:1.35;padding:7px 11px;border-radius:8px;
  box-shadow:0 6px 24px rgba(0,0,0,.6)}
 
@@ -387,7 +409,8 @@ footer{margin-top:clamp(80px,11vw,140px);font-size:14px;color:var(--ink3)} foote
  .live .steps{display:block} .live .steps li:not(.on){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden} .scene:not(.live) .steps{grid-template-columns:1fr}
  .pin canvas{width:145vw;min-width:145vw} .intro{font-size:17px}}
 @media (max-width:480px){.topbar nav{gap:11px;font-size:13px} .topbar .in{gap:10px;padding-inline:18px} .brand{font-size:15px}}
-@media (max-width:389px){.topbar nav{gap:8px;font-size:12px} .topbar .in{gap:8px;padding-inline:14px} .brand{font-size:14px}}
+@media (max-width:411px){.topbar nav{gap:8px;font-size:12px} .topbar .in{gap:8px;padding-inline:14px} .brand{font-size:14px}}
+@media (max-width:374px){.topbar nav{gap:6.5px;font-size:11.5px} .topbar .in{gap:7px;padding-inline:11px}}
 @media (max-width:355px){.topbar nav a[href="#replays"]{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
 """
@@ -512,7 +535,7 @@ def build(runs, out="docs", seeds=SEEDS, replay_seed=None, base_url=BASE_URL, re
 <meta property="og:image" content="{e(base_url)}/assets/{e(first_still)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="{ICON}">{f'<link rel="stylesheet" href="play/play.css?v={v}">' if play else ""}
 <style>{CSS}</style></head><body>
-<div class="topbar"><div class="in"><a class="brand" href="#top">Frozen World</a><nav aria-label="Sections">{'<a href="#play-it">Play</a>' if play else ""}<a href="#results">Results</a>{'<a href="#methods">Methods</a>' if improved else ""}<a href="#replays">Replays</a></nav>
+<div class="topbar"><div class="in"><a class="brand" href="#top">Frozen World</a><nav aria-label="Sections">{'<a href="#play-it">Play</a>' if play else ""}<a href="#results">Results</a>{'<a href="#improvements">Improvements</a>' if improved else ""}<a href="#replays">Replays</a></nav>
 <a class="gh" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Code on GitHub (opens in a new tab)" title="Code on GitHub">{GITHUB}</a></div></div>
 <main id="top">
 <div class="scene{" live" if play else ""}"><div class="pin">
