@@ -1,7 +1,7 @@
 """Replay GIFs of one seed: the real game next to each model.
 
     python scripts/replay.py --runs runs --data data --seed 2 --out results/figures/replay
-    python scripts/replay.py --runs runs --data data --seed 2 --out docs/assets --theme dark --scale 4
+    python scripts/replay.py --runs runs --data data --seed 0 --out docs/assets --theme dark --scale 4
 
 Writes, for that seed (runs that are missing are skipped, and so is a replay without clips):
 
