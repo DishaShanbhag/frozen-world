@@ -9,6 +9,13 @@ Writes:
     lookaway.npz                 scripted memory test, gaps 4..24 frames, 500 clips per gap
     summary.json                 checks for every file (return share, movement, visibility)
 
+    python scripts/make_data.py --out data --still    # only train_still50.npz
+
+train_still50 is train_ret50 with one change: in its return clips nothing moves, so a model only ever
+sees hidden objects come back as they were. It tests whether such data teaches a model to freeze the world.
+
+    python scripts/make_data.py --out data_big --world big    # the same files for the 64 x 64 world
+
 Training sets share one seed, so a lower return share swaps return clips for
 no-return clips and leaves everything else in the same distribution.
 """
@@ -21,7 +28,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from frozen_world.config import GameConfig          # noqa: E402
+from frozen_world.config import WORLDS              # noqa: E402
 from frozen_world import dataset as D               # noqa: E402
 
 TRAIN_FRACS = (0.0, 0.05, 0.25, 0.5)
@@ -35,15 +42,24 @@ def main():
     ap.add_argument("--test", type=int, default=6_000)
     ap.add_argument("--lookaway-per-gap", type=int, default=500)
     ap.add_argument("--small", action="store_true", help="tiny sizes for a quick check")
+    ap.add_argument("--world", choices=list(WORLDS), default="small", help="game size, see frozen_world/config.py")
+    ap.add_argument("--still", action="store_true", help="build only train_still50.npz, next to the other files")
     args = ap.parse_args()
     if args.small:
         args.train, args.val, args.test, args.lookaway_per_gap = 2000, 300, 300, 50
 
-    cfg = GameConfig()
+    cfg = WORLDS[args.world]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     q = D.movement_target(cfg)
     report = {}
+
+    if args.still:
+        states = D.build_split(args.train, 0.5, D.SEEDS["train"], cfg, q=q, still_returns=True)
+        info = D.save(out / "train_still50.npz", states, cfg,
+                      {"split": "train_still50", "return_frac": 0.5, "seed": D.SEEDS["train"], "still_returns": True})
+        print("train_still50", json.dumps(info["summary"], indent=2))
+        return
 
     jobs = [(f"train_ret{int(round(f * 100)):02d}", args.train, f, D.SEEDS["train"]) for f in TRAIN_FRACS]
     jobs += [("val", args.val, 0.5, D.SEEDS["val"]), ("test", args.test, 0.5, D.SEEDS["test"])]

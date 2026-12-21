@@ -77,6 +77,83 @@
    "train_file": "train_ret50",
    "val_pixel": 0.015130382846109569
   },
+  "mem1_aux0_train_ret50_map_s1": {
+   "aux": 0.0,
+   "core": "map",
+   "memory": true,
+   "name": "mem1_aux0_train_ret50_map_s1",
+   "params": 627417,
+   "reach": false,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.05504587155963303,
+     "events": 109,
+     "false_alarm": 0.20371002229197943,
+     "frozen": 0.009174311926605505,
+     "missing": 0.6055045871559633,
+     "wrong": 0.3302752293577982
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.9296663660955816,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.009918845807033363,
+     "missing": 0.060414788097385035,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.03508771929824561,
+     "events": 114,
+     "false_alarm": 4.3213344280713883e-05,
+     "frozen": 0.0,
+     "missing": 0.868421052631579,
+     "wrong": 0.09649122807017543
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.9377817853922452,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0063119927862939585,
+     "missing": 0.05590622182146077,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.03868471953578337,
+     "events": 517,
+     "false_alarm": 0.3294401571488705,
+     "frozen": 0.015473887814313346,
+     "missing": 0.7001934235976789,
+     "wrong": 0.24564796905222436
+    },
+    "test/rollout/candle": {
+     "correct": 0.738755980861244,
+     "events": 1045,
+     "false_alarm": 6.824003695460463e-05,
+     "frozen": 0.03827751196172249,
+     "missing": 0.21818181818181817,
+     "wrong": 0.004784688995215311
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.0974264705882353,
+     "events": 544,
+     "false_alarm": 8.07490108246174e-05,
+     "frozen": 0.0,
+     "missing": 0.7775735294117647,
+     "wrong": 0.125
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.8796133567662566,
+     "events": 1138,
+     "false_alarm": 3.997122072108082e-06,
+     "frozen": 0.0035149384885764497,
+     "missing": 0.11687170474516696,
+     "wrong": 0.0
+    }
+   },
+   "seed": 1,
+   "train_file": "train_ret50",
+   "val_pixel": 0.015121777774766088
+  },
   "mem1_aux0_train_ret50_map_s2": {
    "aux": 0.0,
    "core": "map",
@@ -239,6 +316,22 @@
    "params": 627417,
    "reach": false,
    "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.009174311926605505,
+     "events": 109,
+     "false_alarm": 0.18596742641372094,
+     "frozen": 0.027522935779816515,
+     "missing": 0.7614678899082569,
+     "wrong": 0.2018348623853211
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.8088367899008115,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.11361587015329125,
+     "missing": 0.0775473399458972,
+     "wrong": 0.0
+    },
     "lookaway/teacher_forced/ball": {
      "correct": 0.008771929824561403,
      "events": 114,

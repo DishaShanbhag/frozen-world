@@ -380,7 +380,9 @@ def play_section(out):
 <section class="block" id="play-it"><div class="section-head"><span class="n">02</span><h2>Live game</h2></div>
 <p class="intro">Move the camera yourself. Next to the real game, two of the trained models run in your browser.
 They see the real game for the first 16 frames, then draw every frame on their own. Look away from the candle, look back,
-and see which model still knows where it is and how far it has burned down. Each return is scored as in the results below.</p>
+and see which model still knows where it is and how far it has burned down. Each return is scored as in the results below.
+It opens with the original memory next to the <b>map memory</b>, which keeps a map of the whole world, so what leaves
+the view keeps its place.</p>
 <div id="play" class="pl" data-world="play/world.json"></div>
 </section>
 """

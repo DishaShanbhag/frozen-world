@@ -26,19 +26,24 @@ def test_world_spec_holds_what_the_page_needs():
                             "min_diff_ball": E.MIN_DIFF_BALL, "min_diff_candle": E.MIN_DIFF_CANDLE, "fill": E.FILL,
                             "spill": E.SPILL, "band": E.BAND}
     assert s["model"] == {"k": 4, "context": 16, "memory_shape": [64, 8, 8]} and demo.RUNTIME in s["runtime"]["url"]
-    assert [label for label, _ in demo.MODELS] == ["Baseline", "Return data", "Tracking loss", "Data + loss", "Memory off"]
+    assert [label for label, _ in demo.MODELS] == ["Baseline", "Return data", "Tracking loss", "Data + loss", "Memory off",
+                                                    "Map memory"]
 
 
-def _save_runs(tmp, seed=2):
-    from frozen_world.models import WorldModel
-    for i, (_, stem) in enumerate(demo.MODELS):
-        d = tmp / "runs" / f"{stem}_s{seed}"
+def _save_runs(tmp, seed=2, map_memory=True):
+    """Random models under tmp/runs, and the map memory under tmp/runs_memory, as the notebooks keep them."""
+    from frozen_world.models import build
+    for i, (label, stem) in enumerate(demo.MODELS):
+        is_map = (label, stem) == demo.MAP
+        if is_map and not map_memory:
+            continue
+        d = tmp / ("runs_memory" if is_map else "runs") / f"{stem}_s{seed}"
         d.mkdir(parents=True)
-        memory = stem.startswith("mem1")
+        run = {"memory": stem.startswith("mem1"), "k": 4, "ch": 64, "rollout_context": 16, "core": "map" if is_map else "gru"}
         torch.manual_seed(i)
-        torch.save(WorldModel(memory=memory).state_dict(), d / "model.pt")
-        (d / "config.json").write_text(json.dumps({"run": {"memory": memory, "k": 4, "ch": 64, "rollout_context": 16}}))
-    return tmp / "runs"
+        torch.save(build(run, CFG).state_dict(), d / "model.pt")
+        (d / "config.json").write_text(json.dumps({"run": run}))
+    return [tmp / "runs", tmp / "runs_memory"]
 
 
 def test_exported_models_match_pytorch_and_share_one_interface(tmp_path):
@@ -48,16 +53,30 @@ def test_exported_models_match_pytorch_and_share_one_interface(tmp_path):
     states = {k: v[:3] for k, v in dataset.build_split(20, 0.5, 3, CFG).items()}
     logs = []
     spec = demo.export(runs, 2, tmp_path / "play", check_states=states, log=logs.append)
-    assert [m["label"] for m in spec["models"]] == [label for label, _ in demo.MODELS] and len(logs) == 5
+    assert [m["label"] for m in spec["models"]] == [label for label, _ in demo.MODELS] and len(logs) == 6
     for m in spec["models"]:
         f = tmp_path / "play" / m["file"]
         g = onnx.load(str(f))
-        assert [i.name for i in g.graph.input] == ["window", "action", "h"]               # memory off keeps h
-        assert [o.name for o in g.graph.output] == ["frame", "h_out"] and f.stat().st_size == m["bytes"]
+        is_map = m["label"] == demo.MAP[0]
+        extra = ["at"] if is_map else []                    # a map memory also carries the camera's column on the map
+        assert [i.name for i in g.graph.input] == ["window", "action", "h", *extra]      # memory off keeps h
+        assert [o.name for o in g.graph.output] == ["frame", "h_out", *(e + "_out" for e in extra)]
+        assert f.stat().st_size == m["bytes"]
         assert m["check"]["step"] < 1e-4                    # the same frames as PyTorch, given real frames
         assert m["memory"] == m["run"].startswith("mem1")
+        assert m["memory_shape"] == ([64, 8, 8 + 2 * CFG.cam_max // 4] if is_map else [64, 8, 8])
+        assert m.get("at") == (CFG.cam_max // 4 if is_map else None)
     saved = json.loads((tmp_path / "play" / "world.json").read_text())
     assert all("check" not in m for m in saved["models"]) and saved["seed"] == 2 and saved["format"] == demo.FORMAT
+
+
+def test_a_seed_without_a_map_memory_is_exported_without_it(tmp_path):
+    pytest.importorskip("onnx")
+    runs = _save_runs(tmp_path, map_memory=False)
+    logs = []
+    spec = demo.export(runs, 2, tmp_path / "play", log=logs.append)
+    assert [m["label"] for m in spec["models"]] == [label for label, _ in demo.MODELS if label != demo.MAP[0]]
+    assert any("no map memory" in line for line in logs)
 
 
 # ---------------------------------------------------------------------------------------------------------------

@@ -245,7 +245,7 @@ def evaluate(predict, states, cfg, device="cpu", batch=32, min_t=1):
         sb = {k: torch.as_tensor(v[i:i + batch]).to(device) for k, v in states.items()}
         pred = predict(sb, device).float()
         real = render(sb, cfg, device)[:, 1:]
-        sq += ((pred - real) ** 2).mean((0, 1, 3, 4)).double().cpu() * len(pred)
+        sq += ((pred - real) ** 2).mean((0, 1, 3, 4)).cpu().double() * len(pred)   # Apple GPUs have no float64
         for obj, (ch, _) in OBJECTS.items():
             solid = ((pred[:, :, ch] >= FILL).sum((-1, -2)) >= 2).cpu().numpy()
             o = off[obj][i:i + batch]
