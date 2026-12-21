@@ -5771,6 +5771,2891 @@
     }
    },
    "scored_on": "mps, float32"
+  },
+  "mem1_aux0_train_ret00_s1": {
+   "label": "Baseline",
+   "seed": 1,
+   "scores": {
+    "lookaway/teacher_forced": {
+     "false_alarm": 0.0,
+     "cells": [
+      {
+       "since_seen": "6",
+       "from": 6,
+       "to": 6,
+       "burn": 0.5,
+       "events": 251,
+       "correct": 54,
+       "frozen": 2,
+       "missing": 195,
+       "wrong": 0,
+       "traces": 180,
+       "height_sum": 69.87442779541016,
+       "brightness_sum": 64.2926025390625,
+       "at": {
+        "0.4": {
+         "correct": 65,
+         "frozen": 7,
+         "missing": 179,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 28,
+         "frozen": 2,
+         "missing": 221,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.25,
+       "events": 254,
+       "correct": 23,
+       "frozen": 0,
+       "missing": 231,
+       "wrong": 0,
+       "traces": 191,
+       "height_sum": 36.405426025390625,
+       "brightness_sum": 52.68125534057617,
+       "at": {
+        "0.4": {
+         "correct": 46,
+         "frozen": 0,
+         "missing": 208,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 8,
+         "frozen": 0,
+         "missing": 246,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.5,
+       "events": 227,
+       "correct": 21,
+       "frozen": 2,
+       "missing": 204,
+       "wrong": 0,
+       "traces": 144,
+       "height_sum": 72.43329620361328,
+       "brightness_sum": 45.26422119140625,
+       "at": {
+        "0.4": {
+         "correct": 39,
+         "frozen": 6,
+         "missing": 182,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 10,
+         "frozen": 1,
+         "missing": 216,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.25,
+       "events": 235,
+       "correct": 14,
+       "frozen": 0,
+       "missing": 221,
+       "wrong": 0,
+       "traces": 170,
+       "height_sum": 36.82270050048828,
+       "brightness_sum": 40.8729248046875,
+       "at": {
+        "0.4": {
+         "correct": 26,
+         "frozen": 0,
+         "missing": 209,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 4,
+         "frozen": 0,
+         "missing": 231,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.5,
+       "events": 202,
+       "correct": 17,
+       "frozen": 3,
+       "missing": 182,
+       "wrong": 0,
+       "traces": 138,
+       "height_sum": 82.55476379394531,
+       "brightness_sum": 38.593406677246094,
+       "at": {
+        "0.4": {
+         "correct": 25,
+         "frozen": 5,
+         "missing": 172,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 11,
+         "frozen": 0,
+         "missing": 191,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.25,
+       "events": 238,
+       "correct": 9,
+       "frozen": 0,
+       "missing": 229,
+       "wrong": 0,
+       "traces": 163,
+       "height_sum": 41.328529357910156,
+       "brightness_sum": 38.05443572998047,
+       "at": {
+        "0.4": {
+         "correct": 21,
+         "frozen": 0,
+         "missing": 217,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 2,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.5,
+       "events": 153,
+       "correct": 13,
+       "frozen": 0,
+       "missing": 140,
+       "wrong": 0,
+       "traces": 103,
+       "height_sum": 57.42892074584961,
+       "brightness_sum": 27.13546371459961,
+       "at": {
+        "0.4": {
+         "correct": 15,
+         "frozen": 4,
+         "missing": 134,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 6,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.25,
+       "events": 245,
+       "correct": 7,
+       "frozen": 0,
+       "missing": 238,
+       "wrong": 0,
+       "traces": 153,
+       "height_sum": 42.11308288574219,
+       "brightness_sum": 33.871612548828125,
+       "at": {
+        "0.4": {
+         "correct": 14,
+         "frozen": 0,
+         "missing": 231,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 4,
+         "frozen": 0,
+         "missing": 241,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.5,
+       "events": 110,
+       "correct": 7,
+       "frozen": 0,
+       "missing": 103,
+       "wrong": 0,
+       "traces": 70,
+       "height_sum": 41.239078521728516,
+       "brightness_sum": 16.237173080444336,
+       "at": {
+        "0.4": {
+         "correct": 12,
+         "frozen": 1,
+         "missing": 97,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 1,
+         "frozen": 0,
+         "missing": 109,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.25,
+       "events": 236,
+       "correct": 5,
+       "frozen": 0,
+       "missing": 231,
+       "wrong": 0,
+       "traces": 119,
+       "height_sum": 33.95447540283203,
+       "brightness_sum": 23.784353256225586,
+       "at": {
+        "0.4": {
+         "correct": 9,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 3,
+         "frozen": 0,
+         "missing": 233,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.5,
+       "events": 67,
+       "correct": 1,
+       "frozen": 0,
+       "missing": 66,
+       "wrong": 0,
+       "traces": 41,
+       "height_sum": 25.813901901245117,
+       "brightness_sum": 8.514144897460938,
+       "at": {
+        "0.4": {
+         "correct": 3,
+         "frozen": 0,
+         "missing": 64,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    },
+    "test/teacher_forced": {
+     "false_alarm": 0.0002877927891917819,
+     "cells": [
+      {
+       "since_seen": "4-7",
+       "from": 4,
+       "to": 7,
+       "burn": 0.5,
+       "events": 39,
+       "correct": 4,
+       "frozen": 0,
+       "missing": 35,
+       "wrong": 0,
+       "traces": 24,
+       "height_sum": 7.64577579498291,
+       "brightness_sum": 5.64988899230957,
+       "at": {
+        "0.4": {
+         "correct": 5,
+         "frozen": 0,
+         "missing": 34,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 2,
+         "frozen": 0,
+         "missing": 37,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.25,
+       "events": 264,
+       "correct": 6,
+       "frozen": 0,
+       "missing": 258,
+       "wrong": 0,
+       "traces": 110,
+       "height_sum": 23.940786361694336,
+       "brightness_sum": 21.431610107421875,
+       "at": {
+        "0.4": {
+         "correct": 12,
+         "frozen": 0,
+         "missing": 252,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 2,
+         "frozen": 0,
+         "missing": 262,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.5,
+       "events": 154,
+       "correct": 3,
+       "frozen": 1,
+       "missing": 150,
+       "wrong": 0,
+       "traces": 85,
+       "height_sum": 35.7931022644043,
+       "brightness_sum": 15.443327903747559,
+       "at": {
+        "0.4": {
+         "correct": 5,
+         "frozen": 2,
+         "missing": 147,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 2,
+         "frozen": 0,
+         "missing": 152,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.25,
+       "events": 190,
+       "correct": 1,
+       "frozen": 0,
+       "missing": 189,
+       "wrong": 0,
+       "traces": 69,
+       "height_sum": 13.95524787902832,
+       "brightness_sum": 13.535161972045898,
+       "at": {
+        "0.4": {
+         "correct": 5,
+         "frozen": 0,
+         "missing": 185,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.5,
+       "events": 94,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 94,
+       "wrong": 0,
+       "traces": 32,
+       "height_sum": 15.258356094360352,
+       "brightness_sum": 6.823715686798096,
+       "at": {
+        "0.4": {
+         "correct": 3,
+         "frozen": 0,
+         "missing": 91,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.25,
+       "events": 147,
+       "correct": 4,
+       "frozen": 0,
+       "missing": 143,
+       "wrong": 0,
+       "traces": 59,
+       "height_sum": 11.933557510375977,
+       "brightness_sum": 11.350411415100098,
+       "at": {
+        "0.4": {
+         "correct": 5,
+         "frozen": 0,
+         "missing": 142,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 3,
+         "frozen": 0,
+         "missing": 144,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.5,
+       "events": 33,
+       "correct": 1,
+       "frozen": 0,
+       "missing": 32,
+       "wrong": 0,
+       "traces": 18,
+       "height_sum": 7.606651306152344,
+       "brightness_sum": 2.8359782695770264,
+       "at": {
+        "0.4": {
+         "correct": 1,
+         "frozen": 0,
+         "missing": 32,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 1,
+         "frozen": 0,
+         "missing": 32,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.25,
+       "events": 205,
+       "correct": 2,
+       "frozen": 0,
+       "missing": 203,
+       "wrong": 0,
+       "traces": 56,
+       "height_sum": 11.55364990234375,
+       "brightness_sum": 9.063799858093262,
+       "at": {
+        "0.4": {
+         "correct": 2,
+         "frozen": 0,
+         "missing": 203,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.5,
+       "events": 12,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 12,
+       "wrong": 0,
+       "traces": 5,
+       "height_sum": 1.46409273147583,
+       "brightness_sum": 0.5568258166313171,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "scored_on": "cuda, bfloat16"
+  },
+  "mem1_aux0_train_ret50_s1": {
+   "label": "Return data",
+   "seed": 1,
+   "scores": {
+    "lookaway/teacher_forced": {
+     "false_alarm": 0.0,
+     "cells": [
+      {
+       "since_seen": "6",
+       "from": 6,
+       "to": 6,
+       "burn": 0.5,
+       "events": 251,
+       "correct": 199,
+       "frozen": 35,
+       "missing": 17,
+       "wrong": 0,
+       "traces": 249,
+       "height_sum": 86.04950714111328,
+       "brightness_sum": 211.55599975585938,
+       "at": {
+        "0.4": {
+         "correct": 162,
+         "frozen": 79,
+         "missing": 10,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 215,
+         "frozen": 13,
+         "missing": 23,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.25,
+       "events": 254,
+       "correct": 242,
+       "frozen": 0,
+       "missing": 12,
+       "wrong": 0,
+       "traces": 254,
+       "height_sum": 19.219017028808594,
+       "brightness_sum": 209.46983337402344,
+       "at": {
+        "0.4": {
+         "correct": 245,
+         "frozen": 1,
+         "missing": 8,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 236,
+         "frozen": 0,
+         "missing": 18,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.5,
+       "events": 227,
+       "correct": 183,
+       "frozen": 34,
+       "missing": 10,
+       "wrong": 0,
+       "traces": 226,
+       "height_sum": 89.84671020507812,
+       "brightness_sum": 192.76583862304688,
+       "at": {
+        "0.4": {
+         "correct": 137,
+         "frozen": 83,
+         "missing": 7,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 203,
+         "frozen": 7,
+         "missing": 17,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.25,
+       "events": 235,
+       "correct": 224,
+       "frozen": 1,
+       "missing": 10,
+       "wrong": 0,
+       "traces": 235,
+       "height_sum": 17.9084415435791,
+       "brightness_sum": 192.1475830078125,
+       "at": {
+        "0.4": {
+         "correct": 228,
+         "frozen": 1,
+         "missing": 6,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 216,
+         "frozen": 0,
+         "missing": 19,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.5,
+       "events": 202,
+       "correct": 152,
+       "frozen": 37,
+       "missing": 13,
+       "wrong": 0,
+       "traces": 201,
+       "height_sum": 85.50994110107422,
+       "brightness_sum": 172.73678588867188,
+       "at": {
+        "0.4": {
+         "correct": 105,
+         "frozen": 87,
+         "missing": 10,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 176,
+         "frozen": 6,
+         "missing": 20,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.25,
+       "events": 238,
+       "correct": 221,
+       "frozen": 0,
+       "missing": 17,
+       "wrong": 0,
+       "traces": 238,
+       "height_sum": 21.37416648864746,
+       "brightness_sum": 187.46511840820312,
+       "at": {
+        "0.4": {
+         "correct": 230,
+         "frozen": 0,
+         "missing": 8,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 213,
+         "frozen": 0,
+         "missing": 25,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.5,
+       "events": 153,
+       "correct": 117,
+       "frozen": 32,
+       "missing": 4,
+       "wrong": 0,
+       "traces": 153,
+       "height_sum": 68.90252685546875,
+       "brightness_sum": 135.63949584960938,
+       "at": {
+        "0.4": {
+         "correct": 71,
+         "frozen": 80,
+         "missing": 2,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 139,
+         "frozen": 6,
+         "missing": 8,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.25,
+       "events": 245,
+       "correct": 214,
+       "frozen": 0,
+       "missing": 31,
+       "wrong": 0,
+       "traces": 245,
+       "height_sum": 22.539901733398438,
+       "brightness_sum": 180.385986328125,
+       "at": {
+        "0.4": {
+         "correct": 226,
+         "frozen": 0,
+         "missing": 19,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 192,
+         "frozen": 0,
+         "missing": 53,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.5,
+       "events": 110,
+       "correct": 81,
+       "frozen": 22,
+       "missing": 7,
+       "wrong": 0,
+       "traces": 110,
+       "height_sum": 50.22275924682617,
+       "brightness_sum": 94.29969024658203,
+       "at": {
+        "0.4": {
+         "correct": 51,
+         "frozen": 54,
+         "missing": 5,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 95,
+         "frozen": 4,
+         "missing": 11,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.25,
+       "events": 236,
+       "correct": 193,
+       "frozen": 0,
+       "missing": 43,
+       "wrong": 0,
+       "traces": 235,
+       "height_sum": 25.887516021728516,
+       "brightness_sum": 163.75680541992188,
+       "at": {
+        "0.4": {
+         "correct": 206,
+         "frozen": 0,
+         "missing": 30,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 174,
+         "frozen": 0,
+         "missing": 62,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.5,
+       "events": 67,
+       "correct": 45,
+       "frozen": 21,
+       "missing": 1,
+       "wrong": 0,
+       "traces": 67,
+       "height_sum": 33.364192962646484,
+       "brightness_sum": 58.81931686401367,
+       "at": {
+        "0.4": {
+         "correct": 25,
+         "frozen": 42,
+         "missing": 0,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 62,
+         "frozen": 3,
+         "missing": 2,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    },
+    "test/teacher_forced": {
+     "false_alarm": 0.00017187624910064753,
+     "cells": [
+      {
+       "since_seen": "4-7",
+       "from": 4,
+       "to": 7,
+       "burn": 0.5,
+       "events": 39,
+       "correct": 33,
+       "frozen": 5,
+       "missing": 1,
+       "wrong": 0,
+       "traces": 39,
+       "height_sum": 9.961652755737305,
+       "brightness_sum": 33.58849334716797,
+       "at": {
+        "0.4": {
+         "correct": 31,
+         "frozen": 7,
+         "missing": 1,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 33,
+         "frozen": 4,
+         "missing": 2,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.25,
+       "events": 264,
+       "correct": 208,
+       "frozen": 0,
+       "missing": 56,
+       "wrong": 0,
+       "traces": 258,
+       "height_sum": 17.480636596679688,
+       "brightness_sum": 174.64300537109375,
+       "at": {
+        "0.4": {
+         "correct": 215,
+         "frozen": 2,
+         "missing": 47,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 185,
+         "frozen": 0,
+         "missing": 79,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.5,
+       "events": 154,
+       "correct": 131,
+       "frozen": 7,
+       "missing": 16,
+       "wrong": 0,
+       "traces": 154,
+       "height_sum": 50.016605377197266,
+       "brightness_sum": 120.0365982055664,
+       "at": {
+        "0.4": {
+         "correct": 122,
+         "frozen": 23,
+         "missing": 9,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 124,
+         "frozen": 1,
+         "missing": 29,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.25,
+       "events": 190,
+       "correct": 133,
+       "frozen": 0,
+       "missing": 57,
+       "wrong": 0,
+       "traces": 185,
+       "height_sum": 10.167688369750977,
+       "brightness_sum": 113.49312591552734,
+       "at": {
+        "0.4": {
+         "correct": 145,
+         "frozen": 0,
+         "missing": 45,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 117,
+         "frozen": 0,
+         "missing": 73,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.5,
+       "events": 94,
+       "correct": 70,
+       "frozen": 3,
+       "missing": 21,
+       "wrong": 0,
+       "traces": 94,
+       "height_sum": 36.259578704833984,
+       "brightness_sum": 68.09737396240234,
+       "at": {
+        "0.4": {
+         "correct": 66,
+         "frozen": 17,
+         "missing": 11,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 67,
+         "frozen": 2,
+         "missing": 25,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.25,
+       "events": 147,
+       "correct": 73,
+       "frozen": 0,
+       "missing": 74,
+       "wrong": 0,
+       "traces": 141,
+       "height_sum": 9.199897766113281,
+       "brightness_sum": 69.65773010253906,
+       "at": {
+        "0.4": {
+         "correct": 90,
+         "frozen": 0,
+         "missing": 57,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 52,
+         "frozen": 0,
+         "missing": 95,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.5,
+       "events": 33,
+       "correct": 24,
+       "frozen": 1,
+       "missing": 8,
+       "wrong": 0,
+       "traces": 33,
+       "height_sum": 14.042844772338867,
+       "brightness_sum": 21.995553970336914,
+       "at": {
+        "0.4": {
+         "correct": 24,
+         "frozen": 5,
+         "missing": 4,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 22,
+         "frozen": 0,
+         "missing": 11,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.25,
+       "events": 205,
+       "correct": 34,
+       "frozen": 0,
+       "missing": 171,
+       "wrong": 0,
+       "traces": 171,
+       "height_sum": 14.565420150756836,
+       "brightness_sum": 52.24137878417969,
+       "at": {
+        "0.4": {
+         "correct": 55,
+         "frozen": 0,
+         "missing": 150,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 18,
+         "frozen": 0,
+         "missing": 187,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.5,
+       "events": 12,
+       "correct": 6,
+       "frozen": 0,
+       "missing": 6,
+       "wrong": 0,
+       "traces": 12,
+       "height_sum": 5.768038749694824,
+       "brightness_sum": 5.201252460479736,
+       "at": {
+        "0.4": {
+         "correct": 7,
+         "frozen": 0,
+         "missing": 5,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 3,
+         "frozen": 0,
+         "missing": 9,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "scored_on": "cuda, bfloat16"
+  },
+  "mem1_aux1_train_ret00_s1": {
+   "label": "Tracking loss",
+   "seed": 1,
+   "scores": {
+    "lookaway/teacher_forced": {
+     "false_alarm": 6.666666666666667e-05,
+     "cells": [
+      {
+       "since_seen": "6",
+       "from": 6,
+       "to": 6,
+       "burn": 0.5,
+       "events": 251,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 251,
+       "wrong": 0,
+       "traces": 18,
+       "height_sum": 2.448153257369995,
+       "brightness_sum": 4.101681232452393,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 251,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 251,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.25,
+       "events": 254,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 254,
+       "wrong": 0,
+       "traces": 13,
+       "height_sum": 0.9919267892837524,
+       "brightness_sum": 3.5481953620910645,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 254,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 254,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.5,
+       "events": 227,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 227,
+       "wrong": 0,
+       "traces": 12,
+       "height_sum": 3.4761996269226074,
+       "brightness_sum": 3.4525198936462402,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.25,
+       "events": 235,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 235,
+       "wrong": 0,
+       "traces": 10,
+       "height_sum": 0.4951852262020111,
+       "brightness_sum": 2.715569257736206,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 235,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 235,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.5,
+       "events": 202,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 202,
+       "wrong": 0,
+       "traces": 17,
+       "height_sum": 4.856129169464111,
+       "brightness_sum": 3.3005504608154297,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 202,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 202,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.25,
+       "events": 238,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 238,
+       "wrong": 0,
+       "traces": 3,
+       "height_sum": 0.30244436860084534,
+       "brightness_sum": 2.3232479095458984,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 238,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 238,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.5,
+       "events": 153,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 153,
+       "wrong": 0,
+       "traces": 3,
+       "height_sum": 0.6595384478569031,
+       "brightness_sum": 1.7496964931488037,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 153,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 153,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.25,
+       "events": 245,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 245,
+       "wrong": 0,
+       "traces": 4,
+       "height_sum": 0.3308067321777344,
+       "brightness_sum": 2.309551239013672,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 245,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 245,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.5,
+       "events": 110,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 110,
+       "wrong": 0,
+       "traces": 5,
+       "height_sum": 1.988620400428772,
+       "brightness_sum": 1.471137523651123,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 110,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 110,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.25,
+       "events": 236,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 236,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.34739920496940613,
+       "brightness_sum": 1.5826771259307861,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.5,
+       "events": 67,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 67,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 0.643342912197113,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    },
+    "test/teacher_forced": {
+     "false_alarm": 0.0001119194180190263,
+     "cells": [
+      {
+       "since_seen": "4-7",
+       "from": 4,
+       "to": 7,
+       "burn": 0.5,
+       "events": 39,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 39,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.28244319558143616,
+       "brightness_sum": 0.35255497694015503,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 39,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 39,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.25,
+       "events": 264,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 264,
+       "wrong": 0,
+       "traces": 6,
+       "height_sum": 0.38297152519226074,
+       "brightness_sum": 2.1068944931030273,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 264,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 264,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.5,
+       "events": 154,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 154,
+       "wrong": 0,
+       "traces": 4,
+       "height_sum": 1.1612192392349243,
+       "brightness_sum": 1.363516926765442,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 154,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 154,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.25,
+       "events": 190,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 190,
+       "wrong": 0,
+       "traces": 5,
+       "height_sum": 0.2966150939464569,
+       "brightness_sum": 1.4885671138763428,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.5,
+       "events": 94,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 94,
+       "wrong": 0,
+       "traces": 2,
+       "height_sum": 0.14506295323371887,
+       "brightness_sum": 0.8331455588340759,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.25,
+       "events": 147,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 147,
+       "wrong": 0,
+       "traces": 3,
+       "height_sum": 0.33410772681236267,
+       "brightness_sum": 0.9719719886779785,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.5,
+       "events": 33,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 33,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 0.20113632082939148,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 33,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 33,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.25,
+       "events": 205,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 205,
+       "wrong": 0,
+       "traces": 2,
+       "height_sum": 0.3635408580303192,
+       "brightness_sum": 1.1119394302368164,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.5,
+       "events": 12,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 12,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.27877649664878845,
+       "brightness_sum": 0.12552204728126526,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "scored_on": "cuda, bfloat16"
+  },
+  "mem1_aux1_train_ret50_s1": {
+   "label": "Data + loss",
+   "seed": 1,
+   "scores": {
+    "lookaway/teacher_forced": {
+     "false_alarm": 6.666666666666667e-05,
+     "cells": [
+      {
+       "since_seen": "6",
+       "from": 6,
+       "to": 6,
+       "burn": 0.5,
+       "events": 251,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 251,
+       "wrong": 0,
+       "traces": 199,
+       "height_sum": 60.609580993652344,
+       "brightness_sum": 31.735095977783203,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 251,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 251,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.25,
+       "events": 254,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 254,
+       "wrong": 0,
+       "traces": 193,
+       "height_sum": 13.486899375915527,
+       "brightness_sum": 27.055885314941406,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 254,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 254,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.5,
+       "events": 227,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 227,
+       "wrong": 0,
+       "traces": 160,
+       "height_sum": 57.627296447753906,
+       "brightness_sum": 22.833057403564453,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.25,
+       "events": 235,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 235,
+       "wrong": 0,
+       "traces": 154,
+       "height_sum": 11.784126281738281,
+       "brightness_sum": 20.206016540527344,
+       "at": {
+        "0.4": {
+         "correct": 1,
+         "frozen": 0,
+         "missing": 234,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 235,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.5,
+       "events": 202,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 202,
+       "wrong": 0,
+       "traces": 134,
+       "height_sum": 50.0689811706543,
+       "brightness_sum": 18.141441345214844,
+       "at": {
+        "0.4": {
+         "correct": 1,
+         "frozen": 0,
+         "missing": 201,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 202,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.25,
+       "events": 238,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 238,
+       "wrong": 0,
+       "traces": 133,
+       "height_sum": 9.593381881713867,
+       "brightness_sum": 16.259490966796875,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 238,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 238,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.5,
+       "events": 153,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 153,
+       "wrong": 0,
+       "traces": 106,
+       "height_sum": 35.69192123413086,
+       "brightness_sum": 13.591590881347656,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 153,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 153,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.25,
+       "events": 245,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 245,
+       "wrong": 0,
+       "traces": 116,
+       "height_sum": 8.410672187805176,
+       "brightness_sum": 14.60284423828125,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 245,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 245,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.5,
+       "events": 110,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 110,
+       "wrong": 0,
+       "traces": 66,
+       "height_sum": 24.195575714111328,
+       "brightness_sum": 9.479997634887695,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 110,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 110,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.25,
+       "events": 236,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 236,
+       "wrong": 0,
+       "traces": 73,
+       "height_sum": 4.927623748779297,
+       "brightness_sum": 9.514761924743652,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.5,
+       "events": 67,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 67,
+       "wrong": 0,
+       "traces": 45,
+       "height_sum": 17.418807983398438,
+       "brightness_sum": 5.480583190917969,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    },
+    "test/teacher_forced": {
+     "false_alarm": 0.0003117755216244304,
+     "cells": [
+      {
+       "since_seen": "4-7",
+       "from": 4,
+       "to": 7,
+       "burn": 0.5,
+       "events": 39,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 39,
+       "wrong": 0,
+       "traces": 32,
+       "height_sum": 5.149889945983887,
+       "brightness_sum": 4.505078315734863,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 39,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 39,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.25,
+       "events": 264,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 264,
+       "wrong": 0,
+       "traces": 174,
+       "height_sum": 17.1561279296875,
+       "brightness_sum": 22.847763061523438,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 264,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 264,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.5,
+       "events": 154,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 154,
+       "wrong": 0,
+       "traces": 130,
+       "height_sum": 31.923799514770508,
+       "brightness_sum": 18.442501068115234,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 154,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 154,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.25,
+       "events": 190,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 190,
+       "wrong": 0,
+       "traces": 115,
+       "height_sum": 8.707514762878418,
+       "brightness_sum": 13.60147476196289,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.5,
+       "events": 94,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 94,
+       "wrong": 0,
+       "traces": 64,
+       "height_sum": 16.42673110961914,
+       "brightness_sum": 9.158318519592285,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.25,
+       "events": 147,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 147,
+       "wrong": 0,
+       "traces": 64,
+       "height_sum": 5.5534162521362305,
+       "brightness_sum": 7.878332138061523,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.5,
+       "events": 33,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 33,
+       "wrong": 0,
+       "traces": 26,
+       "height_sum": 8.767450332641602,
+       "brightness_sum": 2.9566149711608887,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 33,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 33,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.25,
+       "events": 205,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 205,
+       "wrong": 0,
+       "traces": 33,
+       "height_sum": 1.59639310836792,
+       "brightness_sum": 5.894565582275391,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.5,
+       "events": 12,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 12,
+       "wrong": 0,
+       "traces": 5,
+       "height_sum": 2.2990894317626953,
+       "brightness_sum": 0.6500197649002075,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "scored_on": "cuda, bfloat16"
+  },
+  "mem0_aux0_train_ret50_s1": {
+   "label": "Memory off",
+   "seed": 1,
+   "scores": {
+    "lookaway/teacher_forced": {
+     "false_alarm": 0.0,
+     "cells": [
+      {
+       "since_seen": "6",
+       "from": 6,
+       "to": 6,
+       "burn": 0.5,
+       "events": 251,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 251,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.31058961153030396,
+       "brightness_sum": 4.831004619598389,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 251,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 251,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.25,
+       "events": 254,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 254,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 4.4943342208862305,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 254,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 254,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "10",
+       "from": 10,
+       "to": 10,
+       "burn": 0.5,
+       "events": 227,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 227,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 4.598763465881348,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 227,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.25,
+       "events": 235,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 235,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 4.1135663986206055,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 235,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 235,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "14",
+       "from": 14,
+       "to": 14,
+       "burn": 0.5,
+       "events": 202,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 202,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 4.247742652893066,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 202,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 202,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.25,
+       "events": 238,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 238,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.6251915097236633,
+       "brightness_sum": 4.470013618469238,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 238,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 238,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "18",
+       "from": 18,
+       "to": 18,
+       "burn": 0.5,
+       "events": 153,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 153,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.9702413082122803,
+       "brightness_sum": 3.35853910446167,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 153,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 153,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.25,
+       "events": 245,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 245,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.3979552984237671,
+       "brightness_sum": 4.696878910064697,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 245,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 245,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "22",
+       "from": 22,
+       "to": 22,
+       "burn": 0.5,
+       "events": 110,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 110,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.4875866770744324,
+       "brightness_sum": 2.3931610584259033,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 110,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 110,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.25,
+       "events": 236,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 236,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 4.5791473388671875,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 236,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "26",
+       "from": 26,
+       "to": 26,
+       "burn": 0.5,
+       "events": 67,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 67,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.5440266132354736,
+       "brightness_sum": 1.5481295585632324,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 67,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    },
+    "test/teacher_forced": {
+     "false_alarm": 0.0001838676153169718,
+     "cells": [
+      {
+       "since_seen": "4-7",
+       "from": 4,
+       "to": 7,
+       "burn": 0.5,
+       "events": 39,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 39,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 0.6869257092475891,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 39,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 39,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.25,
+       "events": 264,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 264,
+       "wrong": 0,
+       "traces": 2,
+       "height_sum": 1.5760118961334229,
+       "brightness_sum": 5.014238357543945,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 264,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 264,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "8-15",
+       "from": 8,
+       "to": 15,
+       "burn": 0.5,
+       "events": 154,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 154,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 3.048849582672119,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 154,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 154,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.25,
+       "events": 190,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 190,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 3.6148014068603516,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 190,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "16-23",
+       "from": 16,
+       "to": 23,
+       "burn": 0.5,
+       "events": 94,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 94,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 1.8772146701812744,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 94,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.25,
+       "events": 147,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 147,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 2.7973875999450684,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 147,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "24-31",
+       "from": 24,
+       "to": 31,
+       "burn": 0.5,
+       "events": 33,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 33,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 0.6258405447006226,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 33,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 33,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.25,
+       "events": 205,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 205,
+       "wrong": 0,
+       "traces": 1,
+       "height_sum": 0.7564404606819153,
+       "brightness_sum": 4.074473857879639,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 205,
+         "wrong": 0
+        }
+       }
+      },
+      {
+       "since_seen": "32-63",
+       "from": 32,
+       "to": 63,
+       "burn": 0.5,
+       "events": 12,
+       "correct": 0,
+       "frozen": 0,
+       "missing": 12,
+       "wrong": 0,
+       "traces": 0,
+       "height_sum": 0.0,
+       "brightness_sum": 0.2309550642967224,
+       "at": {
+        "0.4": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        },
+        "0.6": {
+         "correct": 0,
+         "frozen": 0,
+         "missing": 12,
+         "wrong": 0
+        }
+       }
+      }
+     ]
+    }
+   },
+   "scored_on": "cuda, bfloat16"
   }
  }
 }
