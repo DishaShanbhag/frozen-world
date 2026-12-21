@@ -109,11 +109,12 @@ def test_gallery_writes_a_png(run_dir, data_file, tmp_path):
     assert (tmp_path / "g.png").stat().st_size > 1000 and str(f).endswith("g.png")
 
 
-def _result(seed, aux, correct, memory=True, train_file="train_ret50"):
+def _result(seed, aux, correct, memory=True, train_file="train_ret50", **extra):
     s = {o: {"correct": correct, "frozen": 0.1, "missing": 0.0, "wrong": 0.0, "false_alarm": 0.01, "events": 10}
          for o in ("ball", "candle")}
     s["pixel_mse"] = {"ball": 1e-4, "candle": 2e-4, "scenery": 0.0}
-    return {"name": f"r{seed}{aux}", "run": {"memory": memory, "aux": aux, "train_file": train_file, "seed": seed},
+    return {"name": f"r{seed}{aux}",
+            "run": {"memory": memory, "aux": aux, "train_file": train_file, "seed": seed, **extra},
             "history": [{"step": 6000, "val_hidden": 0.04 + seed / 100}], "scores": {"test/teacher_forced": s}}
 
 
@@ -129,3 +130,12 @@ def test_loss_sweep_mean_and_std_over_seeds(tmp_path):
     assert by[(1.0, "ball")]["val_hidden"] == pytest.approx(0.045)
     assert by[(0.1, "ball")]["correct"] == pytest.approx(50.0) and np.isnan(by[(0.1, "ball")]["correct_std"])
     assert by[(10.0, "candle")]["seeds"] == [] and np.isnan(by[(10.0, "candle")]["correct"])
+
+
+def test_loss_sweep_skips_reach_and_other_memories():
+    """reach runs and map or attention memories have the same memory/aux/train_file but are other models."""
+    runs = [_result(0, 1.0, 0.2), _result(1, 1.0, 0.4, core="gru", reach=False),
+            _result(2, 1.0, 0.9, reach=True), _result(3, 1.0, 0.9, core="map"), _result(4, 1.0, 0.9, core="attention")]
+    by = {(r["aux"], r["object"]): r for r in R.loss_sweep_rows(runs)}
+    assert by[(1.0, "candle")]["seeds"] == [0, 1]
+    assert by[(1.0, "candle")]["correct"] == pytest.approx(30.0)

@@ -235,11 +235,13 @@ def loss_sweep_rows(runs, split="test/teacher_forced", aux_values=SWEEP_AUX):
     """Memory on, 50% return clips: per aux weight and object, mean and std over seeds of each metric.
 
     Shares are in %. val_hidden is the last validation hidden-state loss in the run's history
-    (one value per run, the same for both objects).
+    (one value per run, the same for both objects). Only plain runs count: runs whose decoder reaches
+    the whole memory (reach) or that use another kind of memory (core other than "gru") are left out.
     """
+    plain = [r for r in runs if not r["run"].get("reach") and r["run"].get("core", "gru") == "gru"]
     rows = []
     for aux in aux_values:
-        rs = [r for r in runs if r["run"]["memory"] and r["run"]["train_file"] == "train_ret50"
+        rs = [r for r in plain if r["run"]["memory"] and r["run"]["train_file"] == "train_ret50"
               and np.isclose(r["run"]["aux"], aux)]
         for obj in ("ball", "candle"):
             row = {"aux": aux, "object": obj, "seeds": sorted(r["run"]["seed"] for r in rs)}
