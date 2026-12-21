@@ -1767,6 +1767,886 @@
      }
     }
    }
+  },
+  "mem1_aux0_train_ret00_s1": {
+   "fix": "Baseline",
+   "memory": true,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 9.349885463903067e-05,
+     "0.5": 1.699979175255103e-05,
+     "0.6": 4.249947938137758e-06
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 38,
+      "frozen": 2,
+      "missing": 1098,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 21,
+      "frozen": 1,
+      "missing": 1116,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 10,
+      "frozen": 0,
+      "missing": 1128,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0005675913342393477,
+     "0.5": 0.0002877927891917819,
+     "0.6": 0.00010792229594691822
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 24,
+        "frozen": 0,
+        "missing": 782,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 13,
+        "frozen": 0,
+        "missing": 793,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 5,
+        "frozen": 0,
+        "missing": 801,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 14,
+        "frozen": 2,
+        "missing": 316,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 8,
+        "frozen": 1,
+        "missing": 323,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 5,
+        "frozen": 0,
+        "missing": 327,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem1_aux0_train_ret50_s1": {
+   "fix": "Return data",
+   "memory": true,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 2,
+      "frozen": 2,
+      "missing": 525,
+      "wrong": 15
+     },
+     "0.5": {
+      "correct": 1,
+      "frozen": 1,
+      "missing": 527,
+      "wrong": 15
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 1,
+      "missing": 528,
+      "wrong": 15
+     }
+    },
+    "false_alarm": {
+     "0.4": 3.824953144323982e-05,
+     "0.5": 8.499895876275516e-06,
+     "0.6": 8.499895876275516e-06
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 755,
+      "frozen": 54,
+      "missing": 329,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 712,
+      "frozen": 16,
+      "missing": 410,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 621,
+      "frozen": 7,
+      "missing": 510,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.00028379566711967384,
+     "0.5": 0.00017187624910064753,
+     "0.6": 8.393956351426972e-05
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 505,
+        "frozen": 2,
+        "missing": 299,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 448,
+        "frozen": 0,
+        "missing": 358,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 372,
+        "frozen": 0,
+        "missing": 434,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 250,
+        "frozen": 52,
+        "missing": 30,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 264,
+        "frozen": 16,
+        "missing": 52,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 249,
+        "frozen": 7,
+        "missing": 76,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem1_aux1_train_ret00_s1": {
+   "fix": "Tracking loss",
+   "memory": true,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0004164948979375003,
+     "0.5": 0.00023799708453571444,
+     "0.6": 0.00011899854226785722
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0002038532256775122,
+     "0.5": 0.0001119194180190263,
+     "0.6": 8.393956351426972e-05
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem1_aux1_train_ret50_s1": {
+   "fix": "Data + loss",
+   "memory": true,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0004759941690714289,
+     "0.5": 0.00024649698041198995,
+     "0.6": 0.0001104986463915817
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0006395395315372932,
+     "0.5": 0.0003117755216244304,
+     "0.6": 0.00018786473738907985
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem0_aux0_train_ret00_s1": {
+   "fix": "Baseline",
+   "memory": false,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0001997475530924746,
+     "0.5": 0.00011474859432971947,
+     "0.6": 4.674942731951533e-05
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0001398992725237829,
+     "0.5": 0.00013190502837956671,
+     "0.6": 0.0001119194180190263
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem0_aux0_train_ret50_s1": {
+   "fix": "Return data",
+   "memory": false,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 9.774880257716843e-05,
+     "0.5": 4.249947938137758e-05,
+     "0.6": 2.9749635566964305e-05
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.00021184746982172835,
+     "0.5": 0.0001838676153169718,
+     "0.6": 0.0001598848828843233
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem0_aux1_train_ret00_s1": {
+   "fix": "Tracking loss",
+   "memory": false,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.00046324432525701563,
+     "0.5": 0.00027624661597895427,
+     "0.6": 0.00014449822989668376
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.0005476057238788072,
+     "0.5": 0.0003757294747781597,
+     "0.6": 0.0002678071788312415
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "mem0_aux1_train_ret50_s1": {
+   "fix": "Data + loss",
+   "memory": false,
+   "seed": 1,
+   "scored_on": "cuda, bfloat16",
+   "ball": {
+    "events": 544,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 544,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.00026774672010267873,
+     "0.5": 0.00014449822989668376,
+     "0.6": 6.374921907206637e-05
+    }
+   },
+   "candle": {
+    "events": 1138,
+    "at": {
+     "0.4": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.5": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     },
+     "0.6": {
+      "correct": 0,
+      "frozen": 0,
+      "missing": 1138,
+      "wrong": 0
+     }
+    },
+    "false_alarm": {
+     "0.4": 0.000531617235590375,
+     "0.5": 0.0004077064513550244,
+     "0.6": 0.0002877927891917819
+    },
+    "by_burn": {
+     "0.25": {
+      "events": 806,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 806,
+        "wrong": 0
+       }
+      }
+     },
+     "0.5": {
+      "events": 332,
+      "at": {
+       "0.4": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.5": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       },
+       "0.6": {
+        "correct": 0,
+        "frozen": 0,
+        "missing": 332,
+        "wrong": 0
+       }
+      }
+     }
+    }
+   }
   }
  }
 }
