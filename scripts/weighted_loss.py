@@ -41,10 +41,25 @@ PANELS = (("test/teacher_forced/candle", "a  Candle, test set"), ("test/rollout/
 
 
 def setting(run):
-    """Which of SETTINGS a run belongs to, or None."""
+    """Which of SETTINGS a run belongs to, "weight <w>" for another weight with the original memory, or None."""
     if not run.get("memory", True) or run.get("aux") or run.get("reach") or run["train_file"] != "train_ret50":
         return None
-    return KINDS.get((run.get("core", "gru"), float(run.get("back", 1)), bool(run.get("mirror")), run["steps"]))
+    key = (run.get("core", "gru"), float(run.get("back", 1)), bool(run.get("mirror")), run["steps"])
+    if key not in KINDS and key[0] == "gru" and not key[2] and key[3] == 6000:
+        return f"weight {key[1]:g}"
+    return KINDS.get(key)
+
+
+def kinds(saved):
+    """The settings in saved, in table order: other weights come right after the weighted loss, lowest first."""
+    found = {r["setting"] for r in saved["runs"].values()}
+    sweep = sorted((k for k in found if k.startswith("weight ")), key=lambda k: float(k.split()[1]))
+    order = [k for k in SETTINGS if k in found]
+    return order[:order.index("weighted") + 1] + sweep + order[order.index("weighted") + 1:] if "weighted" in order else sweep + order
+
+
+def name(kind):
+    return SETTINGS.get(kind) or f"weighted loss, {kind}"
 
 
 def collect(folders):
@@ -81,11 +96,11 @@ def table(saved):
         v = {r["seed"]: 100 * r["scores"][key][what] for r in runs}
         text = " / ".join(f"{v[s]:.1f}" if s in v else "–" for s in (0, 1, 2))
         return text + (f"  ({np.mean(list(v.values())):.1f} ± {np.std(list(v.values()), ddof=1):.1f})" if len(v) == 3 else "")
-    return [{"model": SETTINGS[k], "candle, test": cell(of(saved, k), "test/teacher_forced/candle"),
+    return [{"model": name(k), "candle, test": cell(of(saved, k), "test/teacher_forced/candle"),
              "candle, look-away": cell(of(saved, k), "lookaway/teacher_forced/candle"),
              "candle, free-running": cell(of(saved, k), "test/rollout/candle"), "ball, test": cell(of(saved, k), "test/teacher_forced/ball"),
              "ball, free-running": cell(of(saved, k), "test/rollout/ball"),
-             "false candles": cell(of(saved, k), "test/teacher_forced/candle", "false_alarm")} for k in SETTINGS if of(saved, k)]
+             "false candles": cell(of(saved, k), "test/teacher_forced/candle", "false_alarm")} for k in kinds(saved)]
 
 
 def _panel(ax, saved, key, title):
