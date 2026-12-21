@@ -35,10 +35,10 @@ async function setup(root) {
   if (seedFromHash() !== null) root.closest("section")?.scrollIntoView();    // a link to a world opens at the game
 }
 
-// The two models shown at first: the return-data model and the baseline, or else the first ones the world file has,
-// so a world file with other model names still starts.
+// The two models shown at first: the return-data model and the map memory (or the baseline), or else the first
+// ones the world file has, so a world file with other model names still starts.
 function firstPanels(models) {
-  const keys = models.map(m => m.key), picked = ["return_data", "baseline"].filter(k => keys.includes(k));
+  const keys = models.map(m => m.key), picked = ["return_data", "map_memory", "baseline"].filter(k => keys.includes(k)).slice(0, 2);
   for (const k of keys) if (picked.length < 2 && !picked.includes(k)) picked.push(k);
   return picked.map(key => ({ key, mode: "own" }));
 }
@@ -335,10 +335,14 @@ function newRound(seed) {
   if (S.loaded) history.replaceState(null, "", `#world=${seed}`);
 }
 
+// A model's memory: its own shape (a map memory is wider than the view), else the world file's.
+const hShape = key => S.models[key].memory_shape ?? S.hShape;
+
 function resetPanel(p) {
-  const zeros = new Float32Array(S.real[0].length);
+  const zeros = new Float32Array(S.real[0].length), m = S.models[p.key];
   Object.assign(p, { frames: [S.real[0]], hist: [...Array(S.k - 1).fill(zeros), S.real[0]],
-                     h: new Float32Array(S.hShape.reduce((a, b) => a * b)), err: [0], results: [], badge: null, ghosts: [[]] });
+                     h: new Float32Array(hShape(p.key).reduce((a, b) => a * b)), at: m.at ?? null,
+                     err: [0], results: [], badge: null, ghosts: [[]] });
 }
 
 // What a panel's model is given as frame t: the real frame for the first 16 frames (or always, when fed real frames), else its own.
@@ -353,10 +357,13 @@ async function stepPanel(p, t) {                       // the model draws frame 
   const a = new Float32Array(3);
   a[S.actions[t] + 1] = 1;
   const sess = await session(p.key), T = S.ort.Tensor;
-  const out = await sess.run({ window: new T("float32", win, [1, S.k * 3, S.cfg.height, S.cfg.view_w]),
-                               action: new T("float32", a, [1, 3]), h: new T("float32", p.h, [1, ...S.hShape]) });
+  const feeds = { window: new T("float32", win, [1, S.k * 3, S.cfg.height, S.cfg.view_w]),
+                  action: new T("float32", a, [1, 3]), h: new T("float32", p.h, [1, ...hShape(p.key)]) };
+  if (p.at !== null) feeds.at = new T("float32", Float32Array.of(p.at), [1]);   // a map memory: where the camera is on it
+  const out = await sess.run(feeds);
   const frame = Float32Array.from(out.frame.data);
   p.h = Float32Array.from(out.h_out.data);
+  if (p.at !== null) p.at = out.at_out.data[0];
   p.frames.push(frame);
   p.hist.push(feedsReal(p, t + 1) ? S.real[t + 1] : frame);
   p.err.push(G.rmsError(frame, S.real[t + 1]));
@@ -393,7 +400,8 @@ async function advance() {
   const cam = S.states[S.t].cam_x, t1 = S.t + 1;
   a = G.legal(cam, a, S.cfg);
   const s = { ...G.objectsAt(S.world, t1, S.cfg), cam_x: cam + a * S.cfg.cam_step };
-  const before = S.panels.map(p => ({ n: p.frames.length, hist: p.hist.length, results: p.results.length, h: p.h, badge: p.badge }));
+  const before = S.panels.map(p => ({ n: p.frames.length, hist: p.hist.length, results: p.results.length, h: p.h, at: p.at,
+                                      badge: p.badge }));
   S.actions.push(a); S.states.push(s); S.real.push(G.render(s, S.cfg, S.scen));
   try {
     for (const p of S.panels) await stepPanel(p, S.t);
@@ -402,7 +410,7 @@ async function advance() {
     S.panels.forEach((p, i) => {
       const b = before[i];
       p.frames.length = p.err.length = p.ghosts.length = b.n;
-      p.hist.length = b.hist; p.results.length = b.results; p.h = b.h; p.badge = b.badge;
+      p.hist.length = b.hist; p.results.length = b.results; p.h = b.h; p.at = b.at; p.badge = b.badge;
     });
     throw e;
   }

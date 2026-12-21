@@ -50,3 +50,11 @@ class GameConfig:
         d = dict(d)
         d["burn_rates"] = tuple(d["burn_rates"])
         return cls(**d)
+
+
+# The big world: twice the resolution, objects, speeds and camera step, and four screens wide instead of three.
+WORLDS = {
+    "small": GameConfig(),
+    "big": GameConfig(world_w=256, height=64, view_w=64, cam_step=8, ball_r=4.0, ball_speed_min=1.0,
+                      ball_speed_max=3.0, candle_w=6, candle_h_min=24.0, candle_h_max=48.0, burn_rates=(0.5, 1.0)),
+}

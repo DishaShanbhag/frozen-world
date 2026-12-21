@@ -75,6 +75,30 @@ def test_splits_hit_the_return_share_with_matched_movement_and_visibility(frac):
         assert abs(vis_r - vis_n) < 0.03
 
 
+def test_still_returns_changes_only_whether_returning_objects_move():
+    q = dataset.movement_target(CFG)
+    s = dataset.build_split(3000, 0.5, 321, CFG, q=q, still_returns=True)
+    a = game.annotate(s, CFG)
+    ret = a["has_return"]
+    assert ret.mean() == pytest.approx(0.5, abs=0.01)
+    for k in ("ball_x", "ball_y", "candle_h"):
+        assert (np.ptp(s[k][ret], axis=1) == 0).all()
+    assert (np.ptp(s["ball_x"][~ret], axis=1) > 0).mean() > 0.95 and (s["burn_rate"][~ret] > 0).all()
+    for obj, keys in (("ball", ("x", "y")), ("candle", ("h",))):      # what comes back is what was last seen
+        m = a[f"{obj}_reappear"]
+        assert m.sum() > 100
+        for k in keys:
+            np.testing.assert_array_equal(a[f"{obj}_frozen_{k}"][m], s[f"{obj}_{k}"][m])
+    sm = dataset.summary(s, CFG)
+    assert abs(sm["moves_mean_return"] - sm["moves_mean_no_return"]) < 1.0
+    vis = lambda w: sm[f"ball_visible_share_{w}"] + sm[f"candle_visible_share_{w}"]
+    assert abs(vis("return") - vis("no_return")) < 0.03
+    # candles that return are as tall as in the usual data, so height alone does not set the two apart
+    usual = dataset.build_split(3000, 0.5, 321, CFG, q=q)
+    u = game.annotate(usual, CFG)["candle_reappear"]
+    assert abs(s["candle_h"][a["candle_reappear"]].mean() - usual["candle_h"][u].mean()) < 2
+
+
 def test_same_seed_same_data_and_save_load_roundtrip(tmp_path):
     a = dataset.build_split(500, 0.5, 7, CFG)
     b = dataset.build_split(500, 0.5, 7, CFG)

@@ -4,7 +4,7 @@
 <meta property="og:title" content="Frozen World"><meta property="og:description" content="When the camera looks away from an object and then back, does the world model redraw it where it really is now, freeze it where it was, or lose it?">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dishashanbhag.github.io/frozen-world/">
 <meta property="og:image" content="https://dishashanbhag.github.io/frozen-world/assets/replay_fixes_s2_clip500.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23171717'/><circle cx='11' cy='12' r='4.5' fill='%23ff3b30'/><rect x='19' y='11' width='5' height='15' rx='1' fill='%2330d158'/></svg>"><link rel="stylesheet" href="play/play.css?v=471338bccf">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23171717'/><circle cx='11' cy='12' r='4.5' fill='%23ff3b30'/><rect x='19' y='11' width='5' height='15' rx='1' fill='%2330d158'/></svg>"><link rel="stylesheet" href="play/play.css?v=1f97420589">
 <style>
 .viz-root{color-scheme:light;--quote:#1a7f37;--page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#5f6368;--ink3:#8a8f98;--hair:#e7e7e7;--base:#c2c2c2;
  --ring:#e5e5e5;--series:#257de0;--hover:#f3f6fa;--look:#f5f5f5;--chip:#f5f5f5;--chip-edge:#e5e5e5;
@@ -113,7 +113,9 @@ has to remember anything the camera can't see.</p>
 <section class="block" id="play-it"><div class="section-head"><span class="n">02</span><h2>Live game</h2></div>
 <p class="intro">Move the camera yourself. Next to the real game, two of the trained models run in your browser.
 They see the real game for the first 16 frames, then draw every frame on their own. Look away from the candle, look back,
-and see which model still knows where it is and how far it has burned down. Each return is scored as in the results below.</p>
+and see which model still knows where it is and how far it has burned down. Each return is scored as in the results below.
+It opens with the original memory next to the <b>map memory</b>, which keeps a map of the whole world, so what leaves
+the view keeps its place.</p>
 <div id="play" class="pl" data-world="play/world.json"></div>
 </section>
 
@@ -144,4 +146,4 @@ tabs.forEach((t, i) => {
     if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n); }
   });
 });
-</script><script type="module" src="play/play.js?v=471338bccf"></script></body></html>
+</script><script type="module" src="play/play.js?v=1f97420589"></script></body></html>

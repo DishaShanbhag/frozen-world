@@ -1,7 +1,9 @@
-"""Export one seed's five models for the playable demo on the results page.
+"""Export one seed's models for the playable demo on the results page.
 
     pip install onnx onnxruntime
-    python scripts/export_demo.py --runs runs --seed 2 --out docs/play
+    python scripts/export_demo.py --runs runs runs_memory --seed 0 --out docs/play
+
+The map memory comes from runs_memory/ (notebook 06); a seed without one is exported without it.
 
 Writes <out>/models/<run>.onnx (about 2 MB each) and <out>/world.json, then checks each exported model against
 PyTorch on test clips, looped exactly as the page loops it. Given the real frame every step, its frames must match
@@ -23,8 +25,9 @@ TOLERANCE = 1e-4                                             # largest pixel gap
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default="runs", help="folder with the seed's runs (model.pt and config.json)")
-    ap.add_argument("--seed", type=int, default=2)
+    ap.add_argument("--runs", nargs="+", default=["runs", "runs_memory"],
+                    help="folders with the seed's runs (model.pt and config.json)")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="docs/play")
     ap.add_argument("--data", default="data", help="folder with test.npz, for the check")
     ap.add_argument("--check-clips", type=int, default=8, help="test clips to check each model on (0 skips)")

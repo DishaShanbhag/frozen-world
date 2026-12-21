@@ -206,3 +206,19 @@ def simulate(n, rng, cfg: GameConfig, camera="random", gap=None):
         raise ValueError(camera)
     states["cam_x"], states["action"] = cam, act
     return states
+
+
+def stand_still(states, rng, cfg: GameConfig, first=16):
+    """The same clips with nothing moving: ball and candle hold their state from one random frame of the clip.
+
+    The camera is untouched. The frame is drawn from `first` on, which gives returning candles the same
+    heights as in the usual clips (mean 5.3 px in both), where returns come late and candles have burned down.
+    """
+    n, T = states["cam_x"].shape
+    at = rng.integers(first, T, n)[:, None]
+    out = dict(states)
+    for k in ("ball_x", "ball_y", "candle_h"):
+        out[k] = np.repeat(np.take_along_axis(states[k], at, 1), T, 1)
+    for k in ("ball_vx", "ball_vy", "burn_rate"):
+        out[k] = np.zeros_like(states[k])
+    return out

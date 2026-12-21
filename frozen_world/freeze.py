@@ -246,12 +246,12 @@ def load(out_dir):
     return runs
 
 
-def table(runs, key, by=("memory", "aux", "train_file", "steps")):
+def table(runs, key, by=("memory", "aux", "train_file", "steps", "reach")):
     """One row per setting for key ("<set>/<mode>/<obj>"): summary shares (%) pooled over returns, with the seeds counted."""
     groups = {}
     for c, recs in runs:
         if key in recs:
-            groups.setdefault(tuple(c[k] for k in by), []).append((c["seed"], recs[key]))
+            groups.setdefault(tuple(c.get(k, False) for k in by), []).append((c["seed"], recs[key]))
     rows = []
     for g, items in sorted(groups.items(), key=lambda kv: str(kv[0])):
         pooled = {f: np.concatenate([r[f] for _, r in items]) for f in ("alpha", "spread", "strength", "fit")}

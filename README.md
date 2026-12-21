@@ -49,6 +49,7 @@ frozen_world/        game simulator, renderer, dataset builder (Python package)
   buildup.py         error build-up: every grid run scored teacher forced and free-running, frame by frame
   cutoff.py          brightness cut-off check: every grid run, ball and candle, at cut-offs 0.4, 0.5 and 0.6
   freeze.py          freeze score: where a returning object is drawn, from true (0) to last seen (1), no cut-off
+  knowledge.py       know or draw: what the memory holds at a return, and decoders retrained on a frozen memory
   demo.py            the playable demo: one seed's models exported for the browser (ONNX), and the game settings
 scripts/
   make_data.py       builds every dataset
@@ -58,6 +59,9 @@ scripts/
   error_buildup.py   scores every seed's grid runs both ways and draws the error build-up figure
   cutoff_check.py    scores every seed's grid runs at three brightness cut-offs
   freeze_scores.py   freeze scores of every saved run, one file per run
+  knowledge.py       probes every saved run and retrains the decoders of chosen ones
+  why_it_freezes.py  the numbers of notebook 05 in one file, and its figure (no models or GPU needed)
+  map_memory.py      the numbers of notebook 06 in one file, and its figure (no models or GPU needed)
   export_demo.py     exports one seed's models into docs/play and checks them against PyTorch
   site.py            builds the results site in docs/
 notebooks/
@@ -65,8 +69,10 @@ notebooks/
   02_train_data_loss.ipynb   Colab: pilot, main grid, data and loss sweeps, results
   03_memory.ipynb    Colab: look-away curves, replays, error build-up and the cut-off check from the saved models
   04_freeze.ipynb    Colab: freeze scores, where each returning object is drawn between its true and last-seen state
+  05_knowledge.ipynb Colab: does a model that draws nothing still know where the object is? Includes new training runs
+  06_map_memory.ipynb Colab: map and transformer memories against the original one, and the 64 x 64 world
 tests/               pytest checks for physics, labels, matching, rendering, scoring, replays, look-away curves, error build-up, the cut-off check, the site, and the browser game against the Python one (needs node; the page test needs Playwright)
-results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json) and figures/
+results/             saved numbers (lookaway_curves.json, error_buildup.json, cutoffs.json, why_it_freezes.json, map_memory.json) and figures/
 docs/                results site, served by GitHub Pages
   play/              the playable demo: engine.js (the game, renderer and scoring), play.js, the exported models
 ```
@@ -345,24 +351,105 @@ Test set, by the frame the candle comes back:
 * **The ball is not drawn correctly in either mode:** at most 1.4% of returns on the test set and 1.8% on the look-away set. Free-running, 9 to 22% of ball returns on the test set are scored wrong instead of missing: the model paints something, but not the ball where it is.
 * **The hidden-state loss mostly lowers the free-running pixel error; its effect on ghosts depends on memory.** On the test set the free-running pixel error is 7.8 to 8.8% with the loss and 8.0 to 9.9% without it. With memory on it is lower with the loss in every seed, by 0.1 to 1.3 points (seed 1 shows the smallest gap). With memory off it is lower in seeds 0 and 2, but not in seed 1 (8.6 and 8.8% with the loss, 8.8 and 8.9% without). With memory on, the loss brings more ghost balls (24 to 27% without it, 35 to 41% with it). With memory off it brings fewer, though barely in seed 1 (47 to 58% without it, 40 to 47% with it).
 
-**Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the return-data model keeps 45 to 58% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
+**Open question: multi-step training.** Every model here was trained teacher forced only: it always got real frames and never practised on its own drawings, so free-running feeds it frames unlike any it was trained on. We left open whether to also train on the model's own frames for several steps in a row (multi-step training) if free-running turned out much worse than teacher forced. On the test set it did: the return-data model keeps 45 to 64% of its candle returns. Multi-step training has not been tried and the question is still open. Trying it fairly means retraining every run of the grid.
 
 Both modes run the same step-by-step loop in full precision and differ only in what the loop is fed from frame 16 on, so frames 1 to 16 are drawn identically; this held in all 48 scores. A return at frame 16 itself is still drawn from real frames and has the same outcome in both modes; it is kept so that the free-running numbers are those of `results.json`. Scored on an A100. Against seed 2's `results.json` the returns are identical in all 32 scores, and every outcome share and false-alarm rate is within 1.8 points (2 of the 109 ball returns on the look-away set, in one run). Against seed 0's, the returns are also identical in all 32 scores, and every share is within 0.9 points. Against seed 1's, the returns are identical in all 32 scores, and every share is within 1.8 points (9 of the 517 ball returns on the test set, in one run).
 
+## Why it freezes, and does it know?
+
+`notebooks/05_knowledge.ipynb` asks two questions with new runs, seeds 0, 1 and 2 (seed 1 trained and scored on Kaggle, see `scripts/kaggle/`). Made by `scripts/why_it_freezes.py` from the notebook's results zip; every number is in `results/why_it_freezes.json`.
+
+![why it freezes](results/figures/why_it_freezes.png)
+
+**1. Freezing comes from the training clips.** Same model and settings as the return-data model (memory on, no hidden-state loss, 50% return clips), with one change: in the return clips nothing moves, so whatever comes back into view looks just as it did when it left. The test clips are unchanged, and the candle keeps burning while hidden.
+
+Candle returns, seed 0 / seed 1 / seed 2 (%):
+
+| | Return clips move | Nothing moves in return clips |
+|---|---|---|
+| Test set, correct | 66.4 / 62.7 / 46.7 | 12.4 / 15.1 / 14.5 |
+| Test set, frozen | 1.6 / 1.3 / 0.7 | **77.2 / 74.3 / 72.7** |
+| Look-away set, correct | 82.2 / 83.9 / 80.6 | 3.9 / 6.3 / 6.1 |
+| Look-away set, frozen | 6.9 / 8.3 / 5.9 | **93.5 / 91.9 / 91.0** |
+| Free-running, test set, frozen | 1.9 / 2.6 / 0.9 | 41.4 / 48.5 / 43.5 |
+
+* **Not an artefact of the brightness cut-off.** With no cut-off (freeze score, all three seeds pooled), 62% of test-set candle returns are drawn sharply at the last-seen height (median freeze score 0.89, where 1 is the last-seen height), and 69% on the look-away set (median 0.94). The return-data model draws 0.0% there on both sets.
+* **The ball freezes too, a little.** Frozen 3.3 / 3.3 / 3.1% of ball returns and wrong 8.6 / 8.8 / 8.6%, against at most 0.4% and 3.1% for the return-data model.
+* **The pixel loss barely shows it.** Validation pixel loss is 0.01553 / 0.01549 / 0.01554, against 0.01519 / 0.01517 / 0.01521 for the return-data model.
+
+So, with this model and game, what the training clips show about returning objects decides whether it brings them back right, drops them, or freezes them. This shows that such data can cause freezing; it does not show that this is why any particular game engine freezes.
+
+**2. The memory knows more than the picture shows.** At every return we read the memory with a linear probe (ridge regression, fitted on the returns of 10,000 training clips) and ask for the candle's height and the ball's position. The probe is scored on the test set against two references: the last-seen value (candle 5.8 px, ball 11.0 px median error) and one constant guess (candle 3.2 px, ball 18.5 px).
+
+| Seed 0 / seed 1 / seed 2 | Probe error, candle (px) | Candle drawn correctly (%) | Probe error, ball (px) | Ball drawn correctly (%) |
+|---|---|---|---|---|
+| Memory off, every setting | 3.3 / 3.3 / 3.3 | 0.0 / 0.0 / 0.0 | 7.2 to 7.4 | 0.0 / 0.0 / 0.0 |
+| Memory on, no return clips | 1.85 / 1.99 / 2.02 | 1.4 / 1.8 / 0.9 | 6.10 / 5.99 / 5.65 | 0.0 / 0.0 / 0.0 |
+| Memory on, return clips | 1.41 / 1.44 / 1.49 | 66.4 / 62.7 / 46.7 | 5.91 / 4.96 / 5.54 | 0.0 / 0.2 / 0.2 |
+| Memory on, return clips, hidden-state loss | 1.46 / 1.45 / 1.55 | 0.2 / 0.0 / 0.0 | 2.22 / 2.03 / 2.32 | 0.0 / 0.0 / 0.0 |
+
+* **Every memory-on model knows the candle**, 1.3 to 2.0 px from the truth in every run (memory off: 3.3 px, no better than a constant guess). Whether it draws it ranges from 0 to 67%.
+* **The hidden-state loss teaches the memory where the ball is**: 1.8 to 2.6 px in every run with it, against 4.9 to 7.0 px in every memory-on run without it. **The ball is still not drawn**: at most 1.5% of ball returns are correct in any run (hidden-state loss 0.1, seed 2).
+
+**3. Is it only the decoder?** Two tests, both of which say no.
+
+* *Retrain the decoder alone* (1,500 steps on the 50% return clips, everything else frozen). The model with the hidden-state loss goes from 0.2 / 0.0 / 0.0% to 0.5 / 0.0 / 0.0% candle correct. The return-data model goes from 66.4 / 62.7 / 46.7% to 70.3 / 67.7 / 53.9%.
+* *Give the decoder the whole memory* (a second path that reads all of it, added to the usual local one, 892,841 parameters instead of 627,417). Retraining that decoder alone: 0.9 / 0.5 / 0.2%. Training the hidden-state-loss model from scratch with it: 4.1 / 9.1 / 0.3%.
+
+So the knowledge is there and a decoder that can see all of it still does not learn to use it in 1,500 steps, and with the hidden-state loss on, 6,000 steps from scratch bring the candle to at most 9.1%. Why is open.
+
+**The wider decoder does not reliably help the return-data model:** candle correct 67.3 / 62.4 / 60.7% (from 66.4 / 62.7 / 46.7%), look-away 85.1 / 81.6 / 85.9% (from 82.2 / 83.9 / 80.6%), and free-running 46.0 / 42.6 / 35.5% (from 40.3 / 39.8 / 21.1%). Most of the gain is in seed 2, seed 1 gains nothing teacher forced, and the model is 42% larger, so this is not a result.
+
+## Can a better memory fix it?
+
+`notebooks/06_map_memory.ipynb` keeps everything else and changes only the memory. Seeds 0, 1 and 2. Made by `scripts/map_memory.py` from the notebook's results zip; every number is in `results/map_memory.json`.
+
+* **Original memory**: the 8 x 8 grid that moves with the camera, so whatever leaves the view has no place of its own in it.
+* **Map memory**: the same network (627,417 parameters, the same as the original) on a grid as wide as the camera can travel. Each step it writes what it sees where the camera is, updates the whole map, including the parts nobody is looking at, and reads the part where the camera goes next. Its position on the map is the sum of the camera moves. That gives it two facts the original memory has to learn: how far one move shifts the view, and how far the camera can go. It is close to *Flow Equivariant World Models* (references, below).
+* **Transformer**: two attention layers over every past frame, 648,313 parameters.
+* **Big world**: 64 x 64 view, 256 px wide, with objects, speeds and camera step doubled; 1,020,633 parameters for both memories.
+
+![map memory](results/figures/map_memory.png)
+
+Candle returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
+
+| | Original memory | **Map memory** | Transformer |
+|---|---|---|---|
+| Small world, test set | 66.4 / 62.7 / 46.7 | **90.8 / 88.0 / 83.0** | 22.5 / 16.5 / 17.5 |
+| Small world, look-away set | 82.2 / 83.9 / 80.6 | **94.6 / 93.8 / 89.5** | 39.9 / 27.3 / 27.2 |
+| Small world, free-running (test set) | 40.3 / 39.8 / 21.1 | **74.7 / 73.9 / 70.6** | 10.9 / 8.1 / 6.7 |
+| Small world, **no return clips**, test set | 1.4 / 1.8 / 0.9 | **55.1 / 70.0 / 52.2** | 0.0 / 0.0 / 0.0 |
+| Big world, test set | 63.4 / 63.7 / 59.9 | **96.6 / 97.0 / 97.7** | |
+| Big world, look-away set | 85.4 / 87.4 / 80.5 | **97.5 / 97.6 / 97.1** | |
+| Big world, free-running (test set) | 35.6 / 36.8 / 28.2 | **79.3 / 77.1 / 82.5** | |
+
+* **The map brings the candle back without return clips.** Trained without them, it draws 52 to 70% of candle returns correctly; the original memory draws at most 1.8%. With return clips, it reaches 83 to 91%.
+* **It holds up on its own frames.** Free-running, the map keeps 82 to 85% of its teacher-forced score in the small world and the original memory 45 to 64%; in the big world, 80 to 84% against 47 to 58%.
+* **It scales.** In the 64 x 64 world the map draws 97 to 98% of candle returns correctly and the original memory 60 to 64%. Memory off still draws none.
+* **It rarely freezes on these training clips, and does not guess.** With return clips, frozen is at most 1.2% on the test set and 4.5% on the look-away set (both seed 2) in the small world, and at most 0.2% in the big one. Candle false alarms are 0.0%.
+* **It depends less on the seed.** With return clips in the small world, its three test-set scores lie within 8 points, the original memory's within 20.
+* **Attention over past frames does worse than the original memory**: 16.5 to 22.5% with return clips, 0.0% without. What helps is where the memory keeps things, not a bigger or more general memory.
+* **The validation loss hardly moves:** 0.01512 to 0.01515 for the map, 0.01517 to 0.01521 for the original memory, 0.01523 to 0.01529 for the transformer.
+
+**What it does not fix.**
+
+* **The ball.** The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
+* **Ghost balls when free-running.** On the test set, a ball is drawn in 33 to 37% of the frames where it is off screen, against 25 to 27% for the original memory. In the big world the seeds disagree: 37 / 14 / 32% against 19 / 25 / 33%.
+
 ## Playable demo
 
-The results site has a **Live game** section: the real game with two of seed 2's models next to it, running in your browser. Move the camera, look away from the candle, look back, and see what each model draws. Each return is scored with the same rules as above.
+The results site has a **Live game** section: the real game with two of seed 0's models next to it, running in your browser. It opens with the return-data model (the original memory) next to the map memory; four other models can be picked. Move the camera, look away from the candle, look back, and see what each model draws. Each return is scored with the same rules as above.
 
 * **Two ways to run a model.** By default a model watches 16 real frames and then runs on its own frames, as in the results. Each model also has a switch that feeds it the real frames instead.
 * **Game and Raw views.** *Game* redraws a ball or candle the model painted solidly as a clean shape. *Raw* shows the model's own pixels, and scoring always uses those.
-* **How it runs.** The game is ported to JavaScript (`docs/play/engine.js`) and the models are exported to ONNX, about 2 MB each (`scripts/export_demo.py`). Nothing runs on a server.
+* **How it runs.** The game is ported to JavaScript (`docs/play/engine.js`) and the models are exported to ONNX, about 2 MB each (`scripts/export_demo.py`). The map memory also passes the camera's column on the map from one frame to the next. Nothing runs on a server.
 * **How it was checked.** The browser game and its scoring match the Python ones (`tests/test_demo.py`), and the page is driven in Chrome (`tests/test_play_browser.py`). The exported models match PyTorch within 0.00005 when given the real frames. On their own frames tiny rounding gaps can grow, so a few frames can differ from the report's runs.
 
 To export another seed and rebuild the page:
 
 ```bash
 pip install onnx onnxruntime
-python scripts/export_demo.py --runs runs --seed 2 --data data --out docs/play
+python scripts/export_demo.py --runs runs runs_memory --seed 0 --data data --out docs/play
 python scripts/site.py --runs runs --out docs
 python -m http.server -d docs      # then open http://localhost:8000 (the page needs a server, not a file)
 ```
