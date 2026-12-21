@@ -72,5 +72,9 @@ def test_runs_have_their_own_names_and_record_the_weight(tmp_path, states):
     rc = T.RunConfig(back=10.0, steps=2, batch=2, ckpt_every=1)
     r = T.run(rc, tmp_path, tmp_path / "runs", log=lambda *a: None)
     assert r["run"]["back"] == 10.0 and json.loads((tmp_path / "runs" / rc.name / "results.json").read_text())["name"] == rc.name
-    plain = T.val_loss(WorldModel(), {k: torch.as_tensor(v) for k, v in states.items()}, CFG, rc, torch.device("cpu"), None, n=4)
-    assert len(plain) == 2
+
+
+def test_the_validation_loss_is_always_the_ordinary_one(states):
+    model, val = WorldModel(), {k: torch.as_tensor(v) for k, v in states.items()}
+    a, b = (T.val_loss(model, val, CFG, T.RunConfig(back=w), torch.device("cpu"), None, n=4) for w in (1.0, 10.0))
+    assert a == b

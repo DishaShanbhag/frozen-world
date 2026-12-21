@@ -243,7 +243,7 @@ def main():
         ap.add_argument(f"--{f.replace('_', '-')}", type=type(v) if not isinstance(v, bool) else int, default=v)
     a = vars(ap.parse_args())
     data, out = a.pop("data"), a.pop("out")
-    a["memory"], a["reach"] = bool(a["memory"]), bool(a["reach"])
+    a["memory"], a["reach"], a["mirror"] = bool(a["memory"]), bool(a["reach"]), bool(a["mirror"])
     run(RunConfig(**a), data, out)
 
 
