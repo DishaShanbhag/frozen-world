@@ -288,9 +288,25 @@ The same on the test set, where the camera moves at random: return data, all len
 | Fast-burning, correct | 77 / 67 | 85 / 65 | 82 / 54 |
 | Fast-burning, frozen | 17 / 9 | 5 / 2 | 0 / 0 |
 
-At all three cut-offs and on both sets, only the return-data model brings the candle back (the other four models reach at most 15% correct on the look-away set and 4% on the test set, all lengths together), and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen, and on the test set that happens less often (frozen at cut-off 0.4: 17 / 9%, against 43 / 33% on the look-away set). Only the candle is checked here; the ball is scored at 0.5 only.
+At all three cut-offs and on both sets, only the return-data model brings the candle back (the other four models reach at most 15% correct on the look-away set and 4% on the test set, all lengths together), and slow-burning candles are frozen in under 1% of returns. What depends on the cut-off is whether a fast-burning candle drawn too tall counts as correct or frozen, and on the test set that happens less often (frozen at cut-off 0.4: 17 / 9%, against 43 / 33% on the look-away set). Every run of the grid, and the ball, are checked below.
 
 These counts were scored in full precision on an Apple GPU, seed 0 from its saved models. Against the `results.json` files of seeds 0 and 2 the returns are identical and every outcome share is within 0.5 points.
+
+**Every run of the main grid, ball and candle.** `scripts/cutoff_check.py` (notebook 03, Step 4) scores all 16 runs of the grid once more, teacher forced on the test set, and classifies every return of both objects at the three cut-offs; false alarms are counted at each as well. At 0.5 the counts are those of the main results table. Scored in bfloat16 on an A100, and every count is in `results/cutoffs.json`.
+
+Share of returns drawn correctly, seed 0 / seed 2 (%):
+
+| | Cut-off 0.4 | 0.5 (the scoring) | 0.6 |
+|---|---|---|---|
+| Candle, return data | 69.4 / 54.3 | 66.4 / 46.7 | 59.4 / 35.7 |
+| Candle, highest of the other 7 runs | 3.1 / 1.8 | 1.4 / 0.9 | 0.8 / 0.2 |
+| Ball, return data | 0.0 / 0.4 | 0.0 / 0.2 | 0.0 / 0.0 |
+| Ball, highest of the other 7 runs | 0.0 / 0.0 | 0.0 / 0.0 | 0.0 / 0.0 |
+
+* **No conclusion changes with the cut-off.** Only the return-data model brings the candle back, at every cut-off. The four memory-off runs score 0.0% correct for both objects at every cut-off.
+* **The ball is not drawn at any cut-off:** at most 0.4% of returns (2 of 544, return data, seed 2, at 0.4).
+* **Failures stay missing, not frozen.** Frozen is at most 5.3% (return data, seed 0, at 0.4, where 59 of its 60 frozen returns are fast-burning candles drawn too tall) and at most 0.2% in every other run. Wrong is at most 1.8% (the ball) at every cut-off.
+* **False alarms stay under 0.15%** at every cut-off, for both objects.
 
 ### Teacher forced against free-running
 
