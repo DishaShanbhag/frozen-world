@@ -435,6 +435,7 @@ Candle returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 | Big world, look-away set | 85.4 / 87.4 / 80.5 | **97.5 / 97.6 / 97.1** | |
 | Big world, free-running (test set) | 35.6 / 36.8 / 28.2 | **79.3 / 77.1 / 82.5** | |
 
+* **The map wins in every seed.** In every row above, the map's worst seed beats the original memory's best seed.
 * **The map brings the candle back without return clips.** Trained without them, it draws 52 to 70% of candle returns correctly; the original memory draws at most 1.8%. With return clips, it reaches 83 to 91%.
 * **It holds up on its own frames.** Free-running, the map keeps 82 to 85% of its teacher-forced score in the small world and the original memory 45 to 64%; in the big world, 80 to 84% against 47 to 58%.
 * **It scales.** In the 64 x 64 world the map draws 97 to 98% of candle returns correctly and the original memory 60 to 64%. Memory off still draws none.
@@ -447,6 +448,7 @@ Candle returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 
 * **The ball, at this training length.** (Trained three times longer, the map draws 67.6 / 64.9 / 64.7% of ball returns in the small world: see [below](#can-a-better-loss-fix-it).) The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
 * **Ghost balls when free-running.** On the test set, a ball is drawn in 33 to 37% of the frames where it is off screen, against 25 to 27% for the original memory. In the big world the seeds disagree: 37 / 14 / 32% against 19 / 25 / 33%.
+* **It is given the camera's position.** The map adds up the camera moves to know where it is. Every model gets the same moves as input, and the game turns moves past the edge into "stay", so the sum is exact. But the map is told how far one move shifts the view and how far the camera can go, which the original memory has to learn.
 
 ### Can a better loss fix it?
 
