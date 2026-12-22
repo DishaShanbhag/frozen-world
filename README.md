@@ -445,7 +445,7 @@ Candle returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 
 **What it does not fix.**
 
-* **The ball, at this training length.** (Trained three times longer, the map draws 64.7% of ball returns in the small world: see [below](#can-a-better-loss-fix-it).) The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
+* **The ball, at this training length.** (Trained three times longer, the map draws 67.6 / 64.9 / 64.7% of ball returns in the small world: see [below](#can-a-better-loss-fix-it).) The map draws 7.0 / 9.7 / 3.9% of ball returns correctly in the small world (the original memory at most 0.2%) and 3.5 / 5.3 / 3.7% in the big world. About 13% and 14 to 17% are scored wrong: something is drawn, but not the ball where it is.
 * **Ghost balls when free-running.** On the test set, a ball is drawn in 33 to 37% of the frames where it is off screen, against 25 to 27% for the original memory. In the big world the seeds disagree: 37 / 14 / 32% against 19 / 25 / 33%.
 
 ### Can a better loss fix it?
@@ -489,18 +489,18 @@ Returns drawn correctly, seed 0 / seed 1 / seed 2 (%):
 * **Every weight above 1 helps, and the gain levels off.** Weight 3 is above the ordinary loss on every seed and set, and 10 is above 3. From 10 to 30 the test and look-away scores move by at most 3 points; free-running, 30 is 2 to 4 points higher on every seed.
 * **The ball does not change:** at most 0.6% of ball returns are drawn correctly at any weight, and false candles stay at 0.0%.
 
-**Training three times longer.** 18,000 steps instead of 6,000:
+**Training three times longer.** 18,000 steps instead of 6,000, mean of seeds 0, 1 and 2 (%):
 
 | | Original memory, ordinary | Original memory, weighted | Map memory, ordinary | Map memory, weighted |
 |---|---|---|---|---|
-| Candle, test set | 46.7 → 76.1 | 77.9 → 80.1 | 83.0 → 94.9 | 94.2 → **97.5** |
-| Candle, look-away set | 80.6 → 84.5 | 89.7 → 89.1 | 89.5 → 95.8 | 95.9 → **98.1** |
-| Candle, free-running (test set) | 21.1 → 56.6 | 59.4 → 63.3 | 70.6 → 81.9 | 79.7 → **85.6** |
-| Ball, test set | 0.2 → 33.1 | 0.2 → 22.2 | 3.9 → **64.7** | 26.1 → 63.2 |
-| Ball, free-running (test set) | 0.2 → 10.6 | 0.4 → 6.4 | 3.9 → 30.8 | 8.5 → **34.2** |
+| Candle, test set | 58.6 → 78.5 | 79.1 → 82.5 | 87.2 → 96.5 | 93.4 → **97.8** |
+| Candle, look-away set | 82.3 → 86.2 | 90.5 → 90.6 | 92.7 → 97.1 | 96.9 → **98.8** |
+| Candle, free-running (test set) | 33.7 → 60.5 | 60.8 → 65.4 | 73.1 → 84.1 | 77.8 → **86.1** |
+| Ball, test set | 0.1 → 34.1 | 0.2 → 23.6 | 6.9 → **65.7** | 29.2 → 62.1 |
+| Ball, free-running (test set) | 0.6 → 13.0 | 0.3 → 6.3 | 4.2 → **33.1** | 9.7 → 30.5 |
 
-* **The weighted loss mostly makes the model learn to remember sooner.** On the candle, 6,000 steps with it come close to 18,000 steps without it, for both memories. After 18,000 steps it is still ahead, but by less.
-* **Longer training is what brings the ball back.** The original memory goes from 0.2% to 33.1% and the map from 3.9% to 64.7% with the ordinary loss. The weighted loss does not add to that here. So the low ball scores elsewhere in this README describe 6,000 steps; those other settings were not trained longer.
+* **The weighted loss mostly makes the model learn to remember sooner.** With the original memory, 6,000 steps with it match 18,000 steps without it on the candle (79.1 against 78.5% on the test set, 60.8 against 60.5% free-running). With the map memory they do not, except on the look-away set (93.4 against 96.5% on the test set, 77.8 against 84.1% free-running). After 18,000 steps it is still ahead in every seed, but by less.
+* **Longer training is what brings the ball back.** The original memory goes from 0.1% to 34.1% and the map from 6.9% to 65.7% with the ordinary loss. The weighted loss does not add to that here. So the low ball scores elsewhere in this README describe 6,000 steps; those other settings were not trained longer.
 
 **Limits.** The weighted loss was picked from several ideas tried on seed 2; seeds 0 and 1, and the weights 3 and 30, were trained after that choice. It needs to know how the camera moved. Weighting newly shown pixels has been used for video prediction (Gao et al.) and weighting by the effect of an action for world models (CAER); here the weight goes only to what was seen before and has left the input.
 
