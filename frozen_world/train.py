@@ -8,7 +8,7 @@ import argparse
 import json
 import math
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from pathlib import Path
 
 import numpy as np
@@ -41,11 +41,16 @@ class RunConfig:
     eval_every: int = 500
     ckpt_every: int = 500
     rollout_context: int = 16
+    # weighted loss: how much a pixel counts when it comes back into view (coming_back); 1 = the ordinary loss
+    back: float = 1.0
+    mirror: bool = False                 # control: the same weight at the opposite edge, which the input already shows
 
     @property
     def name(self):
         aux = f"{self.aux:g}".replace(".", "p")
-        return f"mem{int(self.memory)}_aux{aux}_{self.train_file}{'_reach' if self.reach else ''}{'' if self.core == 'gru' else '_' + self.core}_s{self.seed}"
+        back = "" if self.back == 1 else f"_back{self.back:g}{'mirror' if self.mirror else ''}"
+        return (f"mem{int(self.memory)}_aux{aux}_{self.train_file}{'_reach' if self.reach else ''}"
+                f"{'' if self.core == 'gru' else '_' + self.core}{back}_s{self.seed}")
 
 
 def _device():
@@ -65,19 +70,41 @@ def _lr(step, rc):
     return rc.lr * 0.5 * (1 + math.cos(math.pi * p))
 
 
+def coming_back(action, view_w, cam_step, k):
+    """(B, T-1, view_w): columns of frames 1 .. T-1 that come back into view.
+
+    Shown by an earlier frame of the clip, but by none of the k frames the model is given, so only its memory can
+    fill them in. Worked out from the camera actions alone: no object positions, nothing about what is there.
+    """
+    B, T = action.shape
+    cam = F.pad(torch.cumsum(action[:, :-1].long(), 1), (1, 0)) * cam_step                      # relative to frame 0
+    col = cam[:, 1:, None] + torch.arange(view_w, device=action.device)                         # world column, (B, T-1, view_w)
+    shows = (col[:, :, None] >= cam[:, None, :, None]) & (col[:, :, None] < cam[:, None, :, None] + view_w)
+    s, t = torch.arange(T, device=action.device)[None], torch.arange(T - 1, device=action.device)[:, None]
+    given = (s <= t) & (s > t - k)                                                              # frame t + 1 is drawn from these
+    return (shows & (s <= t)[None, :, :, None]).any(2) & ~(shows & given[None, :, :, None]).any(2)
+
+
 def losses(model, sb, cfg, rc):
     frames = render(sb, cfg, sb["cam_x"].device)
     logits, state = model(frames, sb["action"])
     target = frames[:, 1:]
-    pix = F.binary_cross_entropy_with_logits(logits.float(), target)
+    if rc.back == 1:
+        pix = F.binary_cross_entropy_with_logits(logits.float(), target)
+    else:
+        m = coming_back(sb["action"], cfg.view_w, cfg.cam_step, rc.k)
+        w = 1 + (rc.back - 1) * (m.flip(-1) if rc.mirror else m).float()
+        w = w[:, :, None, None].expand(target.shape)
+        pix = (F.binary_cross_entropy_with_logits(logits.float(), target, reduction="none") * w).sum() / w.sum()
     hid = F.mse_loss(state.float(), state_targets(sb, cfg))
     return pix, hid
 
 
 @torch.no_grad()
 def val_loss(model, val, cfg, rc, device, amp, n=256, chunk=32):
-    """Losses on the first n validation clips, in chunks to bound memory."""
+    """Losses on the first n validation clips, in chunks to bound memory. Always the ordinary pixel loss, so runs compare."""
     model.eval()
+    rc = replace(rc, back=1.0)
     n = min(n, len(val["cam_x"]))
     tot = [0.0, 0.0]
     for i in range(0, n, chunk):
@@ -216,7 +243,7 @@ def main():
         ap.add_argument(f"--{f.replace('_', '-')}", type=type(v) if not isinstance(v, bool) else int, default=v)
     a = vars(ap.parse_args())
     data, out = a.pop("data"), a.pop("out")
-    a["memory"], a["reach"] = bool(a["memory"]), bool(a["reach"])
+    a["memory"], a["reach"], a["mirror"] = bool(a["memory"]), bool(a["reach"]), bool(a["mirror"])
     run(RunConfig(**a), data, out)
 
 
