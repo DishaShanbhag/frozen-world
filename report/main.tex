@@ -1,0 +1,263 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{3pt}
+\setlist{nosep,leftmargin=*}
+\graphicspath{{../results/figures/}{../docs/assets/}}
+\setlength{\textfloatsep}{8pt plus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt}
+\newcommand{\pmsd}[2]{#1\,$\pm$\,#2}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{5}
+
+\title{\vspace{-1.2em}\textbf{Frozen World: Why Do Neural Game Engines Freeze What They Cannot See?}}
+\author{Disha Shanbhag \quad Krish Jani \quad Shreyansh Saurabh\\
+\small New York University, Tandon School of Engineering --- Deep Learning, Fall 2026, Project 3\\
+\small Code: \url{https://github.com/DishaShanbhag/frozen-world}\\
+\small Results site and live demo: \url{https://dishashanbhag.github.io/frozen-world/}}
+\date{\vspace{-2.2em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neural networks can now act as game engines, but when the camera looks away from an object and back, they often draw it as it was left: the world \emph{freezes}. We study the causes in a small 2D game where the true state is always known. A convolutional world model predicts the next frame, and every return of a hidden ball or burning candle is scored as correct, frozen, missing or wrong. In a controlled grid over training data, loss and memory (3 seeds), only a recurrent memory trained on clips where hidden objects come back draws returning candles (\pmsd{58.6}{10.4}\% correct); adding a loss on the true hidden state lowers this to 0.1\%. Freezing itself is taught by the training clips: when objects stand still in the return clips, 73--77\% of returns are frozen. Linear probes show that the memory knows the hidden state even when nothing is drawn. Two fixes help: a \emph{map memory} fixed to the world, with the same parameter count (\pmsd{87.2}{4.0}\%, and 97\% in a world four screens wide), and a loss that up-weights pixels only memory can fill in (79\% for the original memory, with the spread across seeds shrinking from 20 to 3 points). Neither undoes freezing that the data teaches, and the moving ball needs longer training.
+\end{abstract}
+
+\section{Introduction}
+Learned video models such as GameNGen~\cite{valevski2024gamengen}, DIAMOND~\cite{alonso2024diamond} and Genie~\cite{bruce2024genie} take recent frames and a player action and draw the next frame, acting as game engines. Recent benchmarks show a shared failure: when part of the scene leaves the view and comes back, the models often show it as it was when it left, as if time had stopped~\cite{ma2026outofsight,lu2026persistent}. These benchmarks measure the failure in large pretrained models, where the training data, loss and architecture cannot be varied one at a time, so the cause stays open.
+
+\textbf{Research question.} \emph{Which of three suspects makes a next-frame world model freeze or lose what it cannot see: the training data, the loss, or the memory?} We answer it in a setting small enough to train many models and controlled enough that each suspect is a single change. We build a 2D side-scrolling game with a bouncing ball and a burning candle whose true state is always known, train a convolutional recurrent world model to imitate it, and score every return of a hidden object.
+
+\textbf{Findings.}
+\begin{itemize}
+\item \textbf{Memory and data are both needed; the extra loss hurts.} Only a model that carries a recurrent state \emph{and} is trained on clips where hidden objects come back draws returning candles. A loss on the true hidden state, which tells the model exactly what to remember, lowers the share drawn correctly from 59\% to 0.1\%.
+\item \textbf{Freezing comes from the training clips.} When nothing moves in the return clips, the same model freezes 73--77\% of candle returns. The pixel validation loss barely changes.
+\item \textbf{The memory knows more than it draws.} Linear probes read the candle's height from the memory to within 1.3--2.0\,px in every memory-on run, including runs that draw nothing.
+\item \textbf{Two fixes.} A map memory that keeps each place of the world in its own cell (same 627,417 parameters) beats the original memory in every seed and setting, also in a 4$\times$ wider world. A loss that weights the pixels only memory can fill in 10$\times$ helps both memories.
+\item \textbf{Limits.} A better memory does not undo freezing taught by still clips, and the moving ball is drawn only after training 3$\times$ longer.
+\end{itemize}
+
+\section{Related work}
+\textbf{Neural game engines and world models.} World models learn environment dynamics from observations~\cite{ha2018worldmodels}. Diffusion models now simulate games in real time~\cite{valevski2024gamengen,alonso2024diamond}, and Genie learns playable environments from video~\cite{bruce2024genie}. These models condition on a short window of frames or a compressed state, which is where hidden-object failures appear.
+
+\textbf{Evaluating unobserved state.} StEvo-Bench~\cite{ma2026outofsight} hides evolving processes with occluders or darkness and finds that video world models mostly stop them, with a strong bias toward static scenes in camera-controlled models. WRBench~\cite{lu2026persistent} evaluates 23 models and finds that unobserved scenes are kept frozen, and that this is distinct from visual quality. Both diagnose large models; we test causes by training small ones from scratch.
+
+\textbf{Memory.} Convolutional recurrent cells (ConvLSTM~\cite{shi2015convlstm}, ConvGRU~\cite{ballas2016convgru}) are standard for video prediction; our baseline uses a ConvGRU. Spatial memories that store features at map coordinates were proposed for navigation~\cite{parisotto2018neuralmap}. Flow Equivariant World Models~\cite{lillemark2026flow} make the memory equivariant to self-motion and object motion, and are the closest prior work to our map memory; ours is a simpler, integer-shift version applied to a controlled freezing study. We compare against attention over past frames~\cite{vaswani2017attention}.
+
+\textbf{Loss weighting.} Video prediction has treated newly revealed (occluded) regions separately~\cite{gao2019disentangling}, and CAER~\cite{caer2026} reweights a world model's loss toward tokens an action affects. Our weighted loss instead targets pixels that were seen before and have left the input window.
+
+\textbf{Teacher forcing and probes.} Models trained on real frames and run on their own outputs accumulate errors~\cite{bengio2015scheduled}; we score both modes. We read the memory with linear probes~\cite{alain2016probes}.
+
+\section{Method}
+\subsection{The game and the data}
+The world is 96$\times$32\,px with walls at both ends; the camera is a 32$\times$32 window that moves left or right by 4\,px per action (left, stay or right; 17 positions). A red ball (radius 2, 0.5--1.5\,px/frame) bounces off the walls; a green candle (3\,px wide, 12--24\,px tall) burns down at 0.25 or 0.5\,px/frame; fixed blue bars make every camera position look different. Clips have 64 frames, are stored as states and are rendered on the GPU. A clip is a \emph{return clip} if the ball or candle comes back into view after being hidden.
+
+\textbf{Splits.} Four training sets of 20,000 clips have 0, 5, 25 or 50\% return clips; validation (2,000 clips) monitors training; the \textbf{test set} (6,000 clips, random camera) and the \textbf{look-away set} (3,000 scripted clips that watch the candle, look away for 4 to 24 frames and look back) are used only for final scores. Every split has its own fixed seed. \textbf{Matching:} unmatched return clips had more camera moves (32.9 vs.\ 22.0 per clip), which alone could explain a result, so every training set is sampled to the same joint histogram of camera moves and visible object-frames (25.7 vs.\ 25.6 moves).
+
+\subsection{Baseline model}
+At each step the model receives the last 4 frames and the action as image channels. A convolutional encoder maps them to an 8$\times$8$\times$64 grid, a ConvGRU core updates its state, and a decoder with skip connections draws the next 32$\times$32 RGB frame. A hidden-state head predicts the true ball position and velocity and the candle height and position. With \textbf{memory on}, the ConvGRU state is carried through the clip; with \textbf{memory off}, it is reset every step, so the model sees only 4 frames. Both have the same 627,417 parameters. The loss is pixel binary cross-entropy plus $\lambda$ times the mean squared error of the head (the \emph{hidden-state loss}); with $\lambda{=}0$ the head is untrained. Training: 6,000 steps, batch 32, AdamW (lr $10^{-3}$, weight decay $10^{-4}$), 200 warm-up steps then cosine decay, gradient clipping at 1.0, bfloat16, full backpropagation through all 64 frames.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{replay_fixes_s0_clip500.png}
+\caption{\textbf{Example outputs} (look-away clip, seed 0, memory on, teacher forced). The camera leaves the candle (green) at frame 18 and returns at frame 28. The baseline and the two models with the hidden-state loss draw nothing (\emph{missing}); the return-data model draws the candle at its last-seen height (\emph{frozen}) on this clip, though it is usually correct on look-away returns. Ball in red, scenery in blue.}
+\label{fig:replay}
+\end{figure*}
+
+\subsection{Scoring}
+An \emph{event} is the first frame an object is back on screen after being fully hidden for at least 4 frames, so none of the input frames shows it. The predicted object channel is compared with two renderings: the object where it truly is, and as it was last seen. Pixels are split into regions (only-true, only-last-seen, both); a region counts as drawn if its mean brightness is at least 0.5. The outcome is \textbf{correct} (true drawn, last-seen not), \textbf{frozen} (the reverse), \textbf{missing} (neither) or \textbf{wrong} (both, a blur, or paint spilling around the object). Events count only when the two renderings clearly differ. Because a model could score by drawing objects everywhere, we also report \textbf{false alarms}: the share of frames where an object is off screen but drawn solidly. The test set has 1,138 candle and 544 ball events; the look-away set 2,218 candle events.
+
+\textbf{Checks.} Fixed predictors score exactly as they should: true frames 100\% correct, objects that stop while unseen 100\% frozen, repeating the last frame 100\% missing. Blind guessing scores at most 1.5\% on the ball. The candle is easier to guess (it enters through the strip the camera just revealed): an 8\,px bar there scores 42\% correct with 42\% false alarms, so candle results are read together with false alarms. Models are scored \textbf{teacher forced} (real frames as input) and \textbf{free-running} (16 real frames, then their own outputs, as in a game). Two earlier scoring rules were replaced after they misclassified grey haze and faint smudges.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{lookaway_curves.pdf}
+\caption{\textbf{Look-away curves.} Candle returns drawn correctly by frames since last seen (mean of 3 seeds, dots per seed). Only the return-data model (orange) brings the candle back; it fades with time out of view, faster with the random test camera. Right: what it draws.}
+\label{fig:lookaway}
+\end{figure*}
+
+\subsection{Proposed fixes}
+\textbf{Map memory.} The original memory moves with the camera, so whatever leaves the view has no cell of its own. The map memory runs the same ConvGRU on an 8$\times$40 grid as wide as the camera can travel. Each step it writes the encoded view into the 8 columns under the camera, updates the whole map (including parts nobody sees), and the decoder reads the 8 columns where the camera goes next. Its position is the running sum of the camera actions; the game turns moves past a wall into ``stay'', so this sum is exact. Convolution weights are shared across the map, so the parameter count is unchanged (627,417). Shifting the start column changes outputs by under $10^{-6}$: only relative position matters, in the spirit of~\cite{lillemark2026flow}.
+
+\textbf{Weighted loss.} Pixels that only memory can fill in are about 2\% of a frame, so the ordinary loss hardly rewards remembering. The weighted loss multiplies the pixel loss by $w{=}10$ on the columns of the target frame that an earlier frame of the clip showed but none of the 4 input frames does (normalised by the total weight). These columns are computed from the camera actions alone, with no object information. As a control, the same weight is put on the same number of columns at the \emph{opposite} edge, which the input already shows. Validation always uses the ordinary loss.
+
+\textbf{Alternatives.} A 2-layer transformer attending over all past frames (648,313 parameters), and a \emph{reach} decoder that reads the whole memory (892,841 parameters, flagged as larger).
+
+\subsection{Experiments}
+\textbf{Main grid:} memory \{off, on\} $\times$ hidden-state loss $\lambda\in\{0,1\}$ $\times$ return clips \{0\%, 50\%\}, seeds 0--2. \textbf{Sweeps:} return share 5\% and 25\%; $\lambda\in\{0.1,10\}$; loss weight $w\in\{3,10,30\}$. \textbf{Causes:} still return clips; probes; decoder-only retraining. \textbf{Fixes:} map vs.\ original vs.\ transformer with and without return clips, in the small world and a \textbf{big world} (64$\times$64 view, 256\,px wide, speeds and steps doubled, 1,020,633 parameters for both memories). All key experiments use 3 seeds; the 3$\times$ longer runs use one. In total we trained over 90 models plus 24 decoder-only retrainings, on Colab L4 and A100 GPUs (about 11\,min per run on an A100) and, for seed 1, Kaggle T4s in full precision.
+
+\section{Results}
+
+
+\subsection{Baseline grid: memory and data are both needed}
+Table~\ref{tab:grid} gives the main grid. With memory off no model draws a returning object in any setting. With memory on but no return clips, 1.4\% of candles come back. Only memory together with return clips (``return data'') brings the candle back: \pmsd{58.6}{10.4}\% on the test set and 82\% on the look-away set, with false alarms of at most 0.1\%. The return share matters gradually: 0, 5, 25, 50\% give 1.4, 9.7, 48.9, 66.4\% (seed 0; seed 2: 0.9, 3.2, 15.5, 46.7\%). Failures are almost all \emph{missing}: in the grid, frozen is at most 1.6\%. Figure~\ref{fig:replay} shows typical outputs.
+
+\begin{table}[t]
+\centering\small
+\caption{Main grid, test set, teacher forced: candle and ball returns drawn correctly (\%), mean\,$\pm$\,SD over seeds 0--2.}
+\label{tab:grid}
+\begin{tabular}{cccrr}
+\toprule
+Memory & $\lambda$ & Return clips & Candle & Ball\\
+\midrule
+off & 0 or 1 & 0\% or 50\% & 0.0 & 0.0\\
+on & 0 & 0\% & \pmsd{1.4}{0.5} & 0.0\\
+on & 0 & 50\% & \textbf{\pmsd{58.6}{10.4}} & \pmsd{0.1}{0.1}\\
+on & 1 & 0\% & 0.0 & 0.0\\
+on & 1 & 50\% & \pmsd{0.1}{0.1} & 0.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The hidden-state loss hurts drawing.} Sweeping $\lambda$ with memory and return clips gives \pmsd{58.6}{10.4}, \pmsd{21.7}{6.0}, \pmsd{0.1}{0.1} and 0.0\% correct for $\lambda = 0, 0.1, 1, 10$, all three seeds. The models with the loss do learn the state (Section~\ref{sec:why}); they do not draw it.
+
+\textbf{Memory fades with time out of view} (Figure~\ref{fig:lookaway}). On the look-away set, slow-burning candles are drawn correctly in 93--95\% of returns after 10 frames away and 60--82\% after 26. Fast-burning candles are drawn too tall, between the true and last-seen heights; we checked that no conclusion depends on the brightness cut-off by rescoring every run at 0.4 and 0.6.
+
+
+
+\textbf{Running on its own frames costs about half the returns} (Figure~\ref{fig:buildup}). Free-running, pixel error rises from 1.0--1.2\% to 9--12\% by frame 63, the return-data model keeps only 45--64\% of its teacher-forced candle returns on the test set (86--92\% on the look-away set), and every model draws \emph{ghost} balls in 24--58\% of frames where the ball is off screen, most often without memory. Since all models are trained teacher forced only, multi-step training is an open direction~\cite{bengio2015scheduled}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{error_buildup.pdf}
+\caption{\textbf{Teacher forced (dashed) vs.\ free-running (solid)}, test set, 3 seeds. Errors build up once a model runs on its own frames: pixel error, ghost balls, and lost candle returns.}
+\label{fig:buildup}
+\end{figure*}
+
+\subsection{Why does it freeze, and does it know?}\label{sec:why}
+\textbf{Freezing is taught by the data.} We retrain the return-data model with one change: in its return clips nothing moves, so everything that comes back looks as it did when it left (test clips unchanged). Candle returns are then frozen in 77.2 / 74.3 / 72.7\% of test returns (seeds 0/1/2) and 93.5 / 91.9 / 91.0\% on the look-away set, against 0.7--1.6\% and 5.9--8.3\% with moving return clips (Figure~\ref{fig:why}a). Without any brightness cut-off, 62\% of test candle returns are drawn sharply at the last-seen height. The pixel validation loss hardly shows it (0.01549--0.01554 vs.\ 0.01517--0.01521).
+
+\textbf{The memory knows.} A ridge-regression probe reads the candle height and ball position from the memory at each return (fit on 10,000 training clips, scored on the test set; references: last-seen value 5.8\,px / 11.0\,px, best constant 3.2\,px / 18.5\,px). Every memory-on model knows the candle to 1.3--2.0\,px, whether it draws 0\% or 67\% (Figure~\ref{fig:why}b); memory off gives 3.3\,px, no better than a constant. With the hidden-state loss the memory also locates the ball to 1.8--2.6\,px (4.9--7.0\,px without), yet at most 1.5\% of balls are drawn (Figure~\ref{fig:why}c).
+
+\textbf{It is not only the decoder.} Retraining the decoder alone (1,500 steps on 50\% return clips, memory frozen) takes the hidden-state-loss model from 0.2/0.0/0.0\% to 0.5/0.0/0.0\%. Giving the decoder the whole memory (reach) and retraining it gives 0.9/0.5/0.2\%; training that model from scratch gives at most 9.1\%. The knowledge is there, but the decoder does not learn to use it in these budgets.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{why_it_freezes.pdf}
+\caption{\textbf{(a)} The same model trained with no, moving, or still return clips (mean of 3 seeds): still clips make it freeze. \textbf{(b, c)} Probe error of the memory vs.\ returns drawn correctly, one dot per run: models know the candle (and, with the hidden-state loss, the ball) far better than they draw it.}
+\label{fig:why}
+\end{figure*}
+
+\subsection{Fix 1: a map memory}
+Table~\ref{tab:map} and Figure~\ref{fig:map} compare memories with everything else fixed. The map memory beats the original in every setting, and \textbf{its worst seed beats the original's best seed in every row}. It brings the candle back even without return clips (59\% vs.\ 1.4\%), holds up free-running (keeping 84\% of its teacher-forced score vs.\ 58\%), and scales: in the big world it draws 96.6--97.7\% of candle returns. Frozen stays at most 1.2\% on the test set and candle false alarms at 0.0\%. Its spread across seeds is smaller (4.0 vs.\ 10.4 points). The transformer, with 3\% more parameters, does worse than the original memory (18.8\%), so what helps is \emph{where} the memory keeps things, not a more general memory. The validation loss barely separates the three (0.01512--0.01515 map, 0.01517--0.01521 original, 0.01523--0.01529 transformer).
+
+\begin{table}[t]
+\centering\small
+\caption{Candle returns drawn correctly (\%), mean\,$\pm$\,SD over 3 seeds. Memory on, $\lambda{=}0$, 50\% return clips unless noted. FR: free-running, test set.}
+\label{tab:map}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Original & \textbf{Map} & Transf.\\
+\midrule
+Small, test & \pmsd{58.6}{10.4} & \textbf{\pmsd{87.2}{4.0}} & \pmsd{18.8}{3.2}\\
+Small, look-away & \pmsd{82.3}{1.6} & \textbf{\pmsd{92.7}{2.7}} & \pmsd{31.5}{7.3}\\
+Small, FR & \pmsd{33.7}{11.0} & \textbf{\pmsd{73.1}{2.2}} & \pmsd{8.6}{2.1}\\
+No return clips, test & \pmsd{1.4}{0.5} & \textbf{\pmsd{59.1}{9.6}} & 0.0\\
+Big, test & \pmsd{62.3}{2.1} & \textbf{\pmsd{97.1}{0.6}} & --\\
+Big, look-away & \pmsd{84.5}{3.5} & \textbf{\pmsd{97.4}{0.3}} & --\\
+Big, FR & \pmsd{33.5}{4.6} & \textbf{\pmsd{79.7}{2.7}} & --\\
+\midrule
+Ball, small, test & \pmsd{0.1}{0.1} & \pmsd{6.9}{2.9} & 0.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{map_memory.pdf}
+\caption{\textbf{Map memory vs.\ original memory vs.\ transformer}, candle returns drawn correctly (bars: mean of seeds 0--2; dots: seeds).}
+\label{fig:map}
+\end{figure*}
+
+\textbf{The map memory freezes too, if the data teaches it.} Trained on still return clips, the map freezes 79.7 / 86.5 / 94.1\% of test candle returns (89.9--92.7\% on the look-away set), about as much as the original memory (72.7--77.2\%), possibly more, while missing at most 0.9\%. It remembers the candle but brings it back in the state the clips taught. The memory decides \emph{whether} an object comes back; the data decides \emph{in what state} (Figure~\ref{fig:mapstill}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{map_frozen_clips.pdf}
+\caption{\textbf{Both memories trained on moving or still return clips}, one bar per seed. Trained on still clips, the map memory freezes as much as the original memory, but almost never loses the candle (little grey).}
+\label{fig:mapstill}
+\end{figure*}
+
+\subsection{Fix 2: a weighted loss}
+Table~\ref{tab:weighted} and Figure~\ref{fig:weighted}. Weighting the pixels only memory can fill in lifts the original memory from \pmsd{58.6}{10.4}\% to \pmsd{79.1}{1.1}\% on the test set and from 33.7 to 60.8\% free-running, and the map memory from 87.2 to 93.4\%. On every candle row, every weighted seed is above every unweighted seed. \textbf{Where the weight goes matters}: the mirrored control gives \pmsd{61.6}{4.8}\%, close to the ordinary loss. Every weight above 1 helps and the gain levels off ($w{=}3$: 75.6\%, 10: 79.1\%, 30: 79.8\%). Frozen stays under 2\% and false alarms at 0.01\%. With the map memory, the weighted loss also lifts the ball to \pmsd{29.2}{4.9}\%. Again, the ordinary validation loss does not show the gain (seed 2: 0.01528 weighted vs.\ 0.01521).
+
+\begin{table}[t]
+\centering\small
+\caption{Weighted loss ($w{=}10$), returns drawn correctly (\%), mean\,$\pm$\,SD over 3 seeds. Control: same weight at the opposite edge.}
+\label{tab:weighted}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Original memory} & \multicolumn{2}{c}{Map memory}\\
+ & ordinary & \textbf{weighted} & ordinary & \textbf{weighted}\\
+\midrule
+Candle, test & \pmsd{58.6}{10.4} & \textbf{\pmsd{79.1}{1.1}} & \pmsd{87.2}{4.0} & \textbf{\pmsd{93.4}{0.9}}\\
+Candle, look-away & \pmsd{82.3}{1.6} & \textbf{\pmsd{90.5}{1.2}} & \pmsd{92.7}{2.7} & \textbf{\pmsd{96.9}{0.9}}\\
+Candle, FR & \pmsd{33.7}{11.0} & \textbf{\pmsd{60.8}{1.3}} & \pmsd{73.1}{2.2} & \textbf{\pmsd{77.8}{1.8}}\\
+Ball, test & \pmsd{0.1}{0.1} & \pmsd{0.2}{0.1} & \pmsd{6.9}{2.9} & \textbf{\pmsd{29.2}{4.9}}\\
+\midrule
+Control, candle test & \multicolumn{2}{c}{\pmsd{61.6}{4.8}} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{weighted_loss.pdf}
+\caption{\textbf{Ordinary vs.\ weighted loss} for both memories, one bar per seed. Diamonds: 3$\times$ longer training (seed 2 only).}
+\label{fig:weighted}
+\end{figure*}
+
+\textbf{Longer training} (18,000 steps, seed 2 only) brings the candle of the original memory from 46.7 to 76.1\% without the weighted loss, close to what the weighted loss reaches in 6,000 steps, so the weighted loss mainly makes the model learn to remember sooner. Longer training is also what brings back the \textbf{ball}: 33.1\% for the original memory and 64.7\% for the map memory (from 0.2\% and 3.9\%). The low ball scores elsewhere describe 6,000-step training.
+
+\section{Discussion}
+\textbf{Hypotheses.} Going in, we expected each suspect to matter on its own, and the hidden-state loss, which supervises exactly what must be remembered, to help most. Neither held. Memory and data are needed \emph{together}; the hidden-state loss made the memory \emph{know} more (the ball probe error drops from 5--7 to about 2\,px) but made the model \emph{draw} less. The probes and decoder retraining show that ``knowing'' and ``drawing'' come apart, so a world model's internal state cannot be judged from its frames, nor its frames from its pixel loss: across our experiments the validation loss moved by at most about 3\% while the share of returns drawn correctly moved by tens of points.
+
+\textbf{What freezing is.} In our setting freezing is learned: models trained on clips where returning objects have changed bring them back changed, and models trained on clips where they have not, freeze, regardless of memory. This matches the static bias reported for large camera-controlled models~\cite{ma2026outofsight}, and suggests that their training video, where unobserved things rarely visibly change, may be one cause. Our experiment shows that such data \emph{can} cause freezing, not that it causes it in any particular large model.
+
+\textbf{What helps.} Giving each place of the world its own memory cell is the most effective change we found, at no extra parameters; weighting the loss toward what must be remembered is a cheap second lever that also works with the original architecture and makes training far less seed-dependent.
+
+\textbf{Limitations.} (1) A 2D toy world with two objects; large models differ in scale and training. (2) The map memory is given the camera's position (the sum of actions, which every model receives) and how far one move shifts the view, facts the original memory must learn. (3) In our still clips nothing moves for the whole clip, which a model might detect. (4) The weighted loss was chosen among several ideas tried on seed 2; seeds 0--1 and weights 3 and 30 were run after the choice. (5) Longer training uses one seed, and most runs stop at 6,000 steps, which understates the ball. (6) Seed 1 trained in float32 on different GPUs than seeds 0 and 2 (bfloat16). (7) All models are trained teacher forced and lose about half their returns free-running.
+
+\textbf{Lessons learned.} Building the scoring was the hardest part: two earlier rules gave confident but wrong answers (grey haze scored as frozen, smudges as correct), and only oracle predictors and the false-alarm count caught them. Matching training sets on camera movement removed a confound that would otherwise have explained the data effect.
+
+\section*{Contributions}
+\small
+\textbf{Disha Shanbhag:} game simulator and renderer; matched training, validation, test and look-away sets; world model, training loop and return-event scoring with false alarms; freeze score; the ``why it freezes'' study (still clips, probes, decoder retraining); the map memory, transformer and big world; map memory in the live demo; trained seed 0. \textbf{Krish Jani:} loss analysis (hidden-state head probe, return-event gallery, loss sweep figures and 3-seed tables); trained and scored all of seed 1 on Kaggle. \textbf{Shreyansh Saurabh:} look-away curves, teacher-forced vs.\ free-running analysis and brightness cut-off check; map memory on still clips and the weighted loss with its controls and longer runs; replays, results website and in-browser live game; trained seed 2.
+
+\textbf{Acknowledgment.} We used Claude (Anthropic) as an AI coding assistant for parts of the code and for drafting this report. All code was reviewed and run, and all results were verified, by the team.
+
+\small
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{valevski2024gamengen} D.~Valevski, Y.~Leviathan, M.~Arar, S.~Fruchter. Diffusion models are real-time game engines. arXiv:2408.14837, 2024.
+\bibitem{alonso2024diamond} E.~Alonso, A.~Jelley, V.~Micheli, A.~Kanervisto, A.~Storkey, T.~Pearce, F.~Fleuret. Diffusion for world modeling: visual details matter in Atari. NeurIPS, 2024.
+\bibitem{bruce2024genie} J.~Bruce et al. Genie: generative interactive environments. ICML, 2024.
+\bibitem{ma2026outofsight} Z.~Ma, M.~Liufu, G.~Gkioxari. Out of sight, out of mind? Evaluating state evolution in video world models. arXiv:2603.13215, 2026.
+\bibitem{lu2026persistent} J.~Lu, D.~Zhu et al. Current world models lack a persistent state core. arXiv:2606.20545, 2026.
+\bibitem{ha2018worldmodels} D.~Ha, J.~Schmidhuber. World models. arXiv:1803.10122, 2018.
+\bibitem{shi2015convlstm} X.~Shi, Z.~Chen, H.~Wang, D.-Y.~Yeung, W.-K.~Wong, W.-C.~Woo. Convolutional LSTM network: a machine learning approach for precipitation nowcasting. NeurIPS, 2015.
+\bibitem{ballas2016convgru} N.~Ballas, L.~Yao, C.~Pal, A.~Courville. Delving deeper into convolutional networks for learning video representations. ICLR, 2016.
+\bibitem{parisotto2018neuralmap} E.~Parisotto, R.~Salakhutdinov. Neural Map: structured memory for deep reinforcement learning. ICLR, 2018.
+\bibitem{lillemark2026flow} H.~J.~Lillemark, B.~Huang, F.~Zhan, Y.~Du, T.~A.~Keller. Flow equivariant world models: memory for partially observed dynamic environments. ICML, 2026. arXiv:2601.01075.
+\bibitem{vaswani2017attention} A.~Vaswani et al. Attention is all you need. NeurIPS, 2017.
+\bibitem{gao2019disentangling} H.~Gao, H.~Xu, Q.-Z.~Cai, R.~Wang, F.~Yu, T.~Darrell. Disentangling propagation and generation for video prediction. ICCV, 2019.
+\bibitem{caer2026} CAER: causal action effect reweighting for world model training. arXiv:2608.30897, 2026.
+\bibitem{bengio2015scheduled} S.~Bengio, O.~Vinyals, N.~Jaitly, N.~Shazeer. Scheduled sampling for sequence prediction with recurrent neural networks. NeurIPS, 2015.
+\bibitem{alain2016probes} G.~Alain, Y.~Bengio. Understanding intermediate layers using linear classifier probes. arXiv:1610.01644, 2016.
+\end{thebibliography}
+
+\end{document}
