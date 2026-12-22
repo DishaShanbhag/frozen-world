@@ -222,6 +222,154 @@
    "steps": 6000,
    "val_pixel": 0.01525405643042177
   },
+  "longer/s0": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.1743119266055046,
+     "events": 109,
+     "false_alarm": 0.2835517037441427,
+     "frozen": 0.009174311926605505,
+     "missing": 0.48623853211009177,
+     "wrong": 0.3302752293577982
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.8476104598737602,
+     "events": 2218,
+     "false_alarm": 0.0011508859424077492,
+     "frozen": 0.06672678088367899,
+     "missing": 0.08521190261496844,
+     "wrong": 0.0004508566275924256
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.2631578947368421,
+     "events": 114,
+     "false_alarm": 0.0003370640853895683,
+     "frozen": 0.0,
+     "missing": 0.631578947368421,
+     "wrong": 0.10526315789473684
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.8638412984670875,
+     "events": 2218,
+     "false_alarm": 6.666666666666667e-05,
+     "frozen": 0.05229936880072137,
+     "missing": 0.08385933273219116,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.13733075435203096,
+     "events": 517,
+     "false_alarm": 0.29716290164164444,
+     "frozen": 0.013539651837524178,
+     "missing": 0.6228239845261122,
+     "wrong": 0.2263056092843327
+    },
+    "test/rollout/candle": {
+     "correct": 0.6124401913875598,
+     "events": 1045,
+     "false_alarm": 0.008230798303447697,
+     "frozen": 0.03923444976076555,
+     "missing": 0.3263157894736842,
+     "wrong": 0.02200956937799043
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.32169117647058826,
+     "events": 544,
+     "false_alarm": 0.0005567431798960463,
+     "frozen": 0.0,
+     "missing": 0.5790441176470589,
+     "wrong": 0.09926470588235294
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.7838312829525483,
+     "events": 1138,
+     "false_alarm": 0.0010152690063154528,
+     "frozen": 0.019332161687170474,
+     "missing": 0.1968365553602812,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 0,
+   "setting": "longer",
+   "steps": 18000,
+   "val_pixel": 0.014939541695639491
+  },
+  "longer/s1": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.13761467889908258,
+     "events": 109,
+     "false_alarm": 0.28463218233929305,
+     "frozen": 0.027522935779816515,
+     "missing": 0.5137614678899083,
+     "wrong": 0.3211009174311927
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.851668169522092,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0563570784490532,
+     "missing": 0.09197475202885483,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.3333333333333333,
+     "events": 114,
+     "false_alarm": 0.00031977874767728277,
+     "frozen": 0.0,
+     "missing": 0.5614035087719298,
+     "wrong": 0.10526315789473684
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.8764652840396754,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.044634806131650134,
+     "missing": 0.07889990982867448,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.1470019342359768,
+     "events": 517,
+     "false_alarm": 0.2318338711940508,
+     "frozen": 0.009671179883945842,
+     "missing": 0.586073500967118,
+     "wrong": 0.2572533849129594
+    },
+    "test/rollout/candle": {
+     "correct": 0.6382775119617224,
+     "events": 1045,
+     "false_alarm": 0.0049027841935077475,
+     "frozen": 0.03732057416267943,
+     "missing": 0.3129186602870813,
+     "wrong": 0.011483253588516746
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.3694852941176471,
+     "events": 544,
+     "false_alarm": 0.0007182412015452811,
+     "frozen": 0.001838235294117647,
+     "missing": 0.5294117647058824,
+     "wrong": 0.09926470588235294
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.8101933216168717,
+     "events": 1138,
+     "false_alarm": 0.0008353985130705892,
+     "frozen": 0.015817223198594025,
+     "missing": 0.17398945518453426,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 1,
+   "setting": "longer",
+   "steps": 18000,
+   "val_pixel": 0.014925837400369346
+  },
   "longer/s2": {
    "params": 627417,
    "scores": {
@@ -296,6 +444,154 @@
    "steps": 18000,
    "val_pixel": 0.014941630186513066
   },
+  "map longer/s0": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.47706422018348627,
+     "events": 109,
+     "false_alarm": 0.24554160411264273,
+     "frozen": 0.009174311926605505,
+     "missing": 0.3302752293577982,
+     "wrong": 0.1834862385321101
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.9815148782687105,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0004508566275924256,
+     "missing": 0.018034265103697024,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.6052631578947368,
+     "events": 114,
+     "false_alarm": 0.00012964003284214164,
+     "frozen": 0.0,
+     "missing": 0.32456140350877194,
+     "wrong": 0.07017543859649122
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.978809738503156,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.001352569882777277,
+     "missing": 0.019837691614066726,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.37524177949709864,
+     "events": 517,
+     "false_alarm": 0.2609007997755016,
+     "frozen": 0.0019342359767891683,
+     "missing": 0.43520309477756286,
+     "wrong": 0.18762088974854932
+    },
+    "test/rollout/candle": {
+     "correct": 0.8535885167464115,
+     "events": 1045,
+     "false_alarm": 0.0006141603325914417,
+     "frozen": 0.011483253588516746,
+     "missing": 0.13492822966507176,
+     "wrong": 0.0
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.6764705882352942,
+     "events": 544,
+     "false_alarm": 0.00020399750103061238,
+     "frozen": 0.0,
+     "missing": 0.27205882352941174,
+     "wrong": 0.051470588235294115
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.9727592267135325,
+     "events": 1138,
+     "false_alarm": 2.7979854504756576e-05,
+     "frozen": 0.0026362038664323375,
+     "missing": 0.02460456942003515,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 0,
+   "setting": "map longer",
+   "steps": 18000,
+   "val_pixel": 0.014872063649818301
+  },
+  "map longer/s1": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.3944954128440367,
+     "events": 109,
+     "false_alarm": 0.3220281151903917,
+     "frozen": 0.009174311926605505,
+     "missing": 0.3211009174311927,
+     "wrong": 0.27522935779816515
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.9711451758340848,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.005410279531109108,
+     "missing": 0.023444544634806132,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.5614035087719298,
+     "events": 114,
+     "false_alarm": 0.00016421070826671275,
+     "frozen": 0.008771929824561403,
+     "missing": 0.34210526315789475,
+     "wrong": 0.08771929824561403
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.9765554553651938,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0036068530207394047,
+     "missing": 0.019837691614066726,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.3114119922630561,
+     "events": 517,
+     "false_alarm": 0.22441981198260139,
+     "frozen": 0.0038684719535783366,
+     "missing": 0.47775628626692457,
+     "wrong": 0.20696324951644102
+    },
+    "test/rollout/candle": {
+     "correct": 0.8488038277511962,
+     "events": 1045,
+     "false_alarm": 0.0014960315793894092,
+     "frozen": 0.010526315789473684,
+     "missing": 0.1397129186602871,
+     "wrong": 0.0009569377990430622
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.6488970588235294,
+     "events": 544,
+     "false_alarm": 0.00029749635566964306,
+     "frozen": 0.0,
+     "missing": 0.29411764705882354,
+     "wrong": 0.05698529411764706
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.9736379613356766,
+     "events": 1138,
+     "false_alarm": 9.992805180270206e-05,
+     "frozen": 0.0008787346221441124,
+     "missing": 0.025483304042179262,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 1,
+   "setting": "map longer",
+   "steps": 18000,
+   "val_pixel": 0.014874666114337742
+  },
   "map longer/s2": {
    "params": 627417,
    "scores": {
@@ -369,6 +665,154 @@
    "setting": "map longer",
    "steps": 18000,
    "val_pixel": 0.014885702170431614
+  },
+  "map weighted longer/s0": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.3669724770642202,
+     "events": 109,
+     "false_alarm": 0.31586370046858653,
+     "frozen": 0.027522935779816515,
+     "missing": 0.3577981651376147,
+     "wrong": 0.24770642201834864
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.9869251577998197,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0031559963931469793,
+     "missing": 0.009918845807033363,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.5350877192982456,
+     "events": 114,
+     "false_alarm": 0.0002938507411088544,
+     "frozen": 0.0,
+     "missing": 0.39473684210526316,
+     "wrong": 0.07017543859649122
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.9900811541929666,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0018034265103697023,
+     "missing": 0.008115419296663661,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.28820116054158607,
+     "events": 517,
+     "false_alarm": 0.25186473972218326,
+     "frozen": 0.007736943907156673,
+     "missing": 0.5125725338491296,
+     "wrong": 0.19148936170212766
+    },
+    "test/rollout/candle": {
+     "correct": 0.8631578947368421,
+     "events": 1045,
+     "false_alarm": 0.0016167639524629403,
+     "frozen": 0.00861244019138756,
+     "missing": 0.12727272727272726,
+     "wrong": 0.0009569377990430622
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.5827205882352942,
+     "events": 544,
+     "false_alarm": 0.0006544919824732148,
+     "frozen": 0.001838235294117647,
+     "missing": 0.35294117647058826,
+     "wrong": 0.0625
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.9815465729349736,
+     "events": 1138,
+     "false_alarm": 1.598848828843233e-05,
+     "frozen": 0.0026362038664323375,
+     "missing": 0.015817223198594025,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 0,
+   "setting": "map weighted longer",
+   "steps": 18000,
+   "val_pixel": 0.014916422660462558
+  },
+  "map weighted longer/s1": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.42201834862385323,
+     "events": 109,
+     "false_alarm": 0.24399481370274329,
+     "frozen": 0.0,
+     "missing": 0.3669724770642202,
+     "wrong": 0.21100917431192662
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.9923354373309288,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.001352569882777277,
+     "missing": 0.0063119927862939585,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.6052631578947368,
+     "events": 114,
+     "false_alarm": 0.0002592800656842833,
+     "frozen": 0.0,
+     "missing": 0.34210526315789475,
+     "wrong": 0.05263157894736842
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.9932371505861136,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.0009017132551848512,
+     "missing": 0.005861136158701533,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.28433268858800775,
+     "events": 517,
+     "false_alarm": 0.20366493615827136,
+     "frozen": 0.005802707930367505,
+     "missing": 0.5009671179883946,
+     "wrong": 0.20889748549323017
+    },
+    "test/rollout/candle": {
+     "correct": 0.8650717703349282,
+     "events": 1045,
+     "false_alarm": 0.0006614034350984757,
+     "frozen": 0.0066985645933014355,
+     "missing": 0.12727272727272726,
+     "wrong": 0.0009569377990430622
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.6488970588235294,
+     "events": 544,
+     "false_alarm": 0.0005864928154630106,
+     "frozen": 0.0,
+     "missing": 0.30514705882352944,
+     "wrong": 0.04595588235294118
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.9780316344463972,
+     "events": 1138,
+     "false_alarm": 1.598848828843233e-05,
+     "frozen": 0.0017574692442882249,
+     "missing": 0.020210896309314587,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 1,
+   "setting": "map weighted longer",
+   "steps": 18000,
+   "val_pixel": 0.014901455957442522
   },
   "map weighted longer/s2": {
    "params": 627417,
@@ -1553,6 +1997,154 @@
    "setting": "weight 30",
    "steps": 6000,
    "val_pixel": 0.015360548160970211
+  },
+  "weighted longer/s0": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.05504587155963303,
+     "events": 109,
+     "false_alarm": 0.3689663800555025,
+     "frozen": 0.0,
+     "missing": 0.6146788990825688,
+     "wrong": 0.3302752293577982
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.8958521190261497,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.04508566275924256,
+     "missing": 0.059062218214607755,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.14912280701754385,
+     "events": 114,
+     "false_alarm": 0.000734626852772136,
+     "frozen": 0.0,
+     "missing": 0.6403508771929824,
+     "wrong": 0.21052631578947367
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.9238052299368801,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.023895401262398558,
+     "missing": 0.05229936880072137,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.05029013539651837,
+     "events": 517,
+     "false_alarm": 0.2532566297179739,
+     "frozen": 0.01160541586073501,
+     "missing": 0.7021276595744681,
+     "wrong": 0.23597678916827852
+    },
+    "test/rollout/candle": {
+     "correct": 0.6784688995215311,
+     "events": 1045,
+     "false_alarm": 0.002157435014487885,
+     "frozen": 0.03062200956937799,
+     "missing": 0.2861244019138756,
+     "wrong": 0.004784688995215311
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.19852941176470587,
+     "events": 544,
+     "false_alarm": 0.001453482194843113,
+     "frozen": 0.0,
+     "missing": 0.6470588235294118,
+     "wrong": 0.15441176470588236
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.8418277680140598,
+     "events": 1138,
+     "false_alarm": 0.00012790790630745863,
+     "frozen": 0.011423550087873463,
+     "missing": 0.14674868189806678,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 0,
+   "setting": "weighted longer",
+   "steps": 18000,
+   "val_pixel": 0.014992942684330046
+  },
+  "weighted longer/s1": {
+   "params": 627417,
+   "scores": {
+    "lookaway/rollout/ball": {
+     "correct": 0.11926605504587157,
+     "events": 109,
+     "false_alarm": 0.3828988672034939,
+     "frozen": 0.01834862385321101,
+     "missing": 0.5871559633027523,
+     "wrong": 0.27522935779816515
+    },
+    "lookaway/rollout/candle": {
+     "correct": 0.866546438232642,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.05004508566275924,
+     "missing": 0.08340847610459874,
+     "wrong": 0.0
+    },
+    "lookaway/teacher_forced/ball": {
+     "correct": 0.21929824561403508,
+     "events": 114,
+     "false_alarm": 0.0007173415150598505,
+     "frozen": 0.0,
+     "missing": 0.5877192982456141,
+     "wrong": 0.19298245614035087
+    },
+    "lookaway/teacher_forced/candle": {
+     "correct": 0.9021641118124436,
+     "events": 2218,
+     "false_alarm": 0.0,
+     "frozen": 0.022993688007213707,
+     "missing": 0.07484220018034266,
+     "wrong": 0.0
+    },
+    "test/rollout/ball": {
+     "correct": 0.07543520309477757,
+     "events": 517,
+     "false_alarm": 0.2426154062017679,
+     "frozen": 0.0038684719535783366,
+     "missing": 0.7137330754352031,
+     "wrong": 0.20696324951644102
+    },
+    "test/rollout/candle": {
+     "correct": 0.6507177033492823,
+     "events": 1045,
+     "false_alarm": 0.0013700499727039852,
+     "frozen": 0.04688995215311005,
+     "missing": 0.29473684210526313,
+     "wrong": 0.007655502392344498
+    },
+    "test/teacher_forced/ball": {
+     "correct": 0.2867647058823529,
+     "events": 544,
+     "false_alarm": 0.0016404799041211744,
+     "frozen": 0.0,
+     "missing": 0.5698529411764706,
+     "wrong": 0.14338235294117646
+    },
+    "test/teacher_forced/candle": {
+     "correct": 0.8339191564147628,
+     "events": 1138,
+     "false_alarm": 0.0002038532256775122,
+     "frozen": 0.014059753954305799,
+     "missing": 0.15202108963093147,
+     "wrong": 0.0
+    }
+   },
+   "scoring_version": 3,
+   "seed": 1,
+   "setting": "weighted longer",
+   "steps": 18000,
+   "val_pixel": 0.014996283454820514
   },
   "weighted longer/s2": {
    "params": 627417,
